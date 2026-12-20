@@ -1556,6 +1556,9 @@ var BACKEND_CONFIG_PROMISE = Promise.resolve(null);
         BACKEND_READY = true;
         document.querySelectorAll(".preview-note").forEach(function(el){ el.hidden = true; });
       }
+      /* Saldo + kode top-up dimuat ulang setelah anon key dari config siap,
+         supaya tetap tampil setelah halaman di-refresh saat sudah login. */
+      if(typeof window.refreshNgajiBalance==="function") window.refreshNgajiBalance();
       return cfg;
     }).catch(function(){ return null; /* preview lokal: banner tetap tampil */ });
 })();
@@ -1640,14 +1643,28 @@ function aiIsFallback(e){ return e && (e.status===503 || e.status===404); }
   }
   function refreshBalance(){
     var s = session(); if(!s || !SUPABASE_ANON_KEY) return Promise.resolve();
-    return api("/rest/v1/ngaji_token_wallets?select=balance&user_id=eq."+encodeURIComponent(s.user.id))
+    var uid = encodeURIComponent(s.user.id);
+    var walletReq = api("/rest/v1/ngaji_token_wallets?select=balance&user_id=eq."+uid)
       .then(function(rows){
         var bal = (rows && rows[0]) ? rows[0].balance : null;
         document.getElementById("aiCreditCount").textContent = bal===null ? "–" : bal;
         document.getElementById("authBalanceCount").textContent =
           bal===null ? "belum aktif, tunggu aktivasi admin" : bal+" kredit";
       }).catch(function(){ document.getElementById("authBalanceCount").textContent = "gagal dimuat"; });
+    /* Kode top-up unik ada di ngaji_profiles, bukan di metadata akun.
+       Ambil dari profil sendiri (RLS) agar modal Kredit bisa menampilkannya
+       untuk ditulis di pesan Saweria. */
+    var profileReq = api("/rest/v1/ngaji_profiles?select=topup_code&id=eq."+uid)
+      .then(function(rows){
+        var code = (rows && rows[0] && rows[0].topup_code) || "";
+        if(code){
+          localStorage.setItem("kawanngaji_topup_code", code);
+          if(typeof refreshCreditModal==="function") refreshCreditModal();
+        }
+      }).catch(function(){ /* kode top-up gagal dimuat, saldo tetap jalan */ });
+    return Promise.all([walletReq, profileReq]);
   }
+  window.refreshNgajiBalance = refreshBalance;
   function submit(){
     if(!SUPABASE_ANON_KEY){ setMsg("Login belum aktif: anon key Supabase belum dipasang."); return; }
     var email = document.getElementById("authEmail").value.trim();
@@ -1679,7 +1696,8 @@ function aiIsFallback(e){ return e && (e.status===503 || e.status===404); }
   document.getElementById("authSubmit").addEventListener("click", submit);
   document.getElementById("authPassword").addEventListener("keydown", function(e){ if(e.key==="Enter") submit(); });
   document.getElementById("authLogout").addEventListener("click", function(){
-    saveSession(null); render(); setMsg("Sudah keluar. Sampai jumpa lagi! 🌙");
+    saveSession(null); localStorage.removeItem("kawanngaji_topup_code");
+    render(); setMsg("Sudah keluar. Sampai jumpa lagi! 🌙");
   });
   document.getElementById("navReward").addEventListener("click",function(){
     toast("🏆 Bintangmu: "+stars+" ⭐ · Koin: "+coins+" 🪙");
