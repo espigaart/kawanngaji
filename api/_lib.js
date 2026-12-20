@@ -79,4 +79,9 @@ function aiHandler({ cost, txType, description, build, validate, after }) {
   };
 }
 const text = t => [{ text: t }];
-module.exports = { env, json, configured, requireUser, service, balance, deduct, geminiJson, aiHandler, text, SUPABASE_URL, SERVICE_KEY };
+// Kode top-up unik diturunkan tetap dari user_id: tabel ngaji_profiles live
+// hanya punya user_id/display/child, tidak ada kolom topup_code untuk disimpan.
+// Profil menampilkan kode ini, webhook Saweria mencocokkannya kembali ke user.
+const crypto = require("crypto");
+const topupCode = userId => "NGAJI-" + crypto.createHash("sha256").update(String(userId)).digest("hex").slice(0, 6).toUpperCase();
+module.exports = { env, json, configured, requireUser, service, balance, deduct, geminiJson, aiHandler, text, topupCode, SUPABASE_URL, SERVICE_KEY };
