@@ -61,7 +61,24 @@ module.exports = async (req, res) => {
     if (!user) return;
     await ensureProfile(user.id);
     const balance = await ensureWallet(user.id);
-    return json(res, 200, { balance, topup_code: topupCode(user.id) });
+    // Riwayat pembelian (top-up Saweria saja, bukan bonus/pemakaian).
+    // Gagal ambil riwayat tidak menggagalkan saldo/kode.
+    let purchases = [];
+    try {
+      const rows = await service(
+        `/rest/v1/ngaji_token_transactions?select=delta,description,external_ref,created_at&user_id=eq.${encodeURIComponent(user.id)}&tx_type=eq.saweria_topup&order=created_at.desc`
+      );
+      const price = { 15: 10000, 45: 25000, 100: 50000 };
+      purchases = (rows || []).map((t) => ({
+        package_name: "Top-up Kredit AI Saweria",
+        tokens: Number(t.delta || 0),
+        amount_idr: price[Number(t.delta)] || null,
+        ref: t.external_ref ? String(t.external_ref).slice(-8) : "",
+        created_at: t.created_at || null,
+        status: "Berhasil",
+      }));
+    } catch (e) { purchases = []; }
+    return json(res, 200, { balance, topup_code: topupCode(user.id), purchases });
   } catch (e) {
     return json(res, 502, { error: "Profil belum bisa dimuat, coba lagi ya.", detail: String(e.message || e) });
   }
