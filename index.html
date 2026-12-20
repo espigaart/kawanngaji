@@ -62,6 +62,18 @@
   .btn.gold{background:var(--honey-gold);border-bottom-color:var(--honey-shadow);color:#78350F}
   .btn.ghost{background:#fff;color:var(--ink-dark);border:2px solid #F1E9D2;border-bottom:4px solid #E7DCC0}
   .btn.small{min-height:48px;padding:9px 14px;font-size:14px}
+  /* Pilihan suara: Gratis (HP) vs Natural AI (kredit) — tombol kecil berpasangan */
+  .voice-group{flex:1 1 230px;min-width:0;text-align:center}
+  .voice-label{display:block;font-family:"Fredoka",sans-serif;font-weight:600;font-size:13px;color:#0F766E;margin-bottom:6px}
+  .voice-pair{display:grid;grid-template-columns:1fr 1fr;gap:7px;width:100%}
+  .voice-pair.centered{max-width:380px;margin:0 auto}
+  .btn.voice-btn{min-height:44px;padding:7px 8px;font-size:12.5px;line-height:1.2;border-radius:14px;display:inline-flex;align-items:center;justify-content:center;gap:4px;white-space:normal}
+  .btn.voice-natural{background:var(--lavender-ai);border-bottom-color:var(--lavender-shadow)}
+  .voice-note{font-size:12px;color:var(--ink-muted);font-weight:700;text-align:center;margin-top:8px;line-height:1.5}
+  .sirah-player .voice-pair{flex:1;min-width:0}
+  .sirah-player .voice-note{margin-top:7px;text-align:left}
+  .sirah-reader.night .sirah-player .voice-note{color:#FEF3C7}
+  @media(max-width:400px){.btn.voice-btn{font-size:12px;padding:7px 6px}}
   /* Peta Petualangan */
   .map{background:linear-gradient(180deg,var(--sky-soft) 0%,#ECFDF5 52%,#FFFBEB 100%);border:2px solid #fff;border-radius:28px;padding:16px 12px 28px;box-shadow:var(--clay-shadow);position:relative;overflow:hidden}
   .world{margin:14px 4px 4px;padding:10px 14px;border-radius:18px;font-weight:600;font-size:15px;color:#1E293B;display:flex;justify-content:space-between;align-items:center;gap:8px;position:relative;z-index:2;border-bottom:4px solid rgba(30,41,59,.15);box-shadow:var(--clay-shadow)}
@@ -217,7 +229,7 @@
   .sirah-card b{display:block;font-size:16px;line-height:1.3;margin:1px 0 3px}
   .sirah-card small{color:var(--ink-muted);font-weight:700;font-size:12.5px}
   .sirah-badge{display:inline-block;background:#FEF3C7;color:#92400E;border:2px solid var(--honey-gold);border-radius:999px;padding:1px 9px;font-size:11.5px;font-weight:800;margin-left:6px;vertical-align:1px}
-  .sirah-reader{background:#fff;border:2px solid #EDE9FE;border-bottom:4px solid #DDD6FE;border-radius:28px;box-shadow:var(--clay-shadow);padding:18px 18px 192px;transition:background .3s,color .3s}
+  .sirah-reader{background:#fff;border:2px solid #EDE9FE;border-bottom:4px solid #DDD6FE;border-radius:28px;box-shadow:var(--clay-shadow);padding:18px 18px 232px;transition:background .3s,color .3s}
   .sirah-reader.night{background:linear-gradient(180deg,#1E1B3A,#2B2652);color:#FEF3C7;border-color:#3730A3;border-bottom-color:#1E1B3A}
   .sirah-reader .reader-top{display:flex;align-items:center;gap:10px;margin-bottom:12px}
   .sirah-reader h3{margin:0;font-size:21px;line-height:1.3;font-weight:600;flex:1;min-width:0}
@@ -315,7 +327,7 @@
   .ai7-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
   .ai7-actions .btn{flex:1;min-width:140px;text-align:center;text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
   /* FAB Tanya Ustaz: di atas BottomNav, sembunyi saat baca Sirah/fokus agar tak menutup dock audio */
-  .ustaz-fab{position:fixed;right:max(14px,calc(50% - 210px));bottom:calc(84px + env(safe-area-inset-bottom));z-index:35;appearance:none;cursor:pointer;font-family:"Fredoka",sans-serif;font-weight:600;font-size:14px;min-height:56px;padding:12px 17px;border-radius:999px;color:#fff;background:var(--lavender-ai);border:2px solid #fff;border-bottom:5px solid var(--lavender-shadow);box-shadow:0 12px 28px -8px rgba(124,58,237,.55)}
+  .ustaz-fab{position:fixed;right:max(12px,calc(50% - 212px));bottom:calc(84px + env(safe-area-inset-bottom));z-index:35;appearance:none;cursor:pointer;font-size:22px;width:52px;height:52px;min-height:52px;padding:0;border-radius:50%;color:#fff;background:var(--lavender-ai);border:2px solid #fff;border-bottom:5px solid var(--lavender-shadow);box-shadow:0 12px 28px -8px rgba(124,58,237,.55);display:flex;align-items:center;justify-content:center}
   .ustaz-fab:active{transform:translateY(3px);border-bottom-width:2px}
   body.sirah-reading .ustaz-fab,body.focus-mode .ustaz-fab{display:none}
   .ustaz-modal{position:fixed;inset:0;z-index:60;background:rgba(30,27,58,.55);display:none;align-items:flex-end;justify-content:center}
@@ -323,7 +335,25 @@
   .ustaz-sheet{background:#FFFDF7;width:100%;max-width:448px;border-radius:28px 28px 0 0;padding:20px 18px calc(20px + env(safe-area-inset-bottom));max-height:90vh;overflow:auto}
   .ustaz-sheet h3{margin:0;font-size:20px}
   .ustaz-answer{display:none;background:#F5F3FF;border:2px solid #EDE9FE;border-bottom:4px solid var(--lavender-ai);border-radius:18px;padding:13px 15px;font-weight:700;line-height:1.65;margin-top:12px}
-  @media(max-width:400px){.ai7-card{padding:15px}.ai7-doa .arabic{font-size:32px}.ustaz-fab{font-size:13px;padding:11px 14px}}
+  @media(max-width:400px){.ai7-card{padding:15px}.ai7-doa .arabic{font-size:32px}.ustaz-fab{width:48px;height:48px;min-height:48px;font-size:20px}}
+  /* Dock audio Sirah hanya saat pembaca aktif & terlihat */
+  .sirah-player{display:none}
+  body.sirah-reading.sirah-dock-visible .sirah-player{display:block}
+  .renew-shortcut{width:100%;justify-content:center;margin:6px 0 14px}
+  .btn:disabled{opacity:.45;cursor:not-allowed;transform:none}
+  /* Modal Kredit AI & Donasi Saweria */
+  .credit-modal{position:fixed;inset:0;z-index:65;background:rgba(30,27,58,.55);display:none;align-items:flex-end;justify-content:center}
+  .credit-modal.open{display:flex}
+  .credit-sheet{background:#FFFDF7;width:100%;max-width:448px;border-radius:28px 28px 0 0;padding:20px 18px calc(20px + env(safe-area-inset-bottom));max-height:92vh;overflow:auto}
+  .credit-sheet h3{margin:0;font-size:21px}
+  .credit-pack{display:flex;justify-content:space-between;align-items:center;gap:10px;width:100%;text-align:left;appearance:none;cursor:pointer;font:inherit;font-weight:800;background:#fff;color:var(--ink-dark);border:2px solid #FDE68A;border-bottom:4px solid var(--honey-gold);border-radius:18px;padding:13px 15px;margin-top:9px;min-height:56px}
+  .credit-pack.active{background:#FFFBEB;border-color:var(--honey-gold)}
+  .credit-pack b{color:#92400E;white-space:nowrap}
+  .topup-code{display:flex;gap:8px;align-items:stretch;margin-top:10px}
+  .topup-code code{flex:1;display:flex;align-items:center;justify-content:center;background:#FFFBEB;border:2px dashed var(--honey-gold);border-radius:16px;font-size:18px;font-weight:800;letter-spacing:1px;padding:12px 8px;word-break:break-all;text-align:center}
+  .credit-actions{display:grid;gap:10px;margin-top:14px}
+  .credit-actions .btn{text-align:center;text-decoration:none;display:flex;align-items:center;justify-content:center}
+  .footer-credit{margin-top:12px}
 </style>
 </head>
 <body>
@@ -378,12 +408,25 @@
       <h3 id="detailName">Ba</h3>
       <p id="detailHint">Dibaca “ba” — ketuk tombol untuk dengar</p>
       <div class="row">
-        <button class="btn" type="button" id="speakSyllable">🔊 Dengar “ba”</button>
-        <button class="btn sky" type="button" id="speakName">🔊 Nama huruf</button>
-        <button class="btn ghost" type="button" id="toTrace">✏️ Latihan tulis</button>
+        <div class="voice-group">
+          <span class="voice-label" id="syllableVoiceLabel">Bunyi “ba”</span>
+          <div class="voice-pair">
+            <button class="btn voice-btn" type="button" id="speakSyllable" title="Suara Arab bawaan HP/browser">🔊 Gratis</button>
+            <button class="btn voice-btn voice-natural" type="button" data-natural-voice="pelafalan huruf" data-natural-token="1" title="Suara Natural AI belum aktif">✨ Natural AI · 1 Token</button>
+          </div>
+        </div>
+        <div class="voice-group">
+          <span class="voice-label">Nama huruf</span>
+          <div class="voice-pair">
+            <button class="btn sky voice-btn" type="button" id="speakName" title="Suara Arab bawaan HP/browser">🔊 Gratis</button>
+            <button class="btn voice-btn voice-natural" type="button" data-natural-voice="nama huruf" data-natural-token="1" title="Suara Natural AI belum aktif">✨ Natural AI · 1 Token</button>
+          </div>
+        </div>
+        <button class="btn ghost small" type="button" id="toTrace">✏️ Latihan tulis</button>
       </div>
+      <p class="voice-note">Gratis = suara bawaan HP (bisa terdengar robotik). Natural AI belum aktif di preview ini, jadi token tidak terpotong.</p>
     </div>
-    <p class="note">Suara memakai suara Arab bawaan HP/browser. Kalau belum bunyi, naikkan volume dan coba lagi ya.</p>
+    <p class="note">Ketuk kartu huruf juga memakai suara Gratis bawaan HP/browser. Kalau belum bunyi, naikkan volume dan coba lagi ya.</p>
   </section>
 
   <!-- TRACING -->
@@ -418,7 +461,10 @@
         <span class="pill">🎯 Soal: <span id="gameRound">1</span></span>
       </div>
       <p class="q">Huruf apa yang bunyinya ini?</p>
-      <button class="btn peach" type="button" id="gamePlay">🔊 Putar Bunyi</button>
+      <div class="voice-pair centered">
+        <button class="btn peach voice-btn" type="button" id="gamePlay" title="Suara Arab bawaan HP/browser">🔊 Gratis · Putar Bunyi</button>
+        <button class="btn voice-btn voice-natural" type="button" data-natural-voice="bunyi huruf" data-natural-token="1" title="Suara Natural AI belum aktif">✨ Natural AI · 1 Token</button>
+      </div>
       <div class="options" id="gameOptions" style="margin-top:16px"></div>
       <p class="feedback" id="gameFeedback"></p>
       <button class="btn sky" type="button" id="gameNext" hidden>Soal Berikutnya ➜</button>
@@ -534,7 +580,7 @@
         <button class="btn ai" type="button" id="raporBtn" style="width:100%">✨ Buat Rapor Pintar (2 Token)</button>
         <div id="raporBox" style="margin-top:12px"></div>
         <div class="ai7-actions">
-          <a class="btn" id="raporWa" href="#" target="_blank" rel="noopener" hidden>💬 Bagikan ke WhatsApp</a>
+          <button class="btn" type="button" id="raporWa" disabled aria-disabled="true">💬 Bagikan ke WhatsApp</button>
           <button class="btn ghost" type="button" id="raporCopy" hidden>📋 Salin Rapor</button>
         </div>
         <div class="ai7-note">Preview UI: endpoint server <b>/api/ai/weekly-report</b> belum terpasang, token tidak terpotong. Rapor di atas dihitung lokal dari bintang, koin, dan progres di HP ini, bukan hasil AI.</div>
@@ -568,7 +614,8 @@
 
   <footer>
     KawanNgaji · teman belajar ngaji anak usia 4–10 tahun 🌙<br>
-    Gratis, tanpa iklan, didampingi orang tua.
+    Gratis, tanpa iklan, didampingi orang tua.<br>
+    <button class="btn gold footer-credit" type="button" id="footerCredit">✨ Kredit AI &amp; Donasi Saweria</button>
   </footer>
 </main>
 
@@ -633,7 +680,7 @@
 </div>
 
 <!-- 7A: FAB + POPUP TANYA USTAZ AI -->
-<button class="ustaz-fab" type="button" id="ustazFab" aria-haspopup="dialog">💬 Tanya Ustaz</button>
+<button class="ustaz-fab" type="button" id="ustazFab" aria-haspopup="dialog" aria-label="Tanya Ustaz AI" title="Tanya Ustaz AI">💬</button>
 <div class="ustaz-modal" id="ustazModal" role="dialog" aria-modal="true" aria-labelledby="ustazTitle">
   <div class="ustaz-sheet">
     <div class="refresh-head"><h3 id="ustazTitle">💬 Tanya Ustaz AI</h3>
@@ -648,7 +695,32 @@
     <div class="ai7-actions">
       <button class="btn ghost" type="button" id="ustazSpeak" hidden>🔊 Dengarkan Jawaban</button>
     </div>
-    <div class="ai7-note">Preview UI: endpoint server <b>/api/ai/ask-ustaz</b> belum terpasang, token tidak terpotong. Jawaban contoh di atas disiapkan lokal, bukan hasil AI.</div>
+    <div class="ai7-note" id="ustazNotice" hidden>Preview UI: endpoint server <b>/api/ai/ask-ustaz</b> belum terpasang, token tidak terpotong. Jawaban contoh di atas disiapkan lokal, bukan hasil AI.</div>
+  </div>
+</div>
+<div class="credit-modal" id="creditModal" role="dialog" aria-modal="true" aria-labelledby="creditTitle">
+  <div class="credit-sheet">
+    <div class="refresh-head"><h3 id="creditTitle">✨ Kredit AI &amp; Donasi Saweria</h3>
+      <button class="icon-btn" type="button" id="creditClose" aria-label="Tutup Kredit AI"></button></div>
+    <p class="refresh-note">Kredit AI dipakai untuk fitur Ustaz AI. Donasi membantu KawanNgaji tetap gratis untuk anak-anak 🌙</p>
+    <div class="credit-actions">
+      <a class="btn gold" id="saweriaDonate" href="https://saweria.co/kawanngaji" target="_blank" rel="noopener">💛 Donasi Kreator (Saweria)</a>
+    </div>
+    <h4 style="margin:18px 0 2px;font-family:Fredoka,sans-serif">Paket Top-up Kredit AI via Saweria</h4>
+    <div id="creditPacks">
+      <button class="credit-pack active" type="button" data-amount="10000" data-token="15"><span>Rp10.000</span><b>15 Token</b></button>
+      <button class="credit-pack" type="button" data-amount="25000" data-token="45"><span>Rp25.000</span><b>45 Token</b></button>
+      <button class="credit-pack" type="button" data-amount="50000" data-token="100"><span>Rp50.000</span><b>100 Token</b></button>
+    </div>
+    <p class="refresh-note" style="margin-top:14px">Kode Top-up Unik akunmu — tulis kode ini di pesan Saweria saat membayar, supaya kredit masuk ke akun yang benar:</p>
+    <div class="topup-code"><code id="topupCode">Masuk dulu ya</code>
+      <button class="btn ghost" type="button" id="topupCopy" disabled>📋 Salin</button></div>
+    <p class="ai7-status" id="creditStatus" role="status"></p>
+    <div class="credit-actions">
+      <a class="btn gold" id="saweriaPay" href="https://saweria.co/kawanngaji" target="_blank" rel="noopener">💛 Bayar / Top-up di Saweria</a>
+      <button class="btn ghost" type="button" id="creditLogin">👨‍👩‍👧 Masuk Akun Orang Tua</button>
+    </div>
+    <div class="ai7-note">Jujur ya: webhook server <b>/api/webhooks/saweria</b> dan endpoint AI <b>belum terpasang</b> di preview ini, jadi top-up <b>belum otomatis menambah kredit</b>. Tombol Saweria memakai alamat sementara <b>saweria.co/kawanngaji</b>. Jangan top-up dulu sampai Ayah/Bunda dapat kabar fitur kredit sudah aktif.</div>
   </div>
 </div>
 <div class="toast" id="toast"></div>
@@ -764,6 +836,31 @@ function setRepeatButtonState(btn,active){
 function resetRepeatButtons(){
   document.querySelectorAll(".repeat-active").forEach(function(btn){ setRepeatButtonState(btn,false); });
 }
+/* Suara Natural AI: endpoint belum terpasang, tidak memotong token */
+function naturalVoiceNotActive(kind,token){
+  toast("✨ Natural AI ("+kind+") belum aktif di preview ini — "+token+" Token tidak terpotong. Pakai Gratis dulu ya 🙏");
+}
+document.addEventListener("click",function(e){
+  var btn = e.target.closest ? e.target.closest("[data-natural-voice]") : null;
+  if(!btn) return;
+  naturalVoiceNotActive(btn.getAttribute("data-natural-voice")||"suara", btn.getAttribute("data-natural-token")||"1");
+});
+function makeVoicePair(freeLabel,freeClass,onFree,kind,token){
+  var pair = document.createElement("div"); pair.className = "voice-pair";
+  var free = document.createElement("button"); free.type = "button";
+  free.className = "btn voice-btn " + (freeClass||"");
+  free.textContent = "🔊 Gratis · " + freeLabel;
+  free.title = "Suara bawaan HP/browser";
+  free.addEventListener("click",onFree);
+  var natural = document.createElement("button"); natural.type = "button";
+  natural.className = "btn voice-btn voice-natural";
+  natural.textContent = "✨ Natural AI · " + (token||1) + " Token";
+  natural.title = "Suara Natural AI belum aktif";
+  natural.setAttribute("data-natural-voice",kind||"suara");
+  natural.setAttribute("data-natural-token",String(token||1));
+  pair.appendChild(free); pair.appendChild(natural);
+  return pair;
+}
 function speakArabic(text,repeat,onProgress){
   var gen = ++arabicSpeechGen;
   resetRepeatButtons();
@@ -852,7 +949,7 @@ function selectLetter(i,speak){
   document.getElementById("detailGlyph").textContent = L.f;
   document.getElementById("detailName").textContent = "Huruf "+L.name;
   document.getElementById("detailHint").textContent = "Dibaca “"+L.read+"”. "+(L.tip||"Yuk tirukan!");
-  document.getElementById("speakSyllable").textContent = "🔊 Dengar “"+L.read+"”";
+  document.getElementById("syllableVoiceLabel").textContent = "Bunyi “"+L.read+"”";
   setTraceLetter(i,false);
   if(speak){
     speakArabic(L.f);
@@ -1263,8 +1360,7 @@ function openMateri(world,node){
       var ar = document.createElement("div"); ar.className="arabic"; ar.setAttribute("dir","rtl"); ar.textContent=lesson.arabic;
       var latin = document.createElement("div"); latin.className="latin"; latin.textContent=lesson.latin;
       var p = document.createElement("p"); p.textContent=lesson.explanation;
-      var listen = document.createElement("button"); listen.type="button"; listen.className="btn sky small"; listen.textContent="🔊 Dengar";
-      listen.addEventListener("click",function(){ speakArabic(lesson.arabic.replace("→"," ")); });
+      var listen = makeVoicePair("Dengar","sky",function(){ speakArabic(lesson.arabic.replace("→"," ")); },"pelafalan huruf/kata",1);
       card.appendChild(ar); card.appendChild(latin); card.appendChild(p); card.appendChild(listen);
       grid.appendChild(card);
     });
@@ -1278,8 +1374,7 @@ function openMateri(world,node){
       var card=document.createElement("div"); card.className="lesson-card";
       var ar=document.createElement("div"); ar.className="arabic"; ar.setAttribute("dir","rtl"); ar.textContent=item;
       var p=document.createElement("p"); p.textContent="Latihan baca dulu bareng Ayah/Bunda, lalu setoran suara ke Ustaz AI.";
-      var listen=document.createElement("button"); listen.type="button"; listen.className="btn violet small"; listen.textContent="🔊 Dengar Contoh";
-      listen.addEventListener("click",function(){ speakArabic(item); });
+      var listen=makeVoicePair("Dengar Contoh","violet",function(){ speakArabic(item); },"contoh bacaan huruf",1);
       card.appendChild(ar); card.appendChild(p); card.appendChild(listen); aiGrid.appendChild(card);
     });
     box.appendChild(aiGrid);
@@ -1343,6 +1438,10 @@ function openQuiz(world,node){
     });
     card.appendChild(opts); card.appendChild(feedback); box.appendChild(card);
   });
+  var renewBtn=document.createElement("button"); renewBtn.type="button";
+  renewBtn.className="btn ai renew-shortcut"; renewBtn.textContent="✨ Buat Soal Baru AI (1 Token)";
+  renewBtn.addEventListener("click",function(){ renewQuizShortcut(); });
+  box.appendChild(renewBtn);
 }
 
 /* ---------- Jalur Peta: satu kurva S menyambung semua node, termasuk antar-dunia ---------- */
@@ -1433,6 +1532,7 @@ var SUPABASE_ANON_KEY = ""; /* TODO: anon/publishable key project qrovghhfidanck
     var s = session(), logged = !!(s && s.access_token && s.user);
     document.getElementById("authFormWrap").hidden = logged;
     document.getElementById("authLoggedWrap").hidden = !logged;
+    document.getElementById("authLogout").hidden = !logged;
     document.getElementById("authBalance").hidden = !logged;
     document.getElementById("authPillLabel").textContent = logged ? (s.user.email||"Akun") : "Masuk";
     document.getElementById("authSub").textContent = logged
@@ -1484,8 +1584,8 @@ var SUPABASE_ANON_KEY = ""; /* TODO: anon/publishable key project qrovghhfidanck
       .then(function(){ btn.disabled = false; });
   }
   document.getElementById("authPill").addEventListener("click", open);
-  document.getElementById("aiCreditPill").addEventListener("click", open);
-  document.getElementById("navCredit").addEventListener("click", open);
+  document.getElementById("aiCreditPill").addEventListener("click", function(){ openCreditModal(); });
+  document.getElementById("navCredit").addEventListener("click", function(){ openCreditModal(); });
   document.getElementById("authClose").addEventListener("click", close);
   document.getElementById("authClose2").addEventListener("click", close);
   backdrop.addEventListener("click", function(e){ if(e.target===backdrop) close(); });
@@ -1499,6 +1599,7 @@ var SUPABASE_ANON_KEY = ""; /* TODO: anon/publishable key project qrovghhfidanck
   document.getElementById("navReward").addEventListener("click",function(){
     toast("🏆 Bintangmu: "+stars+" ⭐ · Koin: "+coins+" 🪙");
   });
+  window.openAuthModal = open;
   render(); refreshBalance();
 })();
 
@@ -1586,6 +1687,7 @@ function renderSirahCatalog(){
   var box = document.getElementById("sirahCatalog");
   var html = '<div class="sirah-hero"><h3>Dongeng Sirah Sebelum Tidur 🌙</h3>'
     + '<p>Tiga kisah nabi gratis untuk dibaca dan didengar sebelum tidur, plus koleksi cerita AI. Selesai kuisnya dapat +20 koin 🪙</p></div>';
+  html += '<button class="btn ai renew-shortcut" type="button" id="sirahRenewBtn">✨ Buat Soal Baru AI (1 Token)</button>';
   html += refreshAiButtonHtml();
   html += '<h3 class="sirah-section-title">Cerita AI Koleksiku</h3>';
   var ai = sirahAiStories();
@@ -1632,7 +1734,7 @@ function highlightSirahPara(scroll){
 function updateSirahPlayBtn(){
   var btn = document.getElementById("sirahPlayBtn");
   if(!btn) return;
-  btn.innerHTML = (sirahPlaying && !sirahPaused) ? iconSvg("pause")+"<span>Jeda</span>" : iconSvg("play")+"<span>Dengar Cerita</span>";
+  btn.innerHTML = (sirahPlaying && !sirahPaused) ? iconSvg("pause")+"<span>Jeda</span>" : iconSvg("play")+"<span>Gratis · Dengar Cerita</span>";
 }
 function clearSirahSleep(){ if(sirahSleepTimer){ clearTimeout(sirahSleepTimer); sirahSleepTimer = null; } }
 function stopSirahAudio(){
@@ -1696,8 +1798,27 @@ function armSirahSleep(){
     }, mins*60000);
   }
 }
+var sirahDockObserver=null, sirahDockSuppressed=false;
+function updateSirahDock(){
+  var reader=document.getElementById("sirahReader");
+  var show=!!(sirahStory && reader && !reader.hidden && !sirahDockSuppressed && document.body.classList.contains("sirah-reading"));
+  document.body.classList.toggle("sirah-dock-visible", show);
+}
+function watchSirahDock(){
+  if(sirahDockObserver) sirahDockObserver.disconnect();
+  var card=document.getElementById("sirahReaderCard");
+  if(!card || !("IntersectionObserver" in window)){ updateSirahDock(); return; }
+  sirahDockObserver=new IntersectionObserver(function(entries){
+    var visible=entries[0] && entries[0].isIntersecting;
+    document.body.classList.toggle("sirah-dock-visible", !!(visible && sirahStory && !sirahDockSuppressed));
+  },{threshold:0.02});
+  sirahDockObserver.observe(card);
+}
 function closeSirah(){
   stopSirahAudio();
+  sirahDockSuppressed=true;
+  document.body.classList.remove("sirah-dock-visible");
+  if(sirahDockObserver) sirahDockObserver.disconnect();
   sirahStory = null;
   document.body.classList.remove("sirah-reading");
   document.getElementById("sirahReader").hidden = true;
@@ -1710,7 +1831,7 @@ function openSirah(id){
   allSirahStories().forEach(function(x){ if(x.id===id) st = x; });
   if(!st) return;
   stopSirahAudio();
-  sirahStory = st; sirahParaIdx = 0; sirahQuizRight = {};
+  sirahStory = st; sirahParaIdx = 0; sirahQuizRight = {}; sirahDockSuppressed=false;
   var reader = document.getElementById("sirahReader");
   var html = '<div class="sirah-reader'+(sirahNight?" night":"")+'" id="sirahReaderCard">'
     + '<div class="reader-top"><button class="btn ghost small" type="button" id="sirahBack">'+iconSvg("arrowLeft")+'<span>Cerita</span></button>'
@@ -1722,8 +1843,11 @@ function openSirah(id){
     html += '<p class="sirah-para" data-para="'+i+'" title="Ketuk untuk dengar dari sini">'+escHtml(p)+'</p>';
   });
   html += '<div class="sirah-player"><div class="row">'
-    + '<button class="btn violet sirah-play" type="button" id="sirahPlayBtn">'+iconSvg("play")+'<span>Dengar Cerita</span></button>'
-    + '<button class="btn ghost small" type="button" id="sirahStopBtn">'+iconSvg("x")+'<span>Berhenti</span></button></div>'
+    + '<div class="voice-pair">'
+    + '<button class="btn violet voice-btn" type="button" id="sirahPlayBtn" title="Suara Indonesia bawaan HP/browser">'+iconSvg("play")+'<span>Gratis · Dengar Cerita</span></button>'
+    + '<button class="btn voice-btn voice-natural" type="button" data-natural-voice="cerita Sirah" data-natural-token="1" title="Suara Natural AI belum aktif">✨ Natural AI · 1 Token</button></div>'
+    + '<button class="btn ghost small voice-btn" type="button" id="sirahStopBtn">'+iconSvg("x")+'<span>Berhenti</span></button></div>'
+    + '<p class="voice-note">Gratis = suara bawaan HP. Natural AI (1 Token/cerita) belum aktif, token tidak terpotong.</p>'
     + '<div class="sirah-seg"><span class="seg-label">Kecepatan:</span>'
     + '<button type="button" data-rate="0.85"'+(sirahRate===0.85?' class="active"':'')+'>0.85x Tenang</button>'
     + '<button type="button" data-rate="1"'+(sirahRate===1?' class="active"':'')+'>1.0x Normal</button></div>'
@@ -1754,7 +1878,7 @@ function openSirah(id){
     this.setAttribute("aria-pressed", sirahNight ? "true" : "false");
   });
   document.getElementById("sirahPlayBtn").addEventListener("click",toggleSirahPlay);
-  document.getElementById("sirahStopBtn").addEventListener("click",function(){ stopSirahAudio(); sirahParaIdx = 0; highlightSirahPara(false); });
+  document.getElementById("sirahStopBtn").addEventListener("click",function(){ stopSirahAudio(); sirahParaIdx = 0; highlightSirahPara(false); sirahDockSuppressed=true; updateSirahDock(); });
   reader.querySelectorAll("[data-rate]").forEach(function(btn){
     btn.addEventListener("click",function(){
       sirahRate = parseFloat(btn.getAttribute("data-rate"));
@@ -1765,15 +1889,18 @@ function openSirah(id){
   document.getElementById("sirahSleep").addEventListener("change",function(){ if(sirahPlaying) armSirahSleep(); });
   reader.querySelectorAll(".sirah-para").forEach(function(el){
     el.addEventListener("click",function(){
+      sirahDockSuppressed=false; updateSirahDock();
       sirahParaIdx = parseInt(el.getAttribute("data-para"),10);
       highlightSirahPara(false);
       if(sirahPlaying){ sirahPaused=false; speakSirahPara(); }
     });
   });
   bindRefreshButtons(reader);
+  document.getElementById("sirahRenewBtn").addEventListener("click",function(){ renewQuizShortcut(); });
   reader.querySelectorAll("[data-quiz]").forEach(function(btn){
     btn.addEventListener("click",function(){ answerSirahQuiz(btn); });
   });
+  watchSirahDock(); updateSirahDock();
   reader.scrollIntoView({behavior:"smooth"});
 }
 function answerSirahQuiz(btn){
@@ -1909,6 +2036,7 @@ function showUstazAnswer(text){
   var box = document.getElementById("ustazAnswer");
   box.textContent = text;
   box.style.display = "block";
+  document.getElementById("ustazNotice").hidden = !text;
   document.getElementById("ustazSpeak").hidden = !text;
 }
 (function initUstaz(){
@@ -2021,13 +2149,16 @@ document.getElementById("raporBtn").addEventListener("click", function(){
     "🔤 Huruf yang sudah didengar: "+heardCount+"/28\n"+
     "📖 Cerita Sirah selesai: "+doneSirah+"\n\n"+
     "Tips 7 hari ke depan:\n"+tips.join("\n")+"\n\n"+
-    "Belajar ngaji sambil berpetualang di kawanngaji.vercel.app";
+    "Belajar ngaji sambil berpetualang di https://kawanngaji.vercel.app";
   document.getElementById("raporBox").innerHTML = '<div class="ai7-report">'+escHtml(raporText)+'</div>'+
     '<p class="ai7-status">'+escHtml(ai7NotActive("/api/ai/weekly-report", 2))+' Rapor ini dihitung lokal dari progres di HP ini.</p>';
   var wa = document.getElementById("raporWa");
-  wa.href = "https://wa.me/?text="+encodeURIComponent(raporText);
-  wa.hidden = false;
+  wa.disabled = false; wa.removeAttribute("aria-disabled");
   document.getElementById("raporCopy").hidden = false;
+});
+document.getElementById("raporWa").addEventListener("click", function(){
+  if(!raporText || this.disabled) return;
+  window.open("https://wa.me/?text="+encodeURIComponent(raporText), "_blank", "noopener");
 });
 document.getElementById("raporCopy").addEventListener("click", function(){
   if(!raporText) return;
@@ -2105,6 +2236,65 @@ renderNodeStatus();
 renderSirahCatalog();
 drawPaths();
 requestAnimationFrame(drawPaths);
+
+/* ---------- Kredit AI & Donasi Saweria (preview, webhook belum aktif) ----------
+   Alamat Saweria sementara (pengganti NEXT_PUBLIC_SAWERIA_URL di web statis).
+   Webhook /api/webhooks/saweria belum terpasang: top-up belum menambah kredit. */
+var SAWERIA_URL = "https://saweria.co/kawanngaji";
+function renewQuizShortcut(){
+  renderRenewQuiz();
+  document.getElementById("renewStatus").textContent = ai7NotActive("/api/ai/renew-quiz", 1)+" Soal contoh lokal baru sudah dibuat di bawah ini.";
+  document.getElementById("renewCard").scrollIntoView({behavior:"smooth"});
+}
+function currentTopupCode(){
+  try{
+    var s = JSON.parse(localStorage.getItem("kawanngaji_session")||"null");
+    if(s && s.user){
+      var meta = s.user.user_metadata || {};
+      return meta.topup_code || s.user.topup_code || "";
+    }
+  }catch(e){}
+  return localStorage.getItem("kawanngaji_topup_code") || "";
+}
+function refreshCreditModal(){
+  var code = currentTopupCode();
+  document.getElementById("topupCode").textContent = code || "Masuk dulu ya";
+  document.getElementById("topupCopy").disabled = !code;
+  document.getElementById("creditStatus").textContent = code
+    ? "Salin kode ini, lalu tulis di pesan Saweria saat top-up."
+    : "Masuk akun orang tua dulu untuk melihat Kode Top-up Unikmu. Kode belum dibuat di preview ini.";
+  document.getElementById("saweriaDonate").href = SAWERIA_URL;
+  document.getElementById("saweriaPay").href = SAWERIA_URL;
+}
+function openCreditModal(){
+  refreshCreditModal();
+  document.getElementById("creditModal").classList.add("open");
+}
+function closeCreditModal(){ document.getElementById("creditModal").classList.remove("open"); }
+(function initCredit(){
+  document.getElementById("creditClose").innerHTML = iconSvg("x");
+  document.getElementById("creditClose").addEventListener("click", closeCreditModal);
+  document.getElementById("creditModal").addEventListener("click", function(e){ if(e.target===this) closeCreditModal(); });
+  document.getElementById("footerCredit").addEventListener("click", openCreditModal);
+  document.querySelectorAll("#creditPacks .credit-pack").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      document.querySelectorAll("#creditPacks .credit-pack").forEach(function(b){ b.classList.toggle("active", b===btn); });
+      document.getElementById("creditStatus").textContent =
+        "Paket dipilih: Rp"+Number(btn.getAttribute("data-amount")).toLocaleString("id-ID")+" = "+btn.getAttribute("data-token")+" Token. Tulis Kode Top-up Unikmu di pesan Saweria ya.";
+    });
+  });
+  document.getElementById("topupCopy").addEventListener("click", function(){
+    var code = currentTopupCode(); if(!code) return;
+    function done(){ toast("📋 Kode top-up tersalin!"); }
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(code).then(done).catch(function(){ toast("Belum bisa menyalin, catat kodenya ya"); });
+    } else { toast("Belum bisa menyalin, catat kodenya ya"); }
+  });
+  document.getElementById("creditLogin").addEventListener("click", function(){
+    closeCreditModal();
+    if(window.openAuthModal) window.openAuthModal();
+  });
+})();
 </script>
 </body>
 </html>
