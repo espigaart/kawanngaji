@@ -229,7 +229,7 @@
   .sirah-card b{display:block;font-size:16px;line-height:1.3;margin:1px 0 3px}
   .sirah-card small{color:var(--ink-muted);font-weight:700;font-size:12.5px}
   .sirah-badge{display:inline-block;background:#FEF3C7;color:#92400E;border:2px solid var(--honey-gold);border-radius:999px;padding:1px 9px;font-size:11.5px;font-weight:800;margin-left:6px;vertical-align:1px}
-  .sirah-reader{background:#fff;border:2px solid #EDE9FE;border-bottom:4px solid #DDD6FE;border-radius:28px;box-shadow:var(--clay-shadow);padding:18px 18px 232px;transition:background .3s,color .3s}
+  .sirah-reader{background:#fff;border:2px solid #EDE9FE;border-bottom:4px solid #DDD6FE;border-radius:28px;box-shadow:var(--clay-shadow);padding:18px 18px 224px /* pb-56 */;transition:background .3s,color .3s}
   .sirah-reader.night{background:linear-gradient(180deg,#1E1B3A,#2B2652);color:#FEF3C7;border-color:#3730A3;border-bottom-color:#1E1B3A}
   .sirah-reader .reader-top{display:flex;align-items:center;gap:10px;margin-bottom:12px}
   .sirah-reader h3{margin:0;font-size:21px;line-height:1.3;font-weight:600;flex:1;min-width:0}
@@ -354,6 +354,21 @@
   .credit-actions{display:grid;gap:10px;margin-top:14px}
   .credit-actions .btn{text-align:center;text-decoration:none;display:flex;align-items:center;justify-content:center}
   .footer-credit{margin-top:12px}
+  /* Maskot kucing oren peci mini */
+  .hero-mascot{position:absolute;right:8px;bottom:4px;width:118px;height:auto;z-index:1;pointer-events:none;animation:mascotFloat 3.2s ease-in-out infinite;filter:drop-shadow(0 10px 14px rgba(30,41,59,.18))}
+  .hero{padding-right:126px}.hero h2,.hero p{padding-right:0}
+  @keyframes mascotFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+  @media(max-width:400px){.hero{padding-right:104px}.hero-mascot{width:96px;right:4px}}
+  @media(prefers-reduced-motion:reduce){.hero-mascot{animation:none}}
+  .ustaz-fab{overflow:hidden;padding:0;background:#EDE9FE}
+  .ustaz-fab img{width:100%;height:100%;object-fit:cover;object-position:50% 18%;border-radius:50%;display:block}
+  .sirah-hero{padding-right:132px;min-height:112px}
+  .sirah-hero-mascot{position:absolute;right:8px;bottom:2px;width:116px;height:auto;pointer-events:none;filter:drop-shadow(0 8px 12px rgba(0,0,0,.25))}
+  @media(max-width:400px){.sirah-hero{padding-right:108px}.sirah-hero-mascot{width:98px}}
+  .sirah-sleep-mascot{display:none;text-align:center;margin:2px 0 10px}
+  .sirah-sleep-mascot img{width:150px;height:auto}
+  .sirah-reader.night .sirah-sleep-mascot{display:block}
+  .sirah-end-actions{display:grid;gap:2px}
 </style>
 </head>
 <body>
@@ -381,6 +396,7 @@
     <h2>Assalamu'alaikum, Anak Hebat! 👋</h2>
     <p>Yuk jalan di Peta Petualangan: kenal huruf hijaiyah, latihan menulis, main tebak huruf, lalu hafalan surat pendek.</p>
     <a href="#peta"><button class="btn" type="button">▶ Mulai Petualangan</button></a>
+    <img class="hero-mascot" src="mascot/mascot-hero.png" alt="Maskot kucing oren berpeci menyapa sambil memegang buku" width="353" height="480">
   </div>
 
   <!-- PETA PETUALANGAN -->
@@ -641,13 +657,12 @@
       </label>
       <div class="auth-actions">
         <button class="btn ai" type="button" id="authSubmit">Masuk</button>
-        <button class="btn ghost" type="button" id="authClose">Nanti saja</button>
       </div>
     </div>
     <div class="auth-actions" id="authLoggedWrap" hidden>
       <button class="btn ghost" type="button" id="authLogout">Keluar</button>
-      <button class="btn" type="button" id="authClose2">Tutup</button>
     </div>
+    <div class="auth-actions"><button class="btn ghost" type="button" id="authClose">Tutup</button></div>
     <p class="auth-msg" id="authMsg" role="status"></p>
   </div>
 </div>
@@ -680,7 +695,7 @@
 </div>
 
 <!-- 7A: FAB + POPUP TANYA USTAZ AI -->
-<button class="ustaz-fab" type="button" id="ustazFab" aria-haspopup="dialog" aria-label="Tanya Ustaz AI" title="Tanya Ustaz AI">💬</button>
+<button class="ustaz-fab" type="button" id="ustazFab" aria-haspopup="dialog" aria-label="Tanya Ustaz AI" title="Tanya Ustaz AI"><img src="mascot/mascot-hero.png" alt="" aria-hidden="true"></button>
 <div class="ustaz-modal" id="ustazModal" role="dialog" aria-modal="true" aria-labelledby="ustazTitle">
   <div class="ustaz-sheet">
     <div class="refresh-head"><h3 id="ustazTitle">💬 Tanya Ustaz AI</h3>
@@ -704,7 +719,7 @@
       <button class="icon-btn" type="button" id="creditClose" aria-label="Tutup Kredit AI"></button></div>
     <p class="refresh-note">Kredit AI dipakai untuk fitur Ustaz AI. Donasi membantu KawanNgaji tetap gratis untuk anak-anak 🌙</p>
     <div class="credit-actions">
-      <a class="btn gold" id="saweriaDonate" href="https://saweria.co/kawanngaji" target="_blank" rel="noopener">💛 Donasi Kreator (Saweria)</a>
+      <a class="btn gold" id="saweriaDonate" href="https://saweria.co/EspigArtStudio" target="_blank" rel="noopener">💛 Donasi Kreator (Saweria)</a>
     </div>
     <h4 style="margin:18px 0 2px;font-family:Fredoka,sans-serif">Paket Top-up Kredit AI via Saweria</h4>
     <div id="creditPacks">
@@ -717,10 +732,10 @@
       <button class="btn ghost" type="button" id="topupCopy" disabled>📋 Salin</button></div>
     <p class="ai7-status" id="creditStatus" role="status"></p>
     <div class="credit-actions">
-      <a class="btn gold" id="saweriaPay" href="https://saweria.co/kawanngaji" target="_blank" rel="noopener">💛 Bayar / Top-up di Saweria</a>
+      <a class="btn gold" id="saweriaPay" href="https://saweria.co/EspigArtStudio" target="_blank" rel="noopener">💛 Bayar / Top-up di Saweria</a>
       <button class="btn ghost" type="button" id="creditLogin">👨‍👩‍👧 Masuk Akun Orang Tua</button>
     </div>
-    <div class="ai7-note">Jujur ya: webhook server <b>/api/webhooks/saweria</b> dan endpoint AI <b>belum terpasang</b> di preview ini, jadi top-up <b>belum otomatis menambah kredit</b>. Tombol Saweria memakai alamat sementara <b>saweria.co/kawanngaji</b>. Jangan top-up dulu sampai Ayah/Bunda dapat kabar fitur kredit sudah aktif.</div>
+    <div class="ai7-note">Jujur ya: webhook server <b>/api/webhooks/saweria</b> dan endpoint AI <b>belum terpasang</b> di preview ini, jadi top-up <b>belum otomatis menambah kredit</b>. Tombol Saweria memakai alamat <b>saweria.co/EspigArtStudio</b>. Jangan top-up dulu sampai Ayah/Bunda dapat kabar fitur kredit sudah aktif.</div>
   </div>
 </div>
 <div class="toast" id="toast"></div>
@@ -1587,7 +1602,6 @@ var SUPABASE_ANON_KEY = ""; /* TODO: anon/publishable key project qrovghhfidanck
   document.getElementById("aiCreditPill").addEventListener("click", function(){ openCreditModal(); });
   document.getElementById("navCredit").addEventListener("click", function(){ openCreditModal(); });
   document.getElementById("authClose").addEventListener("click", close);
-  document.getElementById("authClose2").addEventListener("click", close);
   backdrop.addEventListener("click", function(e){ if(e.target===backdrop) close(); });
   document.getElementById("authTabLogin").addEventListener("click", function(){ setMode("login"); });
   document.getElementById("authTabRegister").addEventListener("click", function(){ setMode("register"); });
@@ -1686,7 +1700,8 @@ function bindRefreshButtons(scope){
 function renderSirahCatalog(){
   var box = document.getElementById("sirahCatalog");
   var html = '<div class="sirah-hero"><h3>Dongeng Sirah Sebelum Tidur 🌙</h3>'
-    + '<p>Tiga kisah nabi gratis untuk dibaca dan didengar sebelum tidur, plus koleksi cerita AI. Selesai kuisnya dapat +20 koin 🪙</p></div>';
+    + '<p>Tiga kisah nabi gratis untuk dibaca dan didengar sebelum tidur, plus koleksi cerita AI. Selesai kuisnya dapat +20 koin 🪙</p>'
+    + '<img class="sirah-hero-mascot" src="mascot/mascot-sleep.png" alt="Maskot kucing oren tidur di bulan sabit"></div>';
   html += '<button class="btn ai renew-shortcut" type="button" id="sirahRenewBtn">✨ Buat Soal Baru AI (1 Token)</button>';
   html += refreshAiButtonHtml();
   html += '<h3 class="sirah-section-title">Cerita AI Koleksiku</h3>';
@@ -1700,6 +1715,7 @@ function renderSirahCatalog(){
     btn.addEventListener("click",function(){ openSirah(btn.getAttribute("data-sirah")); });
   });
   bindRefreshButtons(box);
+  var rb=document.getElementById("sirahRenewBtn"); if(rb) rb.addEventListener("click",function(){ renewQuizShortcut(); });
 }
 var REFRESH_CHOICES = ["Acak Kisah Nabi Baru","Nabi Nuh AS","Nabi Yusuf AS","Nabi Musa AS","Nabi Yunus AS","Nabi Ismail AS","Nabi Dawud AS","Akhlak Rasulullah SAW"];
 function openRefreshModal(){
@@ -1838,7 +1854,8 @@ function openSirah(id){
     + '<button class="night-toggle" type="button" id="sirahNightBtn" aria-pressed="'+(sirahNight?"true":"false")+'">'+(sirahNight?"☀️ Mode Siang":"🌙 Mode Tidur")+'</button></div>'
     + '<h3>'+escHtml(st.cover_emoji)+" "+escHtml(st.title)+'</h3>'
     + '<p class="reader-meta">'+escHtml(st.prophet)+' · '+escHtml(st.category)+' · ±'+st.reading_minutes+' menit'
-    + (sirahDone[st.id]?' <span class="sirah-badge">✓ Sudah Dibaca</span>':'')+'</p>';
+    + (sirahDone[st.id]?' <span class="sirah-badge">✓ Sudah Dibaca</span>':'')+'</p>'
+    + '<div class="sirah-sleep-mascot"><img src="mascot/mascot-sleep.png" alt="Maskot kucing oren tidur di bulan sabit"></div>';
   st.paragraphs.forEach(function(p,i){
     html += '<p class="sirah-para" data-para="'+i+'" title="Ketuk untuk dengar dari sini">'+escHtml(p)+'</p>';
   });
@@ -1862,7 +1879,7 @@ function openSirah(id){
     });
     html += '</div><p class="quiz-feedback" id="sirahQuizFb'+qi+'"></p></div>';
   });
-  html += refreshAiButtonHtml();
+  html += '<div class="sirah-end-actions"><button class="btn ai renew-shortcut" type="button" id="sirahQuizRenewBtn">✨ Buat Soal Baru AI (1 Token)</button>' + refreshAiButtonHtml() + '</div>';
   html += '</div>';
   reader.innerHTML = html;
   reader.hidden = false;
@@ -1896,7 +1913,7 @@ function openSirah(id){
     });
   });
   bindRefreshButtons(reader);
-  document.getElementById("sirahRenewBtn").addEventListener("click",function(){ renewQuizShortcut(); });
+  document.getElementById("sirahQuizRenewBtn").addEventListener("click",function(){ renewQuizShortcut(); });
   reader.querySelectorAll("[data-quiz]").forEach(function(btn){
     btn.addEventListener("click",function(){ answerSirahQuiz(btn); });
   });
@@ -2169,6 +2186,7 @@ document.getElementById("raporCopy").addEventListener("click", function(){
 });
 
 /* --- 7B: Sertifikat canvas PNG lokal --- */
+var certMascot = new Image(); certMascot.onload = function(){ drawCertificate(); }; certMascot.src = "mascot/mascot-hero.png";
 function drawCertificate(){
   var canvas = document.getElementById("certCanvas");
   var ctx = canvas.getContext("2d");
@@ -2182,6 +2200,7 @@ function drawCertificate(){
   ctx.textAlign = "center"; ctx.fillStyle = "#1E293B";
   ctx.font = "700 44px Fredoka, Nunito, sans-serif";
   ctx.fillText("🌙 KawanNgaji", 600, 150);
+  if(certMascot.complete && certMascot.naturalWidth) ctx.drawImage(certMascot, 958, 78, 132, 180);
   ctx.font = "600 58px Fredoka, Nunito, sans-serif"; ctx.fillStyle = "#7C3AED";
   ctx.fillText("Sertifikat Lulus Bab", 600, 235);
   ctx.font = "700 30px Nunito, sans-serif"; ctx.fillStyle = "#64748B";
@@ -2238,9 +2257,9 @@ drawPaths();
 requestAnimationFrame(drawPaths);
 
 /* ---------- Kredit AI & Donasi Saweria (preview, webhook belum aktif) ----------
-   Alamat Saweria sementara (pengganti NEXT_PUBLIC_SAWERIA_URL di web statis).
+   Alamat Saweria resmi EspigArtStudio (pengganti NEXT_PUBLIC_SAWERIA_URL di web statis).
    Webhook /api/webhooks/saweria belum terpasang: top-up belum menambah kredit. */
-var SAWERIA_URL = "https://saweria.co/kawanngaji";
+var SAWERIA_URL = "https://saweria.co/EspigArtStudio";
 function renewQuizShortcut(){
   renderRenewQuiz();
   document.getElementById("renewStatus").textContent = ai7NotActive("/api/ai/renew-quiz", 1)+" Soal contoh lokal baru sudah dibuat di bawah ini.";
