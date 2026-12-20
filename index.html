@@ -719,6 +719,15 @@
     <div class="refresh-head"><h3 id="creditTitle">✨ Kredit AI &amp; Donasi Saweria</h3>
       <button class="icon-btn" type="button" id="creditClose" aria-label="Tutup Kredit AI"></button></div>
     <p class="refresh-note">Kredit AI dipakai untuk fitur Ustaz AI. Donasi membantu KawanNgaji tetap gratis untuk anak-anak 🌙</p>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:6px;background:#fff;border:2px solid #F1E9D2;border-radius:16px;margin:12px 0">
+      <button type="button" id="creditTabBtnTopup" style="padding:9px;border:0;border-radius:12px;background:#0D9488;color:#fff;font-weight:800;font-family:Nunito,sans-serif;cursor:pointer">Top-up</button>
+      <button type="button" id="creditTabBtnRiwayat" style="padding:9px;border:0;border-radius:12px;background:transparent;color:#64748B;font-weight:800;font-family:Nunito,sans-serif;cursor:pointer">Riwayat Pembelian</button>
+    </div>
+    <div id="creditTabRiwayat" hidden>
+      <h4 style="margin:6px 0 2px;font-family:Fredoka,sans-serif">🧾 Riwayat Pembelian</h4>
+      <div id="purchaseHistory" class="refresh-note">Masuk akun orang tua dulu untuk melihat riwayat pembelian.</div>
+    </div>
+    <div id="creditTabTopup">
     <div class="credit-actions">
       <a class="btn gold" id="saweriaDonate" href="https://saweria.co/EspigArtStudio" target="_blank" rel="noopener">💛 Donasi Kreator (Saweria)</a>
     </div>
@@ -735,6 +744,7 @@
     <div class="credit-actions">
       <a class="btn gold" id="saweriaPay" href="https://saweria.co/EspigArtStudio" target="_blank" rel="noopener">💛 Bayar / Top-up di Saweria</a>
       <button class="btn ghost" type="button" id="creditLogin">👨‍👩‍👧 Masuk Akun Orang Tua</button>
+    </div>
     </div>
     <div class="ai7-note preview-note credit-note">Jujur ya: webhook server <b>/api/webhooks/saweria</b> dan endpoint AI <b>belum terpasang</b> di preview ini, jadi top-up <b>belum otomatis menambah kredit</b>. Tombol Saweria memakai alamat <b>saweria.co/EspigArtStudio</b>. Jangan top-up dulu sampai Ayah/Bunda dapat kabar fitur kredit sudah aktif.</div>
   </div>
@@ -1660,6 +1670,8 @@ function aiIsFallback(e){ return e && (e.status===503 || e.status===404); }
         document.getElementById("authBalanceCount").textContent =
           bal===null ? "belum aktif, tunggu aktivasi admin" : bal+" kredit";
         if(j.topup_code) localStorage.setItem("kawanngaji_topup_code", j.topup_code);
+        window.ngajiPurchases = Array.isArray(j.purchases) ? j.purchases : [];
+        if(typeof renderPurchaseHistory==="function") renderPurchaseHistory();
         if(typeof refreshCreditModal==="function") refreshCreditModal();
       }).catch(function(){
         document.getElementById("authBalanceCount").textContent = "gagal dimuat";
@@ -2528,8 +2540,36 @@ function openCreditModal(){
   document.getElementById("creditModal").classList.add("open");
 }
 function closeCreditModal(){ document.getElementById("creditModal").classList.remove("open"); }
+function renderPurchaseHistory(){
+  var box = document.getElementById("purchaseHistory"); if(!box) return;
+  var logged = false;
+  try{ var s = JSON.parse(localStorage.getItem("kawanngaji_session")||"null");
+    logged = !!(s && s.access_token && s.user); }catch(e){}
+  if(!logged){ box.textContent = "Masuk akun orang tua dulu untuk melihat riwayat pembelian."; return; }
+  var list = window.ngajiPurchases || [];
+  if(!list.length){ box.textContent = "Belum ada pembelian. Paket top-up yang Ayah/Bunda beli akan muncul di sini."; return; }
+  box.innerHTML = list.map(function(p){
+    var esc = function(s){ return String(s==null?"":s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];}); };
+    var tgl = p.created_at ? new Date(p.created_at).toLocaleString("id-ID",{day:"numeric",month:"short",year:"numeric",hour:"2-digit",minute:"2-digit"}) : "";
+    var rp = p.amount_idr ? " • Rp"+Number(p.amount_idr).toLocaleString("id-ID") : "";
+    var ref = p.ref ? " • Ref "+esc(p.ref) : "";
+    return '<div style="padding:9px 0;border-bottom:2px solid #F1E9D2"><b>'+esc(p.package_name)+'</b><br>'+esc(tgl)+rp+ref+
+      '<br><b style="color:#0D9488">+'+Number(p.tokens).toLocaleString("id-ID")+' Token</b> • '+esc(p.status)+'</div>';
+  }).join("");
+}
+function showCreditTab(name){
+  var riwayat = name==="riwayat";
+  document.getElementById("creditTabTopup").hidden = riwayat;
+  document.getElementById("creditTabRiwayat").hidden = !riwayat;
+  var bT = document.getElementById("creditTabBtnTopup"), bR = document.getElementById("creditTabBtnRiwayat");
+  bT.style.background = riwayat ? "transparent" : "#0D9488"; bT.style.color = riwayat ? "#64748B" : "#fff";
+  bR.style.background = riwayat ? "#0D9488" : "transparent"; bR.style.color = riwayat ? "#fff" : "#64748B";
+  if(riwayat){ renderPurchaseHistory(); if(window.refreshNgajiBalance) window.refreshNgajiBalance(); }
+}
 (function initCredit(){
   document.getElementById("creditClose").innerHTML = iconSvg("x");
+  document.getElementById("creditTabBtnTopup").addEventListener("click", function(){ showCreditTab("topup"); });
+  document.getElementById("creditTabBtnRiwayat").addEventListener("click", function(){ showCreditTab("riwayat"); });
   document.getElementById("creditClose").addEventListener("click", closeCreditModal);
   document.getElementById("creditModal").addEventListener("click", function(e){ if(e.target===this) closeCreditModal(); });
   document.getElementById("footerCredit").addEventListener("click", openCreditModal);
