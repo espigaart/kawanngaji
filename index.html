@@ -1642,27 +1642,34 @@ function aiIsFallback(e){ return e && (e.status===503 || e.status===404); }
       }); });
   }
   function refreshBalance(){
-    var s = session(); if(!s || !SUPABASE_ANON_KEY) return Promise.resolve();
-    var uid = encodeURIComponent(s.user.id);
-    var walletReq = api("/rest/v1/ngaji_token_wallets?select=balance&user_id=eq."+uid)
-      .then(function(rows){
-        var bal = (rows && rows[0]) ? rows[0].balance : null;
+    var s = session(); if(!s || !s.access_token) return Promise.resolve();
+    /* Saldo + kode top-up diambil lewat server (/api/profile): server yang
+       memastikan profil, dompet, dan kode top-up akun ini benar-benar ada
+       (akun lama dari web lain belum tentu punya baris ngaji_profiles,
+       jadi membaca tabel langsung dari browser bisa kosong selamanya). */
+    return fetch("/api/profile", { method:"POST",
+      headers:{ "Content-Type":"application/json", "Authorization":"Bearer "+s.access_token },
+      body:"{}" })
+      .then(function(r){ return r.json().catch(function(){ return {}; }).then(function(j){
+        if(!r.ok) throw new Error(j.error||("Gagal ("+r.status+")"));
+        return j;
+      }); })
+      .then(function(j){
+        var bal = (typeof j.balance==="number") ? j.balance : null;
         document.getElementById("aiCreditCount").textContent = bal===null ? "–" : bal;
         document.getElementById("authBalanceCount").textContent =
           bal===null ? "belum aktif, tunggu aktivasi admin" : bal+" kredit";
-      }).catch(function(){ document.getElementById("authBalanceCount").textContent = "gagal dimuat"; });
-    /* Kode top-up unik ada di ngaji_profiles, bukan di metadata akun.
-       Ambil dari profil sendiri (RLS) agar modal Kredit bisa menampilkannya
-       untuk ditulis di pesan Saweria. */
-    var profileReq = api("/rest/v1/ngaji_profiles?select=topup_code&id=eq."+uid)
-      .then(function(rows){
-        var code = (rows && rows[0] && rows[0].topup_code) || "";
-        if(code){
-          localStorage.setItem("kawanngaji_topup_code", code);
-          if(typeof refreshCreditModal==="function") refreshCreditModal();
+        if(j.topup_code) localStorage.setItem("kawanngaji_topup_code", j.topup_code);
+        if(typeof refreshCreditModal==="function") refreshCreditModal();
+      }).catch(function(){
+        document.getElementById("authBalanceCount").textContent = "gagal dimuat";
+        if(typeof refreshCreditModal==="function") refreshCreditModal();
+        if(!currentTopupCode()){
+          document.getElementById("topupCode").textContent = "Gagal dimuat";
+          document.getElementById("creditStatus").textContent =
+            "Kode top-up gagal dimuat. Tutup lalu buka lagi menu Kredit ya.";
         }
-      }).catch(function(){ /* kode top-up gagal dimuat, saldo tetap jalan */ });
-    return Promise.all([walletReq, profileReq]);
+      });
   }
   window.refreshNgajiBalance = refreshBalance;
   function submit(){
@@ -1677,6 +1684,7 @@ function aiIsFallback(e){ return e && (e.status===503 || e.status===404); }
       : api("/auth/v1/token?grant_type=password", { method:"POST", body:{ email:email, password:password } });
     req.then(function(j){
       if(j.access_token && j.user){
+        localStorage.removeItem("kawanngaji_topup_code");
         saveSession({ access_token:j.access_token, refresh_token:j.refresh_token,
           expires_at: Date.now()+(j.expires_in||3600)*1000, user:j.user });
         setMsg(""); toast("Assalamu'alaikum, Ayah/Bunda! 👋"); render(); return refreshBalance();
@@ -2491,21 +2499,26 @@ function renewQuizShortcut(){
 function currentTopupCode(){
   try{
     var s = JSON.parse(localStorage.getItem("kawanngaji_session")||"null");
-    if(s && s.user){
-      var meta = s.user.user_metadata || {};
-      return meta.topup_code || s.user.topup_code ||
-        localStorage.getItem("kawanngaji_topup_code") || "";
-    }
-  }catch(e){}
-  return localStorage.getItem("kawanngaji_topup_code") || "";
+    if(!s || !s.user) return "";
+    var meta = s.user.user_metadata || {};
+    return meta.topup_code || s.user.topup_code ||
+      localStorage.getItem("kawanngaji_topup_code") || "";
+  }catch(e){ return ""; }
 }
 function refreshCreditModal(){
   var code = currentTopupCode();
-  document.getElementById("topupCode").textContent = code || "Masuk dulu ya";
+  var logged = false;
+  try{ var s = JSON.parse(localStorage.getItem("kawanngaji_session")||"null");
+    logged = !!(s && s.access_token && s.user); }catch(e){}
+  document.getElementById("topupCode").textContent =
+    code || (logged ? "Memuat kode…" : "Masuk dulu ya");
   document.getElementById("topupCopy").disabled = !code;
+  document.getElementById("creditLogin").hidden = logged;
   document.getElementById("creditStatus").textContent = code
     ? "Salin kode ini, lalu tulis di pesan Saweria saat top-up."
-    : "Masuk akun orang tua dulu untuk melihat Kode Top-up Unikmu. Kode belum dibuat di preview ini.";
+    : logged
+      ? "Sebentar ya, Kode Top-up Unikmu sedang dimuat."
+      : "Masuk akun orang tua dulu untuk melihat Kode Top-up Unikmu.";
   document.getElementById("saweriaDonate").href = SAWERIA_URL;
   document.getElementById("saweriaPay").href = SAWERIA_URL;
 }
