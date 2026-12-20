@@ -202,7 +202,7 @@
   .confetti i{position:absolute;top:-14px;width:10px;height:14px;border-radius:3px;animation:fall 1.6s ease-in forwards}
   @keyframes fall{to{transform:translateY(105vh) rotate(560deg);opacity:.15}}
   /* Login orang tua */
-  .auth-backdrop{position:fixed;inset:0;background:rgba(30,41,59,.45);z-index:60;display:none;align-items:flex-end;justify-content:center}
+  .auth-backdrop{position:fixed;inset:0;background:rgba(30,41,59,.45);z-index:70;display:none;align-items:flex-end;justify-content:center}
   .auth-backdrop.open{display:flex}
   .auth-sheet{background:var(--cream-bg);width:100%;max-width:448px;border-radius:28px 28px 0 0;padding:20px 20px calc(20px + env(safe-area-inset-bottom));box-shadow:0 -12px 32px rgba(30,41,59,.25)}
   .auth-sheet h2{font-family:"Fredoka",sans-serif;margin:0 0 4px;font-size:22px}
@@ -210,6 +210,7 @@
   .auth-tabs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:14px}
   .auth-tabs button{appearance:none;cursor:pointer;font-family:"Fredoka",sans-serif;font-weight:600;font-size:15px;min-height:48px;border-radius:16px;background:#fff;color:var(--ink-muted);border:2px solid #F1E9D2;border-bottom:4px solid #E7DCC0}
   .auth-tabs button.active{background:var(--lavender-ai);color:#fff;border-color:var(--lavender-ai);border-bottom-color:var(--lavender-shadow)}
+  [hidden]{display:none!important}
   .auth-field{display:block;margin-bottom:12px;font-weight:800;font-size:13px;color:var(--ink-muted)}
   .auth-field input{display:block;width:100%;box-sizing:border-box;margin-top:5px;min-height:52px;border-radius:16px;border:2px solid #E2E8F0;border-bottom:4px solid #CBD5E1;padding:12px 14px;font:inherit;font-size:16px;color:var(--ink-dark);background:#fff}
   .auth-actions{display:grid;gap:10px;margin-top:6px}
@@ -538,7 +539,7 @@
     </div>
     <div class="ai7-hero">
       <h3>Belajar makin seru bareng Ustaz AI 🌙</h3>
-      <p>Ini tampilan awalnya. Fitur AI di server <b>belum aktif</b>, jadi semua tombol AI di bawah <b>tidak memotong Token/Kredit AI</b>. Yang bisa dicoba sekarang adalah contoh lokalnya di HP ini.</p>
+      <p id="ai7HeroNote">Ini tampilan awalnya. Fitur AI di server <b>belum aktif</b>, jadi semua tombol AI di bawah <b>tidak memotong Token/Kredit AI</b>. Yang bisa dicoba sekarang adalah contoh lokalnya di HP ini.</p>
       <div class="ai7-pricing" aria-label="Tarif Kredit AI saat fitur aktif">
         <div class="ai7-price"><span>🔁 Renew Soal AI (5 soal baru)</span><b>1 Token</b></div>
         <div class="ai7-price"><span>💬 Tanya Ustaz AI</span><b>1 Token</b></div>
@@ -558,7 +559,7 @@
         <button class="btn ai" type="button" id="renewQuizBtn" style="width:100%">✨ Renew 5 Soal Baru (1 Token)</button>
         <p class="ai7-status" id="renewStatus" role="status"></p>
         <div id="renewQuizBox"></div>
-        <div class="ai7-note">Preview UI: endpoint server <b>/api/ai/renew-quiz</b> belum terpasang, token tidak terpotong. Soal di atas contoh latihan lokal dari huruf hijaiyah, bukan hasil AI.</div>
+        <div class="ai7-note preview-note" data-ai-note>Preview UI: endpoint server <b>/api/ai/renew-quiz</b> belum terpasang, token tidak terpotong. Soal di atas contoh latihan lokal dari huruf hijaiyah, bukan hasil AI.</div>
       </div>
 
       <!-- 7A: Doa Situasional -->
@@ -567,7 +568,7 @@
         <p class="sub">Pilih situasinya, dapat doa Arab + latin + arti + cerita mini. Biaya saat aktif: <b>1 Token</b>.</p>
         <div class="ai7-chips" id="doaChips"></div>
         <div id="doaBox"></div>
-        <div class="ai7-note">Preview UI: endpoint server <b>/api/ai/situational-doa</b> belum terpasang, token tidak terpotong. Doa di atas contoh lokal yang sudah disiapkan, bukan hasil AI.</div>
+        <div class="ai7-note preview-note" data-ai-note>Preview UI: endpoint server <b>/api/ai/situational-doa</b> belum terpasang, token tidak terpotong. Doa di atas contoh lokal yang sudah disiapkan, bukan hasil AI.</div>
       </div>
 
       <!-- 7B: Setoran Suara -->
@@ -586,7 +587,7 @@
         <button class="btn ai" type="button" id="recordBtn" style="width:100%"><span class="ai7-rec-dot" id="recDot"></span><span id="recordLabel">Mulai Rekam Setoran</span></button>
         <p class="ai7-status" id="recordStatus" role="status">Mikrofon hanya dipakai saat tombol rekam ditekan.</p>
         <audio class="ai7-audio" id="recordAudio" controls hidden></audio>
-        <div class="ai7-note">Preview UI: endpoint server <b>/api/ai/evaluate-recitation</b> belum terpasang, token tidak terpotong. Rekaman hanya tersimpan sementara di HP ini untuk didengar ulang, <b>tidak diunggah</b> dan belum dinilai AI.</div>
+        <div class="ai7-note preview-note" data-ai-note>Preview UI: endpoint server <b>/api/ai/evaluate-recitation</b> belum terpasang, token tidak terpotong. Rekaman hanya tersimpan sementara di HP ini untuk didengar ulang, <b>tidak diunggah</b> dan belum dinilai AI.</div>
       </div>
 
       <!-- 7B: Rapor Pintar -->
@@ -599,7 +600,7 @@
           <button class="btn" type="button" id="raporWa" disabled aria-disabled="true">💬 Bagikan ke WhatsApp</button>
           <button class="btn ghost" type="button" id="raporCopy" hidden>📋 Salin Rapor</button>
         </div>
-        <div class="ai7-note">Preview UI: endpoint server <b>/api/ai/weekly-report</b> belum terpasang, token tidak terpotong. Rapor di atas dihitung lokal dari bintang, koin, dan progres di HP ini, bukan hasil AI.</div>
+        <div class="ai7-note preview-note" data-ai-note>Preview UI: endpoint server <b>/api/ai/weekly-report</b> belum terpasang, token tidak terpotong. Rapor di atas dihitung lokal dari bintang, koin, dan progres di HP ini, bukan hasil AI.</div>
       </div>
 
       <!-- 7B: Sertifikat -->
@@ -623,7 +624,7 @@
           <button class="btn gold" type="button" id="certDownload">⬇️ Unduh Sertifikat PNG</button>
         </div>
         <p class="ai7-status" id="certStatus" role="status"></p>
-        <div class="ai7-note">Preview UI: endpoint server <b>/api/ai/certificate</b> belum terpasang, token tidak terpotong. Sertifikat ini digambar lokal di HP ini.</div>
+        <div class="ai7-note preview-note" data-ai-note>Preview UI: endpoint server <b>/api/ai/certificate</b> belum terpasang, token tidak terpotong. Sertifikat ini digambar lokal di HP ini.</div>
       </div>
     </div>
   </section>
@@ -695,7 +696,7 @@
 </div>
 
 <!-- 7A: FAB + POPUP TANYA USTAZ AI -->
-<button class="ustaz-fab" type="button" id="ustazFab" aria-haspopup="dialog" aria-label="Tanya Ustaz AI" title="Tanya Ustaz AI"><img src="mascot/mascot-hero.png" alt="" aria-hidden="true"></button>
+<button class="ustaz-fab" type="button" id="ustazFab" aria-haspopup="dialog" aria-label="Tanya Ustaz AI" title="Tanya Ustaz AI"><img src="mascot/mascot-hero.png" alt="Tanya Ustaz AI"></button>
 <div class="ustaz-modal" id="ustazModal" role="dialog" aria-modal="true" aria-labelledby="ustazTitle">
   <div class="ustaz-sheet">
     <div class="refresh-head"><h3 id="ustazTitle">💬 Tanya Ustaz AI</h3>
@@ -710,7 +711,7 @@
     <div class="ai7-actions">
       <button class="btn ghost" type="button" id="ustazSpeak" hidden>🔊 Dengarkan Jawaban</button>
     </div>
-    <div class="ai7-note" id="ustazNotice" hidden>Preview UI: endpoint server <b>/api/ai/ask-ustaz</b> belum terpasang, token tidak terpotong. Jawaban contoh di atas disiapkan lokal, bukan hasil AI.</div>
+    <div class="ai7-note preview-note" data-ai-note id="ustazNotice" hidden>Preview UI: endpoint server <b>/api/ai/ask-ustaz</b> belum terpasang, token tidak terpotong. Jawaban contoh di atas disiapkan lokal, bukan hasil AI.</div>
   </div>
 </div>
 <div class="credit-modal" id="creditModal" role="dialog" aria-modal="true" aria-labelledby="creditTitle">
@@ -735,7 +736,7 @@
       <a class="btn gold" id="saweriaPay" href="https://saweria.co/EspigArtStudio" target="_blank" rel="noopener">💛 Bayar / Top-up di Saweria</a>
       <button class="btn ghost" type="button" id="creditLogin">👨‍👩‍👧 Masuk Akun Orang Tua</button>
     </div>
-    <div class="ai7-note">Jujur ya: webhook server <b>/api/webhooks/saweria</b> dan endpoint AI <b>belum terpasang</b> di preview ini, jadi top-up <b>belum otomatis menambah kredit</b>. Tombol Saweria memakai alamat <b>saweria.co/EspigArtStudio</b>. Jangan top-up dulu sampai Ayah/Bunda dapat kabar fitur kredit sudah aktif.</div>
+    <div class="ai7-note preview-note credit-note">Jujur ya: webhook server <b>/api/webhooks/saweria</b> dan endpoint AI <b>belum terpasang</b> di preview ini, jadi top-up <b>belum otomatis menambah kredit</b>. Tombol Saweria memakai alamat <b>saweria.co/EspigArtStudio</b>. Jangan top-up dulu sampai Ayah/Bunda dapat kabar fitur kredit sudah aktif.</div>
   </div>
 </div>
 <div class="toast" id="toast"></div>
@@ -1526,6 +1527,76 @@ function beep(){
    JANGAN pernah isi service_role key di file ini. */
 var SUPABASE_URL = "https://qrovghhfidanckdidfwj.supabase.co";
 var SUPABASE_ANON_KEY = ""; /* TODO: anon/publishable key project qrovghhfidanckdidfwj */
+/* Cek config backend: /api/config membaca process.env di server (Vercel).
+   Banner preview hanya hilang bila env lengkap (backendReady).
+   Di file lokal/preview tanpa server, fetch gagal -> banner tetap tampil jujur. */
+var BACKEND_READY = false;
+var BACKEND_AI_READY = false;
+var BACKEND_CONFIG_PROMISE = Promise.resolve(null);
+(function loadBackendConfig(){
+  if(location.protocol!=="http:" && location.protocol!=="https:") return;
+  BACKEND_CONFIG_PROMISE = fetch("/api/config", {headers:{"Accept":"application/json"}})
+    .then(function(r){ return r.ok ? r.json() : null; })
+    .then(function(cfg){
+      if(!cfg) return null;
+      BACKEND_AI_READY = !!(cfg.aiReady || cfg.backendReady);
+      if(cfg.supabaseUrl) SUPABASE_URL = cfg.supabaseUrl;
+      if(cfg.supabaseAnonKey) SUPABASE_ANON_KEY = cfg.supabaseAnonKey;
+      if(cfg.saweriaUrl){
+        ["saweriaDonate","saweriaPay"].forEach(function(id){
+          var el=document.getElementById(id); if(el) el.href=cfg.saweriaUrl;
+        });
+      }
+      if(BACKEND_AI_READY){
+        document.querySelectorAll("[data-ai-note]").forEach(function(el){ el.hidden = true; });
+        var hero=document.getElementById("ai7HeroNote");
+        if(hero) hero.innerHTML = "Fitur AI aktif. Setiap tombol AI memotong Token/Kredit AI sesuai tarif di bawah, hanya bila berhasil.";
+      }
+      if(cfg.backendReady){
+        BACKEND_READY = true;
+        document.querySelectorAll(".preview-note").forEach(function(el){ el.hidden = true; });
+      }
+      return cfg;
+    }).catch(function(){ return null; /* preview lokal: banner tetap tampil */ });
+})();
+/* ---------- Klien AI: wiring tombol ke /api/ai/* ----------
+   Backend belum siap (503 / config gagal) -> pemanggil fallback contoh lokal.
+   401 -> modal login orang tua. 402 -> modal Kredit/Saweria. */
+function aiSessionToken(){
+  try{ var s=JSON.parse(localStorage.getItem("kawanngaji_session")||"null"); return (s&&s.access_token)||""; }catch(e){ return ""; }
+}
+function aiMakeError(status,message){ var e=new Error(message); e.status=status; return e; }
+function setBtnLoading(btn,loading,label){
+  if(!btn) return;
+  if(loading){ btn.dataset.origLabel=btn.innerHTML; btn.disabled=true; btn.textContent=label||"Sebentar ya…"; }
+  else { btn.disabled=false; if(btn.dataset.origLabel) btn.innerHTML=btn.dataset.origLabel; }
+}
+async function callAi(endpoint,body){
+  await BACKEND_CONFIG_PROMISE.catch(function(){ return null; });
+  if(!BACKEND_AI_READY) throw aiMakeError(503,"Backend AI belum siap.");
+  var token=aiSessionToken();
+  if(!token){
+    if(window.openAuthModal) window.openAuthModal();
+    throw aiMakeError(401,"Masuk akun orang tua dulu ya, lalu coba lagi.");
+  }
+  var r;
+  try{
+    r=await fetch(endpoint,{method:"POST",headers:{"Content-Type":"application/json","Accept":"application/json","Authorization":"Bearer "+token},body:JSON.stringify(body||{})});
+  }catch(e){ throw aiMakeError(503,"Server AI tidak terjangkau."); }
+  var data=await r.json().catch(function(){ return {}; });
+  if(data && typeof data.balance==="number"){
+    var c=document.getElementById("aiCreditCount"); if(c) c.textContent=data.balance;
+    var a=document.getElementById("authBalanceCount"); if(a) a.textContent=data.balance+" kredit";
+  }
+  if(!r.ok){
+    if(r.status===401){ localStorage.removeItem("kawanngaji_session"); if(window.openAuthModal) window.openAuthModal(); }
+    if(r.status===402 && typeof openCreditModal==="function") openCreditModal();
+    throw aiMakeError(r.status,data.error||("Fitur AI gagal ("+r.status+"), token tidak terpotong."));
+  }
+  return data.result;
+}
+function aiIsFallback(e){ return e && (e.status===503 || e.status===404); }
+
 (function(){
   var mode = "login";
   var backdrop = document.getElementById("authBackdrop");
@@ -1728,9 +1799,22 @@ function openRefreshModal(){
     var b = document.createElement("button"); b.type="button";
     b.className = "btn " + (i===0 ? "ai" : "ghost") + " refresh-choice";
     b.innerHTML = iconSvg(i===0 ? "sparkles" : "moon")+"<span>"+escHtml(choice)+"</span>";
-    b.addEventListener("click",function(){
+    b.addEventListener("click",async function(){
       status.style.display = "block";
-      status.textContent = "Pilihanmu: "+choice+". Fitur Refresh Cerita Baru AI belum aktif di preview ini (endpoint server /api/ai/generate-sirah belum terpasang), jadi belum ada cerita baru dibuat dan tidak ada Token/Kredit AI yang terpotong. Saat aktif nanti: masuk akun orang tua, saldo minimal 2 kredit, cerita baru tersimpan di Cerita AI Koleksiku.";
+      var buttons=box.querySelectorAll("button"); buttons.forEach(function(x){ x.disabled=true; });
+      status.textContent = "Ustaz AI sedang membuat cerita baru… (2 Token bila berhasil)";
+      try{
+        var result=await callAi("/api/ai/generate-sirah",{choice:choice,existingTitles:allSirahStories().map(function(st){ return st.title; })});
+        var story=Object.assign({},result,{id:"ai-"+Date.now(),reward_coins:20,theme_color:"#A78BFA"});
+        var saved=store.get("aiSirahStories",[]); if(!Array.isArray(saved)) saved=[];
+        saved.unshift(story); store.set("aiSirahStories",saved);
+        renderSirahCatalog(); closeRefreshModal(); openSirah(story.id);
+        toast("🌙 Cerita AI baru siap dibaca!");
+      }catch(e){
+        status.textContent = aiIsFallback(e)
+          ? "Pilihanmu: "+choice+". Backend AI belum siap di preview ini, jadi belum ada cerita baru dibuat dan tidak ada Token/Kredit AI yang terpotong. Saat aktif: masuk akun orang tua, saldo minimal 2 kredit, cerita baru tersimpan di Cerita AI Koleksiku."
+          : e.message;
+      }finally{ buttons.forEach(function(x){ x.disabled=false; }); }
     });
     box.appendChild(b);
   });
@@ -1954,11 +2038,11 @@ document.addEventListener("visibilitychange",function(){
 window.addEventListener("beforeunload",function(){ if("speechSynthesis" in window) speechSynthesis.cancel(); });
 
 
-/* ---------- Tahap 7A+7B: UI Fitur AI (preview lokal, tanpa endpoint) ----------
-   Semua tombol AI jujur belum aktif: tidak ada panggilan server,
-   tidak ada Token/Kredit AI yang terpotong. Contoh lokal tetap bisa dicoba. */
+/* ---------- Tahap 7A+7B: Fitur AI terhubung /api/ai/* ----------
+   Backend siap -> hasil AI asli + token dipotong server bila berhasil.
+   Backend belum siap -> fallback contoh lokal, token tidak terpotong. */
 function ai7NotActive(endpoint, token){
-  return "Fitur AI belum aktif di preview ini (endpoint server "+endpoint+" belum terpasang), jadi "+token+" Token/Kredit AI tidak terpotong.";
+  return "Backend AI belum siap di preview ini ("+endpoint+"), jadi "+token+" Token/Kredit AI tidak terpotong.";
 }
 
 /* --- 7A: Renew Soal (contoh latihan lokal 5 soal) --- */
@@ -2002,10 +2086,41 @@ function renderRenewQuiz(){
     });
   });
 }
-document.getElementById("renewQuizBtn").addEventListener("click", function(){
-  renderRenewQuiz();
-  document.getElementById("renewStatus").textContent = ai7NotActive("/api/ai/renew-quiz", 1)+" Ini 5 soal contoh lokal baru:";
-});
+var renewPrevQuestions=[];
+function renderAiRenewQuiz(questions){
+  var box=document.getElementById("renewQuizBox"); renewRight=0;
+  renewPrevQuestions=questions.map(function(q){ return q.question; });
+  box.innerHTML=questions.map(function(q,qi){
+    return '<div class="ai7-quiz-q"><p>'+(qi+1)+'. '+arabicHtml(escHtml(q.question))+'</p><div class="quiz-options">'
+      +q.options.map(function(o){ return '<button type="button" class="quiz-opt renew-ai-opt" data-q="'+qi+'" data-opt="'+escHtml(o)+'">'+arabicHtml(escHtml(o))+'</button>'; }).join("")
+      +'</div><p class="quiz-feedback" id="renewFb'+qi+'"></p></div>';
+  }).join("");
+  box.querySelectorAll(".renew-ai-opt").forEach(function(btn){
+    btn.addEventListener("click",function(){
+      var qi=+btn.getAttribute("data-q"), q=questions[qi], card=btn.closest(".ai7-quiz-q");
+      if(card.getAttribute("data-done")) return;
+      if(btn.getAttribute("data-opt")===q.answer){
+        card.setAttribute("data-done","1"); btn.classList.add("correct"); renewRight++;
+        document.getElementById("renewFb"+qi).textContent="MasyaAllah, Benar! 🌟 ("+renewRight+"/5) "+(q.explanation||"");
+        beep(); if(renewRight===5){ confetti(); toast("🏆 5 soal AI selesai semua!"); }
+      }else{ btn.classList.add("wrong"); document.getElementById("renewFb"+qi).textContent="Yuk coba lagi pelan-pelan! 💪"; }
+    });
+  });
+}
+async function doRenewQuiz(btn){
+  var status=document.getElementById("renewStatus");
+  setBtnLoading(btn,true,"Ustaz AI membuat soal…");
+  status.textContent="Membuat 5 soal baru… (1 Token bila berhasil)";
+  try{
+    var result=await callAi("/api/ai/renew-quiz",{topic:"hijaiyah",previousQuestions:renewPrevQuestions});
+    renderAiRenewQuiz(result.questions);
+    status.textContent="✨ 5 soal baru dari Ustaz AI siap! 1 Token terpotong.";
+  }catch(e){
+    if(aiIsFallback(e)){ renderRenewQuiz(); status.textContent=ai7NotActive("/api/ai/renew-quiz",1)+" Ini 5 soal contoh lokal baru:"; }
+    else status.textContent=e.message;
+  }finally{ setBtnLoading(btn,false); }
+}
+document.getElementById("renewQuizBtn").addEventListener("click",function(){ doRenewQuiz(this); });
 
 /* --- 7A: Doa Situasional (contoh lokal) --- */
 var DOA_LOKAL = [
@@ -2016,17 +2131,33 @@ var DOA_LOKAL = [
   {id:"rumah", label:"🏠 Masuk Rumah", arabic:"بِسْمِ اللَّهِ وَلَجْنَا وَبِسْمِ اللَّهِ خَرَجْنَا وَعَلَى اللَّهِ رَبِّنَا تَوَكَّلْنَا", latin:"Bismillāhi walajnā, wa bismillāhi kharajnā, wa ‘alallāhi rabbinā tawakkalnā", arti:"Dengan nama Allah kami masuk, dengan nama Allah kami keluar, dan kepada Allah Tuhan kami, kami bertawakal.", mini:"Masuk rumah ucapkan salam dan sebut nama Allah. Rumah jadi tenang, setan tidak ikut masuk, dan keluarga merasa aman."},
   {id:"bersin", label:"🤧 Saat Bersin", arabic:"الْحَمْدُ لِلَّهِ", latin:"Alḥamdu lillāh", arti:"Segala puji bagi Allah.", mini:"Kalau bersin, tutup mulut lalu ucapkan Alhamdulillah. Teman yang dengar menjawab Yarhamukallah, artinya semoga Allah merahmatimu."}
 ];
+function renderDoaData(d,title){
+  document.getElementById("doaBox").innerHTML =
+    '<div class="ai7-doa">'+(title?'<b>'+escHtml(title)+'</b>':'')+'<span class="arabic font-arabic" dir="rtl">'+escHtml(d.arabic)+'</span>'+
+    '<div class="latin">'+escHtml(d.latin)+'</div><div class="arti">'+escHtml(d.arti||d.meaning||"")+'</div>'+
+    '<p class="mini">📖 '+escHtml(d.mini||d.mini_story_2_sentences||"")+'</p>'+
+    '<div class="ai7-actions"><button class="btn ai" type="button" id="doaSpeak">🔊 Dengarkan Doanya</button></div></div>';
+  document.getElementById("doaSpeak").addEventListener("click", function(){ speakArabic(d.arabic, 1); });
+}
 function renderDoa(id){
   var d = DOA_LOKAL.filter(function(x){ return x.id===id; })[0] || DOA_LOKAL[0];
   document.querySelectorAll("#doaChips .ai7-chip").forEach(function(c){
     c.classList.toggle("active", c.getAttribute("data-doa")===d.id);
   });
-  document.getElementById("doaBox").innerHTML =
-    '<div class="ai7-doa"><span class="arabic font-arabic" dir="rtl">'+escHtml(d.arabic)+'</span>'+
-    '<div class="latin">'+escHtml(d.latin)+'</div><div class="arti">'+escHtml(d.arti)+'</div>'+
-    '<p class="mini">📖 '+escHtml(d.mini)+'</p>'+
-    '<div class="ai7-actions"><button class="btn ai" type="button" id="doaSpeak">🔊 Dengarkan Doanya</button></div></div>';
-  document.getElementById("doaSpeak").addEventListener("click", function(){ speakArabic(d.arabic, 1); });
+  renderDoaData(d,"");
+}
+async function doDoa(d,btn){
+  document.querySelectorAll("#doaChips .ai7-chip").forEach(function(c){ c.classList.toggle("active",c===btn); });
+  setBtnLoading(btn,true,"Sebentar…");
+  try{
+    var result=await callAi("/api/ai/situational-doa",{situation:d.label.replace(/^[^ ]+ /,"")});
+    renderDoaData(result,result.title);
+    toast("🤲 Doa dari Ustaz AI siap! 1 Token terpotong.");
+  }catch(e){
+    renderDoa(d.id);
+    if(aiIsFallback(e)) toast("Backend AI belum siap, ini contoh doa lokal. Token tidak terpotong.");
+    else toast(e.message);
+  }finally{ setBtnLoading(btn,false); }
 }
 (function initDoa(){
   var wrap = document.getElementById("doaChips");
@@ -2034,7 +2165,7 @@ function renderDoa(id){
     var b = document.createElement("button");
     b.type = "button"; b.className = "ai7-chip"; b.textContent = d.label;
     b.setAttribute("data-doa", d.id);
-    b.addEventListener("click", function(){ renderDoa(d.id); });
+    b.addEventListener("click", function(){ doDoa(d,b); });
     wrap.appendChild(b);
   });
   renderDoa("makan");
@@ -2072,10 +2203,19 @@ function showUstazAnswer(text){
     });
     wrap.appendChild(b);
   });
-  document.getElementById("ustazSend").addEventListener("click", function(){
+  document.getElementById("ustazSend").addEventListener("click", async function(){
     var q = document.getElementById("ustazQuestion").value.trim();
     if(!q){ showUstazAnswer("Tulis pertanyaannya dulu ya, atau ketuk salah satu contoh pertanyaan di atas."); return; }
-    showUstazAnswer(ai7NotActive("/api/ai/ask-ustaz", 1)+" Pertanyaanmu belum dikirim ke mana-mana. Coba contoh pertanyaan di atas untuk melihat contoh jawabannya.");
+    setBtnLoading(this,true,"Ustaz AI menjawab…");
+    try{
+      var result=await callAi("/api/ai/ask-ustaz",{question:q});
+      showUstazAnswer(result.answer);
+      document.getElementById("ustazNotice").hidden=true;
+    }catch(e){
+      showUstazAnswer(aiIsFallback(e)
+        ? ai7NotActive("/api/ai/ask-ustaz",1)+" Pertanyaanmu belum dikirim ke mana-mana. Coba contoh pertanyaan di atas untuk melihat contoh jawabannya."
+        : e.message);
+    }finally{ setBtnLoading(this,false); }
   });
   document.getElementById("ustazSpeak").addEventListener("click", function(){
     if(!("speechSynthesis" in window)){ toast("Browser ini belum bisa bersuara 🙏"); return; }
@@ -2121,15 +2261,33 @@ document.getElementById("recordBtn").addEventListener("click", function(){
     recordStream = stream; recordChunks = []; recordSeconds = 0;
     mediaRecorder = new MediaRecorder(stream);
     mediaRecorder.ondataavailable = function(e){ if(e.data && e.data.size) recordChunks.push(e.data); };
-    mediaRecorder.onstop = function(){
+    mediaRecorder.onstop = async function(){
       stopRecordTracks(); setRecordUi(false);
-      var blob = new Blob(recordChunks, {type: mediaRecorder.mimeType || "audio/webm"});
+      var mime = mediaRecorder.mimeType || "audio/webm";
+      var blob = new Blob(recordChunks, {type: mime});
       if(recordUrl) URL.revokeObjectURL(recordUrl);
       recordUrl = URL.createObjectURL(blob);
       var audio = document.getElementById("recordAudio");
       audio.src = recordUrl; audio.hidden = false;
-      var t = SETORAN[document.getElementById("setoranTarget").value] || SETORAN.iqro;
-      status.textContent = "Rekaman selesai ("+recordSeconds+" detik), dengarkan ulang di bawah ya. "+ai7NotActive("/api/ai/evaluate-recitation", t.token)+" Rekaman tidak diunggah dan belum dinilai AI.";
+      var key = document.getElementById("setoranTarget").value;
+      var t = SETORAN[key] || SETORAN.iqro;
+      status.textContent = "Rekaman selesai ("+recordSeconds+" detik). Ustaz AI menilai bacaan… ("+t.token+" Token bila berhasil)";
+      try{
+        var base64 = await new Promise(function(resolve,reject){
+          var fr=new FileReader();
+          fr.onload=function(){ resolve(String(fr.result).split(",")[1]||""); };
+          fr.onerror=reject; fr.readAsDataURL(blob);
+        });
+        var result=await callAi("/api/ai/evaluate-recitation",{
+          mode:key==="iqro"?"iqro":"surah", target:t.arabic+" ("+t.latin+")",
+          audioBase64:base64, mimeType:mime.split(";")[0]});
+        status.textContent = "⭐".repeat(result.stars)+" "+result.praise+(result.tip?" Tips: "+result.tip:"")
+          +(result.passed?" Lulus, MasyaAllah! 🏆":" Terus berlatih ya 💪")+" ("+t.token+" Token terpotong)";
+        if(result.passed) confetti();
+      }catch(e){
+        status.textContent = "Rekaman selesai ("+recordSeconds+" detik), dengarkan ulang di bawah ya. "
+          +(aiIsFallback(e) ? ai7NotActive("/api/ai/evaluate-recitation",t.token)+" Rekaman tidak diunggah dan belum dinilai AI." : e.message);
+      }
     };
     mediaRecorder.start();
     setRecordUi(true);
@@ -2147,7 +2305,21 @@ document.getElementById("recordBtn").addEventListener("click", function(){
 
 /* --- 7B: Rapor Pintar lokal + bagikan WhatsApp --- */
 var raporText = "";
-document.getElementById("raporBtn").addEventListener("click", function(){
+function progressSnapshot(){
+  return {stars:stars,coins:coins,
+    nodesDone:Object.keys(nodeDone||{}).filter(function(k){ return nodeDone[k]; }).length,
+    lettersHeard:Object.keys(heard||{}).filter(function(k){ return heard[k]; }).length,
+    sirahDone:Object.keys(sirahDone||{}).filter(function(k){ return sirahDone[k]; }).length,
+    streak:store.get("streak",1)};
+}
+function showRapor(text,note){
+  raporText=text;
+  document.getElementById("raporBox").innerHTML='<div class="ai7-report">'+escHtml(raporText)+'</div>'
+    +'<p class="ai7-status">'+escHtml(note)+'</p>';
+  var wa=document.getElementById("raporWa"); wa.disabled=false; wa.removeAttribute("aria-disabled");
+  document.getElementById("raporCopy").hidden=false;
+}
+function renderLocalRapor(){
   var doneNodes = Object.keys(nodeDone||{}).filter(function(k){ return nodeDone[k]; }).length;
   var doneSirah = Object.keys(sirahDone||{}).filter(function(k){ return sirahDone[k]; }).length;
   var heardCount = Object.keys(heard||{}).filter(function(k){ return heard[k]; }).length;
@@ -2167,11 +2339,22 @@ document.getElementById("raporBtn").addEventListener("click", function(){
     "📖 Cerita Sirah selesai: "+doneSirah+"\n\n"+
     "Tips 7 hari ke depan:\n"+tips.join("\n")+"\n\n"+
     "Belajar ngaji sambil berpetualang di https://kawanngaji.vercel.app";
-  document.getElementById("raporBox").innerHTML = '<div class="ai7-report">'+escHtml(raporText)+'</div>'+
-    '<p class="ai7-status">'+escHtml(ai7NotActive("/api/ai/weekly-report", 2))+' Rapor ini dihitung lokal dari progres di HP ini.</p>';
-  var wa = document.getElementById("raporWa");
-  wa.disabled = false; wa.removeAttribute("aria-disabled");
-  document.getElementById("raporCopy").hidden = false;
+  showRapor(raporText, ai7NotActive("/api/ai/weekly-report",2)+" Rapor ini dihitung lokal dari progres di HP ini.");
+}
+document.getElementById("raporBtn").addEventListener("click", async function(){
+  setBtnLoading(this,true,"Ustaz AI menyusun rapor…");
+  try{
+    var r=await callAi("/api/ai/weekly-report",{progress:progressSnapshot()});
+    var text="🌙 Rapor Ngaji Anak Hebat — KawanNgaji\n"+r.summary
+      +"\n\n💪 Kekuatan:\n"+(r.strengths||[]).map(function(x){ return "• "+x; }).join("\n")
+      +"\n\n🎯 Fokus berikutnya: "+(r.focus_next||"")
+      +"\n\nTips 7 hari:\n"+(r.seven_day_tips||[]).join("\n")
+      +"\n\nBelajar ngaji sambil berpetualang di https://kawanngaji.vercel.app";
+    showRapor(text,"✨ Rapor dari Ustaz AI siap! 2 Token terpotong.");
+  }catch(e){
+    if(aiIsFallback(e)) renderLocalRapor();
+    else document.getElementById("raporBox").innerHTML='<p class="ai7-status">'+escHtml(e.message)+'</p>';
+  }finally{ setBtnLoading(this,false); }
 });
 document.getElementById("raporWa").addEventListener("click", function(){
   if(!raporText || this.disabled) return;
@@ -2186,6 +2369,7 @@ document.getElementById("raporCopy").addEventListener("click", function(){
 });
 
 /* --- 7B: Sertifikat canvas PNG lokal --- */
+var certMessage = "";
 var certMascot = new Image(); certMascot.onload = function(){ drawCertificate(); }; certMascot.src = "mascot/mascot-hero.png";
 function drawCertificate(){
   var canvas = document.getElementById("certCanvas");
@@ -2213,15 +2397,37 @@ function drawCertificate(){
   ctx.fillText(bab, 600, 555, 1020);
   ctx.font = "700 30px Nunito, sans-serif"; ctx.fillStyle = "#475569";
   ctx.fillText("⭐ Bintang terkumpul: "+stars+" · Terus semangat ngaji ya!", 600, 635);
+  if(certMessage){
+    ctx.font = "italic 700 25px Nunito, sans-serif"; ctx.fillStyle = "#7C3AED";
+    var words=certMessage.split(" "), lines=[], line="";
+    words.forEach(function(w){ if((line+" "+w).length>62){ lines.push(line); line=w; } else line=line?line+" "+w:w; });
+    if(line) lines.push(line);
+    lines.slice(0,2).forEach(function(l,i){ ctx.fillText(l,600,672+i*30,1020); });
+  }
   var tgl = new Date().toLocaleDateString("id-ID",{day:"numeric",month:"long",year:"numeric"});
   ctx.font = "700 26px Nunito, sans-serif"; ctx.fillStyle = "#64748B";
-  ctx.fillText(tgl, 600, 695);
+  ctx.fillText(tgl, 600, certMessage ? 738 : 695);
   ctx.font = "800 24px Nunito, sans-serif"; ctx.fillStyle = "rgba(100,116,139,.75)";
   ctx.fillText("kawanngaji.vercel.app", 600, 765);
 }
 document.getElementById("certName").addEventListener("input", drawCertificate);
 document.getElementById("certBab").addEventListener("change", drawCertificate);
-document.getElementById("certDownload").addEventListener("click", function(){
+document.getElementById("certDownload").addEventListener("click", async function(){
+  var btn=this, aiUsed=false;
+  setBtnLoading(btn,true,"Ustaz AI membuat sertifikat…");
+  try{
+    var result=await callAi("/api/ai/certificate",{
+      childName:document.getElementById("certName").value.trim()||"Anak Hebat",
+      chapter:document.getElementById("certBab").value});
+    certMessage=result.message||""; aiUsed=true;
+  }catch(e){
+    if(!aiIsFallback(e)){
+      document.getElementById("certStatus").textContent=e.message;
+      setBtnLoading(btn,false); return;
+    }
+    certMessage="";
+  }
+  setBtnLoading(btn,false);
   drawCertificate();
   var canvas = document.getElementById("certCanvas");
   var name = (document.getElementById("certName").value.trim() || "anak-hebat").toLowerCase().replace(/[^a-z0-9]+/g,"-");
@@ -2232,7 +2438,7 @@ document.getElementById("certDownload").addEventListener("click", function(){
     a.href = url; a.download = "sertifikat-kawanngaji-"+name+".png";
     document.body.appendChild(a); a.click(); a.remove();
     setTimeout(function(){ URL.revokeObjectURL(url); }, 4000);
-    document.getElementById("certStatus").textContent = "Sertifikat PNG diunduh 🏅 "+ai7NotActive("/api/ai/certificate", 2);
+    document.getElementById("certStatus").textContent = "Sertifikat PNG diunduh 🏅 "+(aiUsed ? "Pesan personal dari Ustaz AI, 2 Token terpotong." : ai7NotActive("/api/ai/certificate",2));
     confetti();
   }
   if(canvas.toBlob) canvas.toBlob(save, "image/png");
@@ -2261,9 +2467,8 @@ requestAnimationFrame(drawPaths);
    Webhook /api/webhooks/saweria belum terpasang: top-up belum menambah kredit. */
 var SAWERIA_URL = "https://saweria.co/EspigArtStudio";
 function renewQuizShortcut(){
-  renderRenewQuiz();
-  document.getElementById("renewStatus").textContent = ai7NotActive("/api/ai/renew-quiz", 1)+" Soal contoh lokal baru sudah dibuat di bawah ini.";
   document.getElementById("renewCard").scrollIntoView({behavior:"smooth"});
+  doRenewQuiz(document.getElementById("renewQuizBtn"));
 }
 function currentTopupCode(){
   try{
