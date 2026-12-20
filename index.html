@@ -2493,7 +2493,8 @@ function currentTopupCode(){
     var s = JSON.parse(localStorage.getItem("kawanngaji_session")||"null");
     if(s && s.user){
       var meta = s.user.user_metadata || {};
-      return meta.topup_code || s.user.topup_code || "";
+      return meta.topup_code || s.user.topup_code ||
+        localStorage.getItem("kawanngaji_topup_code") || "";
     }
   }catch(e){}
   return localStorage.getItem("kawanngaji_topup_code") || "";
@@ -2510,6 +2511,7 @@ function refreshCreditModal(){
 }
 function openCreditModal(){
   refreshCreditModal();
+  if(window.refreshNgajiBalance) window.refreshNgajiBalance();
   document.getElementById("creditModal").classList.add("open");
 }
 function closeCreditModal(){ document.getElementById("creditModal").classList.remove("open"); }
