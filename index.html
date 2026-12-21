@@ -1821,11 +1821,11 @@ function continueLastActivity(){
 }
 document.getElementById("continueCard").addEventListener("click",continueLastActivity);
 function historyProgress(){
-  var iqroNodes = [], iqroFinished = 0;
+  var iqroTotal = 0, iqroFinished = 0;
   IQRO_BOOKS.forEach(function(book){
     var st = iqroBookStats(book,iqroDone);
     iqroFinished += st.done;
-    for(var i=0;i<st.total;i++) iqroNodes.push(i);
+    iqroTotal += st.total;
   });
   var juzSet = {};
   Object.keys(surahDone||{}).forEach(function(k){ if(surahDone[k]) juzSet[k] = true; });
@@ -1836,8 +1836,8 @@ function historyProgress(){
     .filter(function(k){ return sirahDone[k]; }).length;
   var sirahTotal = (typeof allSirahStories==="function") ? allSirahStories().length : 3;
   return {
-    iqroPct: iqroNodes.length ? Math.round(iqroDone/iqroNodes.length*100) : 0,
-    iqroDone:iqroFinished, iqroTotal:iqroNodes.length,
+    iqroPct: iqroTotal ? Math.round(iqroFinished/iqroTotal*100) : 0,
+    iqroDone:iqroFinished, iqroTotal:iqroTotal,
     juzDone:Object.keys(juzSet).length, juzTotal:38,
     sirahDone:sirahCount, sirahTotal:sirahTotal
   };
@@ -1849,7 +1849,7 @@ function learningHistoryHtml(){
       + '<div class="history-track"><div class="history-fill" style="width:'+Math.max(0,Math.min(100,pct))+'%"></div></div></div>';
   }
   var html = '<div class="history-bars">'
-    + bar("🌱 Iqro 1–6",pr.iqroPct+"% ("+pr.iqroDone+"/"+pr.iqroTotal+" node)",pr.iqroPct)
+    + bar("🌱 Iqro 1–6",pr.iqroPct+"% ("+pr.iqroDone+"/"+pr.iqroTotal+" kotak latihan)",pr.iqroPct)
     + bar("📖 Juz Amma",pr.juzDone+"/"+pr.juzTotal+" surat",Math.round(pr.juzDone/pr.juzTotal*100))
     + bar("🌙 Sirah selesai",pr.sirahDone+"/"+pr.sirahTotal+" cerita",
         pr.sirahTotal ? Math.round(pr.sirahDone/pr.sirahTotal*100) : 0)
