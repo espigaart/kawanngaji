@@ -8,13 +8,13 @@ const SUPABASE_URL = () => env("NEXT_PUBLIC_SUPABASE_URL", "SUPABASE_URL").repla
 const ANON_KEY = () => env("NEXT_PUBLIC_SUPABASE_ANON_KEY", "SUPABASE_ANON_KEY");
 const SERVICE_KEY = () => env("SUPABASE_SERVICE_ROLE_KEY");
 const GEMINI_KEY = () => env("GEMINI_API_KEY");
-const GEMINI_MODEL = () => env("GEMINI_MODEL") || "gemini-2.5-flash-lite";
+const GEMINI_MODEL = () => env("GEMINI_MODEL") || "gemini-3.5-flash-lite";
 
 function json(res, status, body) { res.status(status).json(body); }
 function configured() { return !!(SUPABASE_URL() && ANON_KEY() && SERVICE_KEY() && GEMINI_KEY()); }
 
 async function requireUser(req, res) {
-  if (!configured()) { json(res, 503, { error: "Backend AI belum aktif: environment variables belum lengkap." }); return null; }
+  if (!configured()) { json(res, 503, { error: "Fitur AI belum aktif, coba lagi nanti ya." }); return null; }
   const auth = req.headers.authorization || "";
   const token = auth.startsWith("Bearer ") ? auth.slice(7) : "";
   if (!token) { json(res, 401, { error: "Masuk akun orang tua dulu ya.", action: "login" }); return null; }
@@ -85,8 +85,8 @@ function aiHandler({ cost, txType, description, build, validate, after, check })
       const newBalance = await deduct(user, c, txType, description);
       return json(res, 200, { result, balance: newBalance, cost: c });
     } catch (e) {
-      console.error("[ai]", txType, String(e.message || e)); // tanpa isi audio/data user
-      return json(res, 502, { error: "Fitur AI sedang gangguan, token tidak terpotong.", detail: String(e.message || e).slice(0, 300) });
+      console.error("[ai]", txType, String(e.message || e)); // detail teknis hanya ke log server, tanpa isi audio/data user
+      return json(res, 502, { error: "Fitur AI sedang gangguan, token tidak terpotong. Coba lagi sebentar ya." });
     }
   };
 }
