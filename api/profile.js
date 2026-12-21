@@ -50,6 +50,69 @@ async function updateProfile(userId, body) {
   return rows[0];
 }
 
+// Riwayat belajar anak di child_profiles (user_id PK, last_activity jsonb,
+// learning_history jsonb). Tabel dibuat terpisah; bila belum ada, riwayat
+// dikembalikan null dan profil/saldo tetap jalan seperti biasa.
+const ACTIVITY_TYPES = ["iqro", "juz", "sirah"];
+function cleanActivity(v) {
+  if (!v || typeof v !== "object" || !ACTIVITY_TYPES.includes(v.type)) return null;
+  const id = String(v.id == null ? "" : v.id).trim().slice(0, 80);
+  if (!id) return null;
+  const step = Math.floor(Number(v.stepIndex) || 0);
+  const updated = Math.floor(Number(v.updatedAt) || 0);
+  return {
+    type: v.type,
+    id,
+    title: String(v.title || "").slice(0, 120),
+    subtitle: String(v.subtitle || "").slice(0, 120),
+    stepIndex: Math.min(1000, Math.max(0, step)),
+    updatedAt: updated > 0 ? updated : Date.now(),
+  };
+}
+function cleanHistory(v) {
+  if (!Array.isArray(v)) return [];
+  const byKey = {};
+  v.map(cleanActivity).filter(Boolean).forEach((a) => {
+    const k = a.type + ":" + a.id;
+    if (!byKey[k] || a.updatedAt > byKey[k].updatedAt) byKey[k] = a;
+  });
+  return Object.values(byKey).sort((a, b) => b.updatedAt - a.updatedAt).slice(0, 20);
+}
+async function getHistory(userId) {
+  try {
+    const rows = await service(
+      `/rest/v1/child_profiles?select=last_activity,learning_history&${eq("user_id", userId)}`
+    );
+    if (!rows || !rows[0]) return null;
+    return {
+      last_activity: cleanActivity(rows[0].last_activity),
+      learning_history: cleanHistory(rows[0].learning_history),
+    };
+  } catch (e) { return null; }
+}
+async function syncHistory(userId, body) {
+  const last = cleanActivity(body.last_activity);
+  const history = cleanHistory(body.learning_history);
+  try {
+    const rows = await service("/rest/v1/child_profiles?on_conflict=user_id", {
+      method: "POST",
+      headers: { Prefer: "resolution=merge-duplicates,return=representation" },
+      body: JSON.stringify({ user_id: userId, last_activity: last, learning_history: history }),
+    });
+    const row = (rows && rows[0]) || {};
+    return {
+      synced: true,
+      history: {
+        last_activity: cleanActivity(row.last_activity) || last,
+        learning_history: cleanHistory(row.learning_history).length
+          ? cleanHistory(row.learning_history) : history,
+      },
+    };
+  } catch (e) {
+    return { synced: false, history: null };
+  }
+}
+
 async function ensureWallet(userId) {
   const rows = await service(`/rest/v1/ngaji_token_wallets?select=balance&${eq("user_id", userId)}`);
   if (rows && rows[0]) return rows[0].balance;
@@ -86,6 +149,15 @@ module.exports = async (req, res) => {
     const body = typeof req.body === "string" ? JSON.parse(req.body || "{}") : (req.body || {});
     let profile = await ensureProfile(user.id);
     if (body.action === "update") profile = await updateProfile(user.id, body);
+    let history = null;
+    let historySynced = null;
+    if (body.action === "history" || body.action === "sync") {
+      const out = await syncHistory(user.id, body);
+      history = out.history;
+      historySynced = out.synced;
+    } else {
+      history = await getHistory(user.id);
+    }
     const balance = await ensureWallet(user.id);
     // Riwayat pembelian (top-up Saweria saja, bukan bonus/pemakaian).
     // Gagal ambil riwayat tidak menggagalkan saldo/kode.
@@ -116,6 +188,8 @@ module.exports = async (req, res) => {
         display_name: profile.display_name || null,
         child_name: profile.child_name || null,
       },
+      history,
+      history_synced: historySynced,
     });
   } catch (e) {
     return json(res, 502, { error: "Profil belum bisa dimuat, coba lagi ya.", detail: String(e.message || e) });
