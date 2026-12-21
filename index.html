@@ -6,7 +6,7 @@
 <title>KawanNgaji — Belajar Ngaji Anak</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@500;600;700;800&family=Scheherazade+New:wght@400;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@500;600;700;800&family=Scheherazade+New:wght@400;700&family=Noto+Naskh+Arabic:wght@400;700&display=swap" rel="stylesheet">
 <meta name="description" content="KawanNgaji: web belajar ngaji anak 4-10 tahun. Iqro 1, tracing huruf hijaiyah, game tebak huruf, hafalan Juz Amma.">
 <style>
   /* ===== Opsi B: Pastel Soft-3D & Kartu Hadiah ===== */
@@ -21,9 +21,9 @@
   *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
   html{scroll-behavior:smooth}
   body{margin:0;font-family:"Nunito",system-ui,-apple-system,"Segoe UI",Roboto,"Scheherazade New",serif;background:linear-gradient(180deg,var(--sky-soft),#FFF7E6);color:var(--ink-dark);padding-bottom:calc(96px + env(safe-area-inset-bottom));transition:padding .2s}
-  body.focus-mode{padding-bottom:24px}
+  body.focus-mode{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
   h1,h2,h3,.btn,.node b,.world,.pill{font-family:"Fredoka","Nunito",sans-serif}
-  .arabic,.font-arabic{font-family:"Scheherazade New","Amiri",serif;font-weight:700;direction:rtl;unicode-bidi:isolate;line-height:1.95;padding-top:.06em;padding-bottom:.1em}
+  .arabic,.font-arabic{font-family:"Scheherazade New","Noto Naskh Arabic","Amiri",serif;font-weight:700;direction:rtl;unicode-bidi:isolate;line-height:1.95;padding-top:.06em;padding-bottom:.1em}
   select,option{font-family:"Nunito","Scheherazade New",sans-serif}
   /* Top bar status */
   header{position:sticky;top:0;z-index:20;background:rgba(255,253,247,.94);backdrop-filter:blur(8px);border-bottom:2px solid #F1E9D2}
@@ -238,8 +238,7 @@
   @media(max-width:400px){.world .tag{display:none}.node{width:158px}.node b{max-width:158px}.verse .arabic{font-size:30px}.lesson-card .arabic{font-size:40px}}
   footer{text-align:center;color:var(--ink-muted);font-size:13px;font-weight:700;padding:8px 16px 20px}
   /* Bottom nav 5 tab */
-  nav{position:fixed;left:50%;transform:translateX(-50%);width:100%;max-width:448px;bottom:0;z-index:30;background:rgba(255,255,255,.97);backdrop-filter:blur(8px);border-top:2px solid #F1E9D2;border-radius:24px 24px 0 0;box-shadow:0 -8px 24px -8px rgba(148,163,184,.35);padding-bottom:env(safe-area-inset-bottom);transition:transform .25s}
-  body.focus-mode nav{transform:translateX(-50%) translateY(110%)}
+  nav{position:fixed;left:0;right:0;margin:0 auto;width:100%;max-width:448px;bottom:0;z-index:40;background:rgba(255,255,255,.97);backdrop-filter:blur(8px);border-top:2px solid #F1E9D2;border-radius:24px 24px 0 0;box-shadow:0 -8px 24px -8px rgba(148,163,184,.35);padding-bottom:env(safe-area-inset-bottom);transition:transform .25s}
   .nav-in{display:grid;grid-template-columns:repeat(5,1fr)}
   nav a,nav button{text-decoration:none;color:var(--ink-muted);text-align:center;padding:9px 1px 7px;font-size:11px;font-weight:800;display:flex;flex-direction:column;gap:1px;background:none;border:0;cursor:pointer;font-family:"Nunito",sans-serif;min-height:60px;justify-content:center}
   nav .n-ico{font-size:22px;line-height:1.1}
@@ -296,7 +295,7 @@
   .profile-note{font-size:13px;color:var(--ink-muted);font-weight:700;line-height:1.55;margin:0 0 10px}
 
   /* ---------- Sirah Nabi Tahap 6 ---------- */
-  body.sirah-reading nav{transform:translateX(-50%) translateY(110%)}
+  body.sirah-reading nav{transform:translateY(110%)}
   .sirah-hero{background:linear-gradient(150deg,#312E81,#6D28D9 60%,#A78BFA);color:#FEF3C7;border:2px solid #fff;border-radius:28px;padding:20px;box-shadow:var(--clay-shadow);margin-bottom:14px;position:relative;overflow:hidden}
   .sirah-hero h3{margin:0 0 4px;font-size:22px;font-weight:600}
   .sirah-hero p{margin:0;font-weight:700;color:#EDE9FE;font-size:14px;line-height:1.5}
@@ -466,6 +465,26 @@
   .sirah-sleep-mascot img{width:150px;height:auto}
   .sirah-reader.night .sirah-sleep-mascot{display:block}
   .sirah-end-actions{display:grid;gap:2px}
+
+  /* Revisi akhir: SFX/BGM, maskot meong, kembali ke atas */
+  .sound-toggle{appearance:none;cursor:pointer;flex:none;width:44px;height:44px;border-radius:15px;background:#fff;color:var(--mint-shadow);border:2px solid #F1E9D2;border-bottom:4px solid #E7DCC0;display:flex;align-items:center;justify-content:center}
+  .sound-toggle:active{transform:translateY(2px);border-bottom-width:2px}
+  .sound-toggle .icon-svg{width:23px;height:23px}
+  .sound-toggle[aria-pressed="true"]{background:#ECFDF5;border-color:var(--mint-primary);border-bottom-color:var(--mint-shadow)}
+  .hero-mascot,.sirah-hero-mascot{pointer-events:auto;cursor:pointer;-webkit-user-select:none;user-select:none}
+  .sirah-sleep-mascot img{cursor:pointer}
+  @keyframes mascotSquish{0%{transform:translateY(0) scale(1,1)}30%{transform:translateY(-16px) scale(.94,1.08) rotate(-3deg)}55%{transform:translateY(0) scale(1.08,.9)}75%{transform:translateY(-7px) scale(.98,1.04) rotate(2deg)}100%{transform:translateY(0) scale(1,1)}}
+  .mascot-meow{animation:mascotSquish .65s ease-in-out!important}
+  .mascot-bubble{position:absolute;right:104px;top:16px;z-index:3;max-width:210px;background:#fff;color:var(--ink-dark);border:2px solid #FDE68A;border-bottom:4px solid var(--honey-gold);border-radius:18px;padding:9px 12px;font-weight:800;font-size:13.5px;line-height:1.4;box-shadow:var(--clay-shadow);opacity:0;transform:translateY(6px) scale(.96);pointer-events:none;transition:opacity .2s,transform .2s}
+  .mascot-bubble.show{opacity:1;transform:translateY(0) scale(1)}
+  .sirah-hero .mascot-bubble{right:108px;top:12px}
+  @media(max-width:400px){.mascot-bubble{right:84px;max-width:178px;font-size:12.5px}.sirah-hero .mascot-bubble{right:88px}}
+  @media(prefers-reduced-motion:reduce){.mascot-meow{animation:none!important}}
+  .back-top{position:fixed;left:max(16px,calc(50% - 208px));bottom:calc(144px + env(safe-area-inset-bottom));z-index:40;appearance:none;cursor:pointer;width:48px;height:48px;border-radius:50%;background:#fff;color:var(--mint-shadow);border:2px solid #CCFBF1;border-bottom:5px solid var(--mint-primary);box-shadow:0 12px 28px -8px rgba(13,148,136,.45);display:flex;align-items:center;justify-content:center;opacity:0;visibility:hidden;transform:translateY(10px);pointer-events:none;transition:opacity .25s,transform .25s,visibility .25s}
+  .back-top.show{opacity:1;visibility:visible;transform:translateY(0);pointer-events:auto}
+  .back-top:active{transform:translateY(3px);border-bottom-width:2px}
+  .back-top .icon-svg{width:24px;height:24px}
+  body.sirah-reading .back-top{display:none}
 </style>
 </head>
 <body>
@@ -477,6 +496,7 @@
       <h1>Kawan<span>Ngaji</span></h1>
       <p>Belajar ngaji sambil berpetualang</p>
     </div>
+    <button class="sound-toggle" type="button" id="soundToggle" aria-pressed="false" aria-label="Nyalakan musik dan suara" title="Musik &amp; suara: mati"></button>
   </div>
   <div class="status-bar" aria-label="Status belajar">
     <button class="pill" type="button" id="profilePill" title="Profil pengguna" aria-haspopup="dialog"><span class="avatar" id="profileAvatar">🧒</span><span id="profilePillName">Anak Hebat</span></button>
@@ -492,7 +512,7 @@
     <h2 id="heroGreeting">Assalamu'alaikum, Anak Hebat! 👋</h2>
     <p>Yuk jalan di Peta Petualangan: kenal huruf hijaiyah, latihan menulis, main tebak huruf, lalu hafalan surat pendek.</p>
     <a href="#peta"><button class="btn" type="button">▶ Mulai Petualangan</button></a>
-    <img class="hero-mascot" src="mascot/mascot-hero.png" alt="Maskot kucing oren berpeci menyapa sambil memegang buku" width="353" height="480">
+    <img class="hero-mascot" data-mascot src="mascot/mascot-hero.png" alt="Maskot kucing oren berpeci menyapa sambil memegang buku — ketuk untuk dengar meong" width="353" height="480" role="button" tabindex="0" aria-label="Ketuk maskot kucing" title="Ketuk aku!">
   </div>
 
   <button class="continue-card" type="button" id="continueCard" hidden>
@@ -839,6 +859,7 @@
     <button type="button" id="navCredit"><span class="n-ico">✨</span>Kredit</button>
   </div>
 </nav>
+<button class="back-top" type="button" id="backTop" aria-label="Kembali ke atas" title="Kembali ke atas"></button>
 
 
 <div class="refresh-modal" id="refreshModal" role="dialog" aria-modal="true" aria-labelledby="refreshTitle">
@@ -1005,7 +1026,10 @@ function iconSvg(name){
     sparkles:'<path d="m12 3 1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/><path d="M19 15l.9 2.1L22 18l-2.1.9L19 21l-.9-2.1L16 18l2.1-.9z"/>',
     moon:'<path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9z"/>',
     play:'<path d="m6 4 14 8-14 8z"/>',
-    pause:'<rect x="5" y="4" width="4" height="16" rx="1"/><rect x="15" y="4" width="4" height="16" rx="1"/>'
+    pause:'<rect x="5" y="4" width="4" height="16" rx="1"/><rect x="15" y="4" width="4" height="16" rx="1"/>',
+    volume2:'<path d="M11 5 6 9H2v6h4l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.6 5.4a9 9 0 0 1 0 13.2"/>',
+    volumeX:'<path d="M11 5 6 9H2v6h4l5 4z"/><path d="m22 9-6 6"/><path d="m16 9 6 6"/>',
+    arrowUp:'<path d="m5 12 7-7 7 7"/><path d="M12 19V5"/>'
   };
   return '<svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">'+(paths[name]||'')+'</svg>';
 }
@@ -1083,12 +1107,14 @@ function makeVoicePair(freeLabel,freeClass,onFree,kind,token){
   return pair;
 }
 function speakArabic(text,repeat,onProgress){
+  soundManager.duck("speech");
   if(typeof stopIqroAudio==="function") stopIqroAudio();
   if(typeof stopMurottal==="function") stopMurottal();
   var gen = ++arabicSpeechGen;
   resetRepeatButtons();
   if(typeof stopSirahAudio==="function") stopSirahAudio();
   if(!("speechSynthesis" in window)){
+    soundManager.unduck("speech");
     toast("Browser ini belum bisa bersuara 🙏");
     if(onProgress) onProgress(0,repeat || 1);
     return;
@@ -1104,32 +1130,39 @@ function speakArabic(text,repeat,onProgress){
     u.pitch = 1.05;
     if(onProgress){
       u.onstart = function(){ if(gen===arabicSpeechGen) onProgress(idx+1,times); };
-      u.onend = function(){ if(gen===arabicSpeechGen && idx===times-1) onProgress(0,times); };
-      u.onerror = function(){ if(gen===arabicSpeechGen) onProgress(0,times); };
+      u.onend = function(){ if(gen===arabicSpeechGen && idx===times-1){ soundManager.unduck("speech"); if(onProgress) onProgress(0,times); } };
+      u.onerror = function(){ if(gen===arabicSpeechGen){ soundManager.unduck("speech"); if(onProgress) onProgress(0,times); } };
     }
     speechSynthesis.speak(u);
     })(i);
   }
 }
 function speakSequence(texts){
+  soundManager.duck("speech");
   if(typeof stopIqroAudio==="function") stopIqroAudio();
   if(typeof stopMurottal==="function") stopMurottal();
   arabicSpeechGen++;
   resetRepeatButtons();
   if(typeof stopSirahAudio==="function") stopSirahAudio();
   if(!("speechSynthesis" in window)){
+    soundManager.unduck("speech");
     toast("Browser ini belum bisa bersuara 🙏");
     return;
   }
   speechSynthesis.cancel();
-  texts.forEach(function(text){
+  texts.forEach(function(text,idx){
     var u = new SpeechSynthesisUtterance(text);
     u.lang = "ar-SA";
     if(arabicVoice) u.voice = arabicVoice;
     u.rate = 0.62;
     u.pitch = 1.05;
+    if(idx===texts.length-1){
+      u.onend = function(){ soundManager.unduck("speech"); };
+      u.onerror = function(){ soundManager.unduck("speech"); };
+    }
     speechSynthesis.speak(u);
   });
+  if(!texts.length) soundManager.unduck("speech");
 }
 
 /* ---------- Iqro 1 ---------- */
@@ -1284,6 +1317,7 @@ document.getElementById("doneTrace").addEventListener("click",function(){
   if(!hasDrawn){ toast("Jiplak dulu hurufnya ya ✏️"); return; }
   playIqroAudio(LETTERS[traceIdx].slug,LETTERS[traceIdx].f);
   recordActivity("iqro","trace","Latihan Menulis","Huruf "+LETTERS[traceIdx].name+" selesai ditulis ⭐",traceIdx);
+  soundManager.playSuccess();
   addStars(2);
   clearCanvas();
 });
@@ -1339,6 +1373,7 @@ function answerGame(i,btn){
     if(gameRight>=3) markNodeDone(gameNodeId,0);
   }else{
     btn.classList.add("wrong");
+    soundManager.playSoftWrong();
     document.getElementById("gameFeedback").textContent = "Yuk coba lagi pelan-pelan! 🔊";
     setTimeout(function(){ btn.classList.remove("wrong"); }, 450);
     playIqroAudio(LETTERS[gameAnswer].slug,LETTERS[gameAnswer].f);
@@ -1505,15 +1540,18 @@ var iqroAudio = null;
 var iqroAudioMissing = {};
 var iqroAudioGen = 0;
 function stopIqroAudio(){
+  soundManager.unduck("iqro");
   iqroAudioGen++;
   if(iqroAudio){ iqroAudio.pause(); iqroAudio.removeAttribute("src"); iqroAudio.load(); }
 }
 function playIqroAudio(slug,fallbackArabicText){
+  soundManager.duck("iqro");
   var url = iqroAudioUrl(slug);
   var gen = ++iqroAudioGen;
   if(typeof stopMurottal==="function") stopMurottal();
   if(typeof stopSirahAudio==="function") stopSirahAudio();
   if(!url || iqroAudioMissing[url]){
+    soundManager.unduck("iqro");
     speakArabic(fallbackArabicText);
     return Promise.resolve("tts");
   }
@@ -1522,16 +1560,20 @@ function playIqroAudio(slug,fallbackArabicText){
     if(!r.ok) throw new Error("mp3 tidak ada");
     if("speechSynthesis" in window) speechSynthesis.cancel();
     if(!iqroAudio) iqroAudio = new Audio();
+    iqroAudio.onended = function(){ soundManager.unduck("iqro"); };
+    iqroAudio.onerror = function(){ soundManager.unduck("iqro"); };
     iqroAudio.src = url;
     return iqroAudio.play().then(function(){ return "mp3"; });
   }).catch(function(){
     if(gen!==iqroAudioGen) return "cancelled";
     iqroAudioMissing[url] = true;
+    soundManager.unduck("iqro");
     speakArabic(fallbackArabicText);
     return "tts";
   });
 }
 function playIqroVerse(item){
+  soundManager.duck("iqro");
   var cached = store.get("equran_"+item.surah,null);
   function playFrom(data){
     var verse = data && data.verses && data.verses[item.ayat-1];
@@ -1542,9 +1584,11 @@ function playIqroVerse(item){
     if(typeof stopMurottal==="function") stopMurottal();
     if("speechSynthesis" in window) speechSynthesis.cancel();
     if(!iqroAudio) iqroAudio = new Audio();
+    iqroAudio.onended = function(){ soundManager.unduck("iqro"); };
+    iqroAudio.onerror = function(){ soundManager.unduck("iqro"); };
     iqroAudio.src = url;
     var pr = iqroAudio.play();
-    if(pr && pr.catch) pr.catch(function(){ speakArabic(item.ar); });
+    if(pr && pr.catch) pr.catch(function(){ soundManager.unduck("iqro"); speakArabic(item.ar); });
     return true;
   }
   if(cached && playFrom(cached)) return Promise.resolve("murottal");
@@ -1553,9 +1597,9 @@ function playIqroVerse(item){
     .then(function(j){
       var data = normalizeEquran(j && j.data);
       if(data) store.set("equran_"+item.surah,data);
-      if(!playFrom(data)) speakArabic(item.ar);
+      if(!playFrom(data)){ soundManager.unduck("iqro"); speakArabic(item.ar); }
       return "murottal";
-    }).catch(function(){ speakArabic(item.ar); return "tts"; });
+    }).catch(function(){ soundManager.unduck("iqro"); speakArabic(item.ar); return "tts"; });
 }
 function iqroUnlocked(jilid){
   if(jilid<=1 || iqroParentMode) return true;
@@ -1629,6 +1673,7 @@ function renderIqroBooks(){
         if(item.surah) playIqroVerse(item);
         else playIqroAudio(item.slug,item.ar);
         var firstDone = !iqroDone[key];
+        if(firstDone) soundManager.playSuccess();
         iqroDone[key] = true;
         store.set("iqroLineDone",iqroDone);
         recordActivity("iqro","iqro-"+book.jilid,"Iqro "+book.jilid+" · "+page.title,
@@ -1714,13 +1759,22 @@ function mergeLearningHistory(local,server){
     .sort(function(a,b){ return Number(b.updatedAt||0)-Number(a.updatedAt||0); })
     .slice(0,20);
 }
+function cleanEquranArabic(text){
+  /* Buang tanda waqaf/anotasi Quran non-standar (mis. akhir Al-Fatihah 7 &
+     Al-Ikhlas 4) yang tampil sebagai kotak di sebagian font HP.
+     Huruf, harakat, syaddah, dan superscript alef tetap dipertahankan. */
+  return String(text||"")
+    .replace(/[\u0610-\u061A\u0640\u06D6-\u06ED\u08D3-\u08E1]/g,"")
+    .replace(/(^|\s)\u06D5(?=\s|$)/g,"$1")
+    .replace(/\s+/g," ").trim();
+}
 function normalizeEquran(data){
   if(!data || !Array.isArray(data.ayat)) return null;
   return {
     number:data.nomor, name:data.namaLatin, ar:data.nama, meaning:data.arti,
     ayah:data.jumlahAyat, place:data.tempatTurun||"",
     verses:data.ayat.map(function(v){
-      return {no:v.nomorAyat,arabic:v.teksArab,latin:v.teksLatin,id_text:v.teksIndonesia,audio:v.audio||{}};
+      return {no:v.nomorAyat,arabic:cleanEquranArabic(v.teksArab),latin:v.teksLatin,id_text:v.teksIndonesia,audio:v.audio||{}};
     })
   };
 }
@@ -1929,6 +1983,7 @@ function renderSurahs(){
 var murottalAudio = null;
 var murottalState = null; /* {mode,idx,repeatLeft,repeatTotal,btn,playAllBtn} */
 function stopMurottal(){
+  soundManager.unduck("murottal");
   if(murottalAudio){ murottalAudio.pause(); murottalAudio.removeAttribute("src"); murottalAudio.load(); }
   document.querySelectorAll(".verse.playing").forEach(function(el){ el.classList.remove("playing"); });
   if(murottalState && murottalState.btn) setMurottalRepeatBtn(murottalState.btn,0,3);
@@ -1960,6 +2015,7 @@ function playMurottal(idx,mode,opts){
     stopMurottal();
     return;
   }
+  soundManager.duck("murottal");
   if("speechSynthesis" in window) speechSynthesis.cancel();
   if(typeof stopSirahAudio==="function" && sirahPlaying) stopSirahAudio();
   if(!murottalAudio) murottalAudio = new Audio();
@@ -2113,7 +2169,7 @@ function renderSurahDetail(S,data,ayat,scroll,offline){
     var top = document.createElement("div"); top.className = "verse-top";
     var no = document.createElement("span"); no.className = "verse-no"; no.textContent = v.no;
     var ar = document.createElement("div"); ar.className = "arabic"; ar.setAttribute("dir","rtl");
-    ar.textContent = v.arabic;
+    ar.textContent = cleanEquranArabic(v.arabic);
     top.appendChild(no); top.appendChild(ar); card.appendChild(top);
     var latin = document.createElement("div"); latin.className = "latin"; latin.textContent = v.latin;
     card.appendChild(latin);
@@ -2164,7 +2220,7 @@ function renderPuzzle(S,verses,box,roundStart){
   order.forEach(function(v){
     var card = document.createElement("button"); card.type = "button"; card.className = "puzzle-card";
     card.setAttribute("aria-label","Kartu ayat puzzle QS. "+S.name);
-    card.innerHTML = '<span class="arabic font-arabic" dir="rtl">'+escHtml(v.arabic)+'</span>'
+    card.innerHTML = '<span class="arabic font-arabic" dir="rtl">'+escHtml(cleanEquranArabic(v.arabic))+'</span>'
       + '<span class="latin">'+escHtml(v.latin)+'</span>';
     card.addEventListener("click",function(){
       if(card.classList.contains("placed")) return;
@@ -2192,6 +2248,7 @@ function renderPuzzle(S,verses,box,roundStart){
         }
       }else{
         card.classList.add("wrong");
+        soundManager.playSoftWrong();
         feedback.textContent = "Yuk coba lagi pelan-pelan! Cari ayat "+next+" dulu ya 💪";
         setTimeout(function(){ card.classList.remove("wrong"); },450);
       }
@@ -2218,7 +2275,10 @@ function markNodeDone(nodeId,award){
   }
 }
 function nodeIcon(node){
-  if(node.type==="learn_letters") return "ب";
+  if(node.type==="learn_letters"){
+    var byNode = {"w1-n1":"أ","w1-n2":"د","w1-n4":"ض","w1-n5":"ك"};
+    return byNode[node.id] || "ب";
+  }
   if(node.type==="learn_harakat") return "🌻";
   if(node.type==="learn_tajwid") return "⛰️";
   if(node.type==="mini_game") return node.game_type==="tajwid_quiz" ? "🧠" : "🎲";
@@ -2365,6 +2425,7 @@ function openMateri(world,node){
     claim.addEventListener("click",function(){
       if(nodeDone[node.id]) return;
       coins += node.reward_coins; store.set("coins",coins);
+      soundManager.playCelebration();
       markNodeDone(node.id,3);
       claim.disabled=true; claim.textContent="Peti Sudah Dibuka 🏆";
       toast("🏆 +"+node.reward_coins+" koin! Total "+coins+" koin");
@@ -2397,6 +2458,7 @@ function openQuiz(world,node){
           if(Object.keys(answered).length===node.questions.length){ recordActivity("iqro",node.id,node.title,"Kuis selesai ⭐",node.questions.length); markNodeDone(node.id,3); maybeAutoDonatePopup(); }
         }else{
           b.classList.add("wrong");
+          soundManager.playSoftWrong();
           feedback.textContent="Yuk coba lagi pelan-pelan! 💪";
           setTimeout(function(){ b.classList.remove("wrong"); },450);
         }
@@ -2440,22 +2502,196 @@ setTimeout(drawPaths,350);
 if(document.fonts && document.fonts.ready) document.fonts.ready.then(drawPaths);
 
 
-/* ---------- Suara ceria jawaban benar (Web Audio) ---------- */
-var audioCtx = null;
-function beep(){
-  try{
-    audioCtx = audioCtx || new (window.AudioContext||window.webkitAudioContext)();
-    [660,880].forEach(function(freq,i){
-      var o = audioCtx.createOscillator(), g = audioCtx.createGain();
-      o.type = "sine"; o.frequency.value = freq;
-      g.gain.setValueAtTime(0.12, audioCtx.currentTime + i*0.13);
-      g.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + i*0.13 + 0.22);
-      o.connect(g); g.connect(audioCtx.destination);
-      o.start(audioCtx.currentTime + i*0.13);
-      o.stop(audioCtx.currentTime + i*0.13 + 0.24);
-    });
-  }catch(e){}
+/* ---------- soundManager: SFX ceria + BGM lembut (Web Audio API) ----------
+   Prioritas file MP3 di /audio/sfx/*.mp3 bila tersedia; bila belum ada,
+   otomatis fallback oscillator lembut tanpa error. BGM default MATI,
+   preferensi tersimpan, dan WAJIB auto-pause saat bacaan/rekaman berjalan. */
+var soundManager = (function(){
+  var pref = store.get("soundPref",null);
+  var enabled = !!(pref && pref.enabled); /* default mati */
+  var ctx = null, master = null;
+  var mp3Missing = {};
+  var blockers = {}; /* alasan BGM jeda: murottal/iqro/speech/sirah/record */
+  var bgmAudio = null, bgmMode = null, bgmTimer = null, bgmStep = 0, bgmWanted = false;
+  var SFX_FILES = {pop:"/audio/sfx/pop.mp3",success:"/audio/sfx/success.mp3",
+    wrong:"/audio/sfx/wrong.mp3",celebration:"/audio/sfx/celebration.mp3",
+    meow:"/audio/sfx/meow.mp3"};
+  function ensureCtx(){
+    if(ctx){ if(ctx.state==="suspended") ctx.resume().catch(function(){}); return ctx; }
+    var AC = window.AudioContext || window.webkitAudioContext;
+    if(!AC) return null;
+    try{
+      ctx = new AC();
+      master = ctx.createGain(); master.gain.value = 0.9; master.connect(ctx.destination);
+      if(ctx.state==="suspended") ctx.resume().catch(function(){});
+    }catch(e){ ctx = null; }
+    return ctx;
+  }
+  /* iOS Safari: AudioContext dibuat/dibangunkan setelah sentuhan pertama */
+  ["pointerdown","touchstart","keydown"].forEach(function(ev){
+    document.addEventListener(ev,function(){ if(enabled){ ensureCtx(); if(!bgmWanted){ bgmWanted = true; refreshBgm(); } } },{passive:true});
+  });
+  function tone(freq,dur,delay,type,vol,glideTo){
+    var c = ensureCtx(); if(!c || !master) return;
+    var t = c.currentTime + (delay||0);
+    var o = c.createOscillator(), g = c.createGain();
+    o.type = type || "sine";
+    o.frequency.setValueAtTime(freq,t);
+    if(glideTo) o.frequency.exponentialRampToValueAtTime(glideTo,t+dur);
+    g.gain.setValueAtTime(0.0001,t);
+    g.gain.exponentialRampToValueAtTime(vol||0.1,t+0.02);
+    g.gain.exponentialRampToValueAtTime(0.0001,t+dur);
+    o.connect(g); g.connect(master);
+    o.start(t); o.stop(t+dur+0.05);
+  }
+  var SYNTH = {
+    pop:function(){ tone(520,0.12,0,"sine",0.08,760); },
+    success:function(){ [659,784,988].forEach(function(f,i){ tone(f,0.28,i*0.11,"sine",0.1); }); },
+    wrong:function(){ tone(300,0.22,0,"triangle",0.07,210); },
+    celebration:function(){ [523,659,784,1047,784,1047].forEach(function(f,i){ tone(f,0.34,i*0.13,"triangle",0.11); }); },
+    meow:function(){
+      tone(620,0.42,0,"sawtooth",0.035,980);
+      tone(980,0.3,0.16,"sawtooth",0.03,540);
+      tone(1240,0.42,0,"sine",0.045,760);
+    }
+  };
+  function playSfx(name){
+    if(!enabled) return;
+    var url = SFX_FILES[name];
+    if(url && !mp3Missing[url]){
+      fetch(url,{method:"HEAD",cache:"force-cache"}).then(function(r){
+        if(!r.ok) throw new Error("sfx tidak ada");
+        var a = new Audio(url); a.volume = 0.85;
+        return a.play();
+      }).catch(function(){ mp3Missing[url] = true; if(enabled && SYNTH[name]) SYNTH[name](); });
+      return;
+    }
+    if(SYNTH[name]) SYNTH[name]();
+  }
+  function blocked(){ return Object.keys(blockers).length>0; }
+  function startBgmSynth(){
+    if(bgmTimer) return;
+    bgmMode = "synth";
+    var notes = [523,587,659,784,659,587,440,523]; /* pentatonik lembut */
+    var playNote = function(){
+      if(!enabled || !bgmWanted || blocked()) return;
+      tone(notes[bgmStep%notes.length],1.6,0,"sine",0.022);
+      tone(notes[bgmStep%notes.length]/2,1.6,0,"triangle",0.012);
+      bgmStep++;
+    };
+    playNote();
+    bgmTimer = setInterval(playNote,1700);
+  }
+  function stopBgmSynth(){ if(bgmTimer){ clearInterval(bgmTimer); bgmTimer = null; } if(bgmMode==="synth") bgmMode = null; }
+  function startBgm(){
+    if(!enabled || !bgmWanted || blocked()) return;
+    if(bgmMode==="mp3" && bgmAudio && !bgmAudio.paused) return;
+    if(bgmMode==="synth" && bgmTimer) return;
+    var url = "/audio/sfx/bgm-soft.mp3";
+    if(mp3Missing[url]){ startBgmSynth(); return; }
+    fetch(url,{method:"HEAD",cache:"force-cache"}).then(function(r){
+      if(!r.ok) throw new Error("bgm tidak ada");
+      if(!enabled || !bgmWanted || blocked()) return;
+      if(!bgmAudio){ bgmAudio = new Audio(url); bgmAudio.loop = true; }
+      bgmAudio.volume = 0.15;
+      bgmMode = "mp3";
+      var pr = bgmAudio.play();
+      if(pr && pr.catch) pr.catch(function(){ bgmMode = null; startBgmSynth(); });
+    }).catch(function(){ mp3Missing[url] = true; startBgmSynth(); });
+  }
+  function pauseBgm(){
+    if(bgmAudio && !bgmAudio.paused) bgmAudio.pause();
+    stopBgmSynth();
+  }
+  function refreshBgm(){
+    if(enabled && bgmWanted && !blocked()) startBgm();
+    else pauseBgm();
+  }
+  function renderToggle(){
+    var btn = document.getElementById("soundToggle");
+    if(!btn) return;
+    btn.innerHTML = iconSvg(enabled ? "volume2" : "volumeX");
+    btn.setAttribute("aria-pressed",enabled ? "true" : "false");
+    btn.setAttribute("aria-label",enabled ? "Matikan musik dan suara" : "Nyalakan musik dan suara");
+    btn.title = enabled ? "Musik & suara: nyala" : "Musik & suara: mati";
+  }
+  function setEnabled(on){
+    enabled = !!on;
+    store.set("soundPref",{enabled:enabled});
+    renderToggle();
+    if(enabled){ ensureCtx(); bgmWanted = true; refreshBgm(); }
+    else { bgmWanted = false; pauseBgm(); }
+  }
+  return {
+    playPop:function(){ playSfx("pop"); },
+    playSuccess:function(){ playSfx("success"); },
+    playSoftWrong:function(){ playSfx("wrong"); },
+    playCelebration:function(){ playSfx("celebration"); },
+    playMeow:function(){ playSfx("meow"); },
+    isEnabled:function(){ return enabled; },
+    toggle:function(){ setEnabled(!enabled); return enabled; },
+    renderToggle:renderToggle,
+    duck:function(reason){ blockers[reason] = true; pauseBgm(); },
+    unduck:function(reason){ delete blockers[reason]; refreshBgm(); },
+    _state:function(){ return {enabled:enabled,bgmWanted:bgmWanted,blocked:blocked(),blockers:Object.keys(blockers),bgmMode:bgmMode}; }
+  };
+})();
+function beep(){ soundManager.playSuccess(); } /* nama lama, bunyi chime sukses baru */
+/* Tombol toggle musik/suara di header */
+soundManager.renderToggle();
+document.getElementById("soundToggle").addEventListener("click",function(){
+  var on = soundManager.toggle();
+  if(on) soundManager.playPop();
+  toast(on ? "🎵 Musik & suara nyala lembut" : "🔇 Musik & suara mati");
+});
+/* Pop lembut untuk klik tombol/tab/kartu (yang punya bunyi sendiri dikecualikan) */
+document.addEventListener("click",function(e){
+  var el = e.target.closest ? e.target.closest("button,a,.node,.sirah-card,.surah,.letter") : null;
+  if(!el || el.disabled) return;
+  if(el.id==="soundToggle" || el.id==="backTop") return;
+  if(el.closest(".quiz-opt,.opt,.puzzle-card,.iqro-word,[data-mascot]")) return;
+  soundManager.playPop();
+});
+/* Maskot kucing bisa diklik: meong + lompat + balon kata bergantian */
+var MASCOT_LINES = ["Meong~ Yuk semangat ngajinya! 🐾","Meong~ Kamu anak hebat! ⭐","Meong~ Jangan lupa baca Bismillah ya!"];
+var mascotLineIdx = 0, mascotBubbleTimer = null;
+function mascotMeow(img){
+  soundManager.playMeow();
+  img.classList.remove("mascot-meow");
+  void img.offsetWidth;
+  img.classList.add("mascot-meow");
+  setTimeout(function(){ img.classList.remove("mascot-meow"); },700);
+  var host = img.parentElement;
+  if(!host) return;
+  if(getComputedStyle(host).position==="static") host.style.position = "relative";
+  var bubble = host.querySelector(".mascot-bubble");
+  if(!bubble){ bubble = document.createElement("div"); bubble.className = "mascot-bubble"; bubble.setAttribute("role","status"); host.appendChild(bubble); }
+  bubble.textContent = MASCOT_LINES[mascotLineIdx % MASCOT_LINES.length];
+  mascotLineIdx++;
+  bubble.classList.add("show");
+  clearTimeout(mascotBubbleTimer);
+  mascotBubbleTimer = setTimeout(function(){ bubble.classList.remove("show"); },2000);
 }
+document.addEventListener("click",function(e){
+  var img = e.target.closest ? e.target.closest("[data-mascot]") : null;
+  if(img) mascotMeow(img);
+});
+document.addEventListener("keydown",function(e){
+  var img = e.target.closest ? e.target.closest("[data-mascot]") : null;
+  if(img && (e.key==="Enter" || e.key===" ")){ e.preventDefault(); mascotMeow(img); }
+});
+/* Tombol Kembali ke Atas: muncul setelah scroll > 350 */
+(function(){
+  var btn = document.getElementById("backTop");
+  btn.innerHTML = iconSvg("arrowUp");
+  function onScroll(){ btn.classList.toggle("show", window.scrollY > 350); }
+  window.addEventListener("scroll",onScroll,{passive:true});
+  onScroll();
+  btn.addEventListener("click",function(){
+    soundManager.playPop();
+    window.scrollTo({top:0,behavior:"smooth"});
+  });
+})();
 
 /* ---------- Top bar: streak & kredit AI (preview) ---------- */
 (function(){
@@ -2922,7 +3158,7 @@ function renderSirahCatalog(){
   var box = document.getElementById("sirahCatalog");
   var html = '<div class="sirah-hero"><h3>Dongeng Sirah Sebelum Tidur 🌙</h3>'
     + '<p>Tiga kisah nabi gratis untuk dibaca dan didengar sebelum tidur, plus koleksi cerita AI. Selesai kuisnya dapat +20 koin 🪙</p>'
-    + '<img class="sirah-hero-mascot" src="mascot/mascot-sleep.png" alt="Maskot kucing oren tidur di bulan sabit"></div>';
+    + '<img class="sirah-hero-mascot" data-mascot src="mascot/mascot-sleep.png" alt="Maskot kucing oren tidur di bulan sabit — ketuk untuk dengar meong" role="button" tabindex="0" aria-label="Ketuk maskot kucing" title="Ketuk aku!"></div>';
   html += '<button class="btn ai renew-shortcut" type="button" id="sirahRenewBtn">✨ Buat Soal Baru AI (1 Token)</button>';
   html += refreshAiButtonHtml();
   html += '<h3 class="sirah-section-title">Cerita AI Koleksiku</h3>';
@@ -2988,6 +3224,7 @@ function updateSirahPlayBtn(){
 }
 function clearSirahSleep(){ if(sirahSleepTimer){ clearTimeout(sirahSleepTimer); sirahSleepTimer = null; } }
 function stopSirahAudio(){
+  soundManager.unduck("sirah");
   sirahGen++; sirahPlaying = false; sirahPaused = false; clearSirahSleep();
   if("speechSynthesis" in window) speechSynthesis.cancel();
   updateSirahPlayBtn();
@@ -2999,7 +3236,8 @@ function speakSirahPara(){
     toast("🌙 Cerita selesai. Selamat beristirahat!");
     return;
   }
-  if(!("speechSynthesis" in window)){ toast("Browser ini belum bisa bersuara 🙏"); sirahPlaying=false; updateSirahPlayBtn(); return; }
+  if(!("speechSynthesis" in window)){ soundManager.unduck("sirah"); toast("Browser ini belum bisa bersuara 🙏"); sirahPlaying=false; updateSirahPlayBtn(); return; }
+  soundManager.duck("sirah");
   var gen = ++sirahGen;
   arabicSpeechGen++;
   resetRepeatButtons();
@@ -3018,6 +3256,7 @@ function speakSirahPara(){
   };
   u.onerror = function(){
     if(gen!==sirahGen) return;
+    soundManager.unduck("sirah");
     sirahPlaying = false; sirahPaused = false; updateSirahPlayBtn();
   };
   speechSynthesis.speak(u);
@@ -3027,11 +3266,13 @@ function toggleSirahPlay(){
   if(!sirahStory) return;
   if(sirahPlaying && !sirahPaused){
     sirahPaused = true;
+    soundManager.unduck("sirah");
     if("speechSynthesis" in window) speechSynthesis.pause();
     updateSirahPlayBtn(); return;
   }
   if(sirahPlaying && sirahPaused){
     sirahPaused = false;
+    soundManager.duck("sirah");
     if("speechSynthesis" in window) speechSynthesis.resume();
     updateSirahPlayBtn(); return;
   }
@@ -3067,7 +3308,7 @@ function watchSirahDock(){
   },{threshold:0.02});
   sirahDockObserver.observe(card);
 }
-function closeSirah(){
+function closeSirah(opts){
   stopSirahAudio();
   sirahDockSuppressed=true;
   document.body.classList.remove("sirah-dock-visible");
@@ -3077,7 +3318,7 @@ function closeSirah(){
   document.getElementById("sirahReader").hidden = true;
   document.getElementById("sirahCatalog").hidden = false;
   renderSirahCatalog();
-  document.getElementById("sirah").scrollIntoView({behavior:"smooth"});
+  if(!(opts && opts.skipScroll)) document.getElementById("sirah").scrollIntoView({behavior:"smooth"});
 }
 function openSirah(id,startPara){
   var st = null;
@@ -3095,14 +3336,14 @@ function openSirah(id,startPara){
     + '<h3>'+escHtml(st.cover_emoji)+" "+escHtml(st.title)+'</h3>'
     + '<p class="reader-meta">'+escHtml(st.prophet)+' · '+escHtml(st.category)+' · ±'+st.reading_minutes+' menit'
     + (sirahDone[st.id]?' <span class="sirah-badge">✓ Sudah Dibaca</span>':'')+'</p>'
-    + '<div class="sirah-sleep-mascot"><img src="mascot/mascot-sleep.png" alt="Maskot kucing oren tidur di bulan sabit"></div>';
+    + '<div class="sirah-sleep-mascot"><img data-mascot src="mascot/mascot-sleep.png" alt="Maskot kucing oren tidur di bulan sabit — ketuk untuk dengar meong" role="button" tabindex="0" aria-label="Ketuk maskot kucing" title="Ketuk aku!"></div>';
   st.paragraphs.forEach(function(p,i){
     html += '<p class="sirah-para" data-para="'+i+'" title="Ketuk untuk dengar dari sini">'+escHtml(p)+'</p>';
   });
   html += '<div class="sirah-player"><div class="row">'
     + '<div class="voice-pair">'
     + '<button class="btn violet voice-btn" type="button" id="sirahPlayBtn" title="Suara Indonesia bawaan HP/browser">'+iconSvg("play")+'<span>Gratis · Dengar Cerita</span></button>'
-    + '<button class="btn voice-btn voice-natural" type="button" data-natural-voice="cerita Sirah" data-natural-token="1" title="Suara Natural AI belum aktif">✨ Natural AI · 1 Token</button></div>'
+    + '<button class="btn voice-btn voice-natural" type="button" data-natural-voice="cerita Sirah" data-natural-token="1" title="Suara Natural AI segera hadir">✨ Segera hadir</button></div>'
     + '<button class="btn ghost small voice-btn" type="button" id="sirahStopBtn">'+iconSvg("x")+'<span>Berhenti</span></button></div>'
     + '<p class="voice-note">Gratis = suara bawaan HP. Natural AI (1 Token/cerita) belum aktif, token tidak terpotong.</p>'
     + '<div class="sirah-seg"><span class="seg-label">Kecepatan:</span>'
@@ -3184,6 +3425,7 @@ function answerSirahQuiz(btn){
     }
   } else {
     btn.classList.add("wrong");
+    soundManager.playSoftWrong();
     fb.textContent = "Yuk coba lagi pelan-pelan! 💪";
   }
 }
@@ -3191,6 +3433,12 @@ document.querySelectorAll("nav a").forEach(function(a){
   a.addEventListener("click",function(){
     if(a.getAttribute("href")!=="#sirah" && sirahStory) closeSirah();
   });
+});
+window.addEventListener("hashchange",function(){
+  if(sirahStory && location.hash!=="#sirah") closeSirah({skipScroll:true});
+});
+document.addEventListener("keydown",function(e){
+  if(e.key==="Escape" && sirahStory) closeSirah();
 });
 document.addEventListener("visibilitychange",function(){
   if(document.hidden && sirahPlaying && !sirahPaused) toggleSirahPlay();
@@ -3241,6 +3489,7 @@ function renderRenewQuiz(){
         if(renewRight===5){ confetti(); toast("🏆 5 soal contoh selesai semua!"); maybeAutoDonatePopup(); }
       } else {
         btn.classList.add("wrong");
+        soundManager.playSoftWrong();
         document.getElementById("renewFb"+q).textContent = "Yuk coba lagi pelan-pelan! 💪";
       }
     });
@@ -3263,7 +3512,7 @@ function renderAiRenewQuiz(questions){
         card.setAttribute("data-done","1"); btn.classList.add("correct"); renewRight++;
         document.getElementById("renewFb"+qi).textContent="MasyaAllah, Benar! 🌟 ("+renewRight+"/5) "+(q.explanation||"");
         beep(); if(renewRight===5){ confetti(); toast("🏆 5 soal AI selesai semua!"); maybeAutoDonatePopup(); }
-      }else{ btn.classList.add("wrong"); document.getElementById("renewFb"+qi).textContent="Yuk coba lagi pelan-pelan! 💪"; }
+      }else{ btn.classList.add("wrong"); soundManager.playSoftWrong(); document.getElementById("renewFb"+qi).textContent="Yuk coba lagi pelan-pelan! 💪"; }
     });
   });
 }
@@ -3422,6 +3671,7 @@ document.getElementById("recordBtn").addEventListener("click", function(){
     mediaRecorder = new MediaRecorder(stream);
     mediaRecorder.ondataavailable = function(e){ if(e.data && e.data.size) recordChunks.push(e.data); };
     mediaRecorder.onstop = async function(){
+      soundManager.unduck("record");
       stopRecordTracks(); setRecordUi(false);
       var mime = mediaRecorder.mimeType || "audio/webm";
       var blob = new Blob(recordChunks, {type: mime});
@@ -3449,6 +3699,7 @@ document.getElementById("recordBtn").addEventListener("click", function(){
           +(aiIsFallback(e) ? ai7NotActive("/api/ai/evaluate-recitation",t.token)+" Rekaman tidak diunggah dan belum dinilai AI." : e.message);
       }
     };
+    soundManager.duck("record");
     mediaRecorder.start();
     setRecordUi(true);
     status.textContent = "Merekam… bacakan pelan-pelan, maks 20 detik.";
@@ -3458,6 +3709,7 @@ document.getElementById("recordBtn").addEventListener("click", function(){
       if(recordSeconds>=20 && mediaRecorder && mediaRecorder.state==="recording") mediaRecorder.stop();
     }, 1000);
   }).catch(function(){
+    soundManager.unduck("record");
     stopRecordTracks(); setRecordUi(false);
     status.textContent = "Izin mikrofon belum diberikan. Ketuk Izinkan/Allow saat browser bertanya, lalu coba lagi. Token tidak terpotong.";
   });
@@ -3598,6 +3850,7 @@ document.getElementById("certDownload").addEventListener("click", async function
     a.href = url; a.download = "sertifikat-kawanngaji-"+name+".png";
     document.body.appendChild(a); a.click(); a.remove();
     setTimeout(function(){ URL.revokeObjectURL(url); }, 4000);
+    soundManager.playCelebration();
     document.getElementById("certStatus").textContent = "Sertifikat PNG diunduh 🏅 "+(aiUsed ? "Pesan personal dari Ustaz AI, 2 Token terpotong." : ai7NotActive("/api/ai/certificate",2));
     confetti();
   }
