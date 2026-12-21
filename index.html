@@ -26,20 +26,21 @@
   .arabic,.font-arabic{font-family:"Scheherazade New","Amiri",serif;font-weight:700;direction:rtl;unicode-bidi:isolate}
   /* Top bar status */
   header{position:sticky;top:0;z-index:20;background:rgba(255,253,247,.94);backdrop-filter:blur(8px);border-bottom:2px solid #F1E9D2}
-  .header-in{max-width:448px;margin:0 auto;padding:10px 14px;display:flex;align-items:center;gap:8px}
-  .logo{width:44px;height:44px;border-radius:15px;background:linear-gradient(145deg,var(--mint-primary),#38BDF8);display:flex;align-items:center;justify-content:center;font-size:24px;border-bottom:4px solid var(--mint-shadow);flex:none}
+  .header-in{max-width:448px;margin:0 auto;padding:8px 12px 6px;display:flex;align-items:center;gap:8px}
+  .logo{width:38px;height:38px;border-radius:15px;background:linear-gradient(145deg,var(--mint-primary),#38BDF8);display:flex;align-items:center;justify-content:center;font-size:24px;border-bottom:4px solid var(--mint-shadow);flex:none}
   .brand{flex:1;min-width:0}
-  .brand h1{margin:0;font-size:20px;line-height:1.05;font-weight:700}
+  .brand h1{margin:0;font-size:19px;line-height:1.05;font-weight:700}
   .brand h1 span{color:var(--mint-shadow)}
   .brand p{margin:1px 0 0;font-size:11px;color:var(--ink-muted);font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  .status-bar{max-width:448px;margin:0 auto;padding:0 14px 10px;display:flex;flex-wrap:wrap;gap:7px}
+  .status-bar{max-width:448px;margin:0 auto;padding:0 12px 8px;display:flex;flex-wrap:nowrap;gap:6px;align-items:stretch}
   .status-bar::-webkit-scrollbar{display:none}
-  .pill{background:#fff;border:2px solid #F1E9D2;border-bottom:4px solid #E7DCC0;border-radius:999px;padding:5px 11px;font-weight:600;font-size:13px;white-space:nowrap;flex:none;color:var(--ink-dark)}
-  #authPill{white-space:nowrap;flex-shrink:0;margin-left:auto}
+  .pill{background:#fff;border:2px solid #F1E9D2;border-bottom:4px solid #E7DCC0;border-radius:999px;padding:5px 9px;font-weight:600;font-size:13px;white-space:nowrap;flex:none;color:var(--ink-dark);display:inline-flex;align-items:center;gap:4px;min-height:34px}
+  #profilePill{flex:1 1 auto;min-width:0;justify-content:flex-start}
+  #profilePillName{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
   button.pill{cursor:pointer;font-family:"Fredoka",sans-serif}
   button.pill:active{transform:translateY(2px);border-bottom-width:2px}
   .pill.ai{border-color:#E4DBFF;border-bottom-color:var(--lavender-ai);color:var(--lavender-shadow)}
-  .pill .avatar{display:inline-flex;width:20px;height:20px;border-radius:50%;background:var(--peach-soft);align-items:center;justify-content:center;font-size:12px;vertical-align:-4px;margin-right:3px}
+  .pill .avatar{display:inline-flex;width:22px;height:22px;border-radius:50%;background:var(--peach-soft);align-items:center;justify-content:center;font-size:12px;font-weight:800;color:#9F1239;flex:none}
   main{max-width:448px;margin:0 auto;padding:16px;background:var(--cream-bg);min-height:100vh;box-shadow:0 0 40px rgba(148,163,184,.18)}
   section{margin:26px 0;scroll-margin-top:168px}
   .sec-head{display:flex;align-items:center;gap:10px;margin:0 2px 12px}
@@ -204,7 +205,7 @@
   /* Login orang tua */
   .auth-backdrop{position:fixed;inset:0;background:rgba(30,41,59,.45);z-index:70;display:none;align-items:flex-end;justify-content:center}
   .auth-backdrop.open{display:flex}
-  .auth-sheet{background:var(--cream-bg);width:100%;max-width:448px;border-radius:28px 28px 0 0;padding:20px 20px calc(20px + env(safe-area-inset-bottom));box-shadow:0 -12px 32px rgba(30,41,59,.25)}
+  .auth-sheet{background:var(--cream-bg);width:100%;max-width:448px;max-height:92vh;overflow:auto;border-radius:28px 28px 0 0;padding:20px 20px calc(20px + env(safe-area-inset-bottom));box-shadow:0 -12px 32px rgba(30,41,59,.25)}
   .auth-sheet h2{font-family:"Fredoka",sans-serif;margin:0 0 4px;font-size:22px}
   .auth-sheet p{margin:0 0 14px;color:var(--ink-muted);font-weight:700;font-size:14px}
   .auth-tabs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:14px}
@@ -216,6 +217,17 @@
   .auth-actions{display:grid;gap:10px;margin-top:6px}
   .auth-msg{min-height:20px;font-weight:800;font-size:14px;color:#C2410C;margin:10px 0 0}
   .auth-balance{background:#EDE9FE;border:2px solid #DDD6FE;border-bottom:4px solid var(--lavender-ai);border-radius:18px;padding:12px 14px;font-weight:800;margin-bottom:12px}
+  .profile-head{display:flex;align-items:center;gap:12px;margin-bottom:12px}
+  .profile-avatar{width:56px;height:56px;border-radius:50%;background:var(--peach-soft);display:flex;align-items:center;justify-content:center;font-size:26px;font-weight:800;color:#9F1239;flex:none;border-bottom:4px solid #FB7185}
+  .profile-head b{font-size:17px;display:block}
+  .profile-head span{font-size:13px;color:var(--ink-muted);font-weight:700;word-break:break-all}
+  .avatar-picker{display:flex;gap:6px;flex-wrap:wrap;margin:2px 0 14px}
+  .avatar-picker button{appearance:none;cursor:pointer;width:42px;height:42px;border-radius:50%;font-size:20px;background:#fff;border:2px solid #F1E9D2;border-bottom:4px solid #E7DCC0;display:flex;align-items:center;justify-content:center}
+  .avatar-picker button.active{border-color:var(--lavender-ai);border-bottom-color:var(--lavender-shadow);background:#EDE9FE}
+  .profile-code{display:flex;gap:8px;align-items:stretch;margin-bottom:12px}
+  .profile-code code{flex:1;display:flex;align-items:center;justify-content:center;background:#FFFBEB;border:2px dashed var(--honey-gold);border-radius:14px;font-size:16px;font-weight:800;letter-spacing:1px;padding:10px 6px}
+  .profile-sec{font-family:"Fredoka",sans-serif;font-size:16px;margin:18px 0 8px}
+  .profile-note{font-size:13px;color:var(--ink-muted);font-weight:700;line-height:1.55;margin:0 0 10px}
 
   /* ---------- Sirah Nabi Tahap 6 ---------- */
   body.sirah-reading nav{transform:translateX(-50%) translateY(110%)}
@@ -401,18 +413,17 @@
     </div>
   </div>
   <div class="status-bar" aria-label="Status belajar">
-    <span class="pill" title="Profil anak"><span class="avatar">🧒</span>Anak Hebat</span>
-    <span class="pill" title="Hari beruntun belajar">🔥 <span id="streakCount">1</span> hari</span>
-    <span class="pill" title="Bintang terkumpul">⭐ <span id="starCount">0</span></span>
-    <button class="pill ai" type="button" id="aiCreditPill" title="Saldo Kredit AI">✨ <span id="aiCreditCount">–</span> Kredit AI</button>
-    <button class="pill" type="button" id="authPill" title="Akun orang tua">👨‍👩‍👧 <span id="authPillLabel">Masuk</span></button>
+    <button class="pill" type="button" id="profilePill" title="Profil pengguna" aria-haspopup="dialog"><span class="avatar" id="profileAvatar">🧒</span><span id="profilePillName">Anak Hebat</span></button>
+    <span class="pill" title="Hari beruntun belajar">🔥<span id="streakCount">1</span></span>
+    <span class="pill" title="Bintang terkumpul">⭐<span id="starCount">0</span></span>
+    <button class="pill ai" type="button" id="aiCreditPill" title="Saldo Kredit AI — ketuk untuk top-up">✨<span id="aiCreditCount">–</span></button>
   </div>
 </header>
 
 <main>
   <div class="hero">
     <svg class="hero-ornament" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><path d="M68 8a42 42 0 1 0 24 62A34 34 0 0 1 68 8z" fill="#8B6FE8"/><path d="M78 12l3.2 8.2L90 23l-8.8 2.8L78 34l-3.2-8.2L66 23l8.8-2.8z" fill="#FFC53D"/></svg>
-    <h2>Assalamu'alaikum, Anak Hebat! 👋</h2>
+    <h2 id="heroGreeting">Assalamu'alaikum, Anak Hebat! 👋</h2>
     <p>Yuk jalan di Peta Petualangan: kenal huruf hijaiyah, latihan menulis, main tebak huruf, lalu hafalan surat pendek.</p>
     <a href="#peta"><button class="btn" type="button">▶ Mulai Petualangan</button></a>
     <img class="hero-mascot" src="mascot/mascot-hero.png" alt="Maskot kucing oren berpeci menyapa sambil memegang buku" width="353" height="480">
@@ -678,8 +689,40 @@
         <button class="btn ai" type="button" id="authSubmit">Masuk</button>
       </div>
     </div>
-    <div class="auth-actions" id="authLoggedWrap" hidden>
-      <button class="btn ghost" type="button" id="authLogout">Keluar</button>
+    <div id="profileWrap" hidden>
+      <div class="profile-head">
+        <div class="profile-avatar" id="profileBigAvatar">🧒</div>
+        <div><b id="profileHeadName">Pengguna</b><span id="profileHeadEmail"></span></div>
+      </div>
+      <label class="auth-field">Nama pengguna (Ayah/Bunda)
+        <input id="profileDisplayName" type="text" autocomplete="name" maxlength="60" placeholder="Contoh: Bunda Sari">
+      </label>
+      <label class="auth-field">Nama anak
+        <input id="profileChildName" type="text" maxlength="60" placeholder="Contoh: Aisyah">
+      </label>
+      <p class="profile-note" style="margin-bottom:4px">Pilih avatar anak:</p>
+      <div class="avatar-picker" id="avatarPicker" role="group" aria-label="Pilih avatar"></div>
+      <div class="auth-actions">
+        <button class="btn ai" type="button" id="profileSave">Simpan Profil</button>
+      </div>
+      <h3 class="profile-sec">Kode Top-up Kredit AI</h3>
+      <div class="profile-code"><code id="profileTopupCode">–</code>
+        <button class="btn ghost" type="button" id="profileCodeCopy">📋 Salin</button></div>
+      <h3 class="profile-sec">Ganti Kata Sandi</h3>
+      <p class="profile-note">Isi kata sandi sekarang untuk membuktikan ini akun Ayah/Bunda, lalu kata sandi baru minimal 8 karakter.</p>
+      <label class="auth-field">Kata sandi sekarang
+        <input id="profilePassOld" type="password" autocomplete="current-password" placeholder="Kata sandi saat ini">
+      </label>
+      <label class="auth-field">Kata sandi baru
+        <input id="profilePassNew" type="password" autocomplete="new-password" placeholder="Minimal 8 karakter">
+      </label>
+      <div class="auth-actions">
+        <button class="btn ghost" type="button" id="profilePassChange">Ganti Kata Sandi</button>
+        <button class="btn ghost" type="button" id="profilePassReset">Lupa kata sandi? Kirim email reset</button>
+      </div>
+      <div class="auth-actions" style="margin-top:18px">
+        <button class="btn ghost" type="button" id="authLogout">Keluar</button>
+      </div>
     </div>
     <div class="auth-actions"><button class="btn ghost" type="button" id="authClose">Tutup</button></div>
     <p class="auth-msg" id="authMsg" role="status"></p>
@@ -1439,7 +1482,7 @@ function openMateri(world,node){
     box.appendChild(note);
     var row=document.createElement("div"); row.className="row"; row.style.marginTop="12px";
     var login=document.createElement("button"); login.type="button"; login.className="btn ai"; login.textContent="✨ Masuk / Kredit AI";
-    login.addEventListener("click",function(){ document.getElementById("authPill").click(); });
+    login.addEventListener("click",function(){ if(window.openAuthModal) window.openAuthModal(); });
     row.appendChild(login); box.appendChild(row);
     return;
   }
@@ -1680,7 +1723,7 @@ function aiIsFallback(e){ return e && (e.status===503 || e.status===404); }
   }
   window.refreshNgajiSession = freshSession;
   function setMsg(t){ msg.textContent = t||""; }
-  function open(){ backdrop.classList.add("open"); setMsg(SUPABASE_ANON_KEY ? "" : "Login belum aktif: anon key Supabase belum dipasang."); render(); }
+  function open(){ backdrop.classList.add("open"); setMsg(SUPABASE_ANON_KEY ? "" : "Login belum aktif: anon key Supabase belum dipasang."); render(); var s=session(); if(s && s.access_token){ fillProfileForm(); refreshBalance().then(fillProfileForm); } }
   function close(){ backdrop.classList.remove("open"); }
   function setMode(m){
     mode = m;
@@ -1690,16 +1733,74 @@ function aiIsFallback(e){ return e && (e.status===503 || e.status===404); }
     document.getElementById("authSubmit").textContent = m==="register" ? "Daftar" : "Masuk";
     document.getElementById("authPassword").autocomplete = m==="register" ? "new-password" : "current-password";
   }
+  /* Profil pengguna: nama dari ngaji_profiles (cache lokal per akun agar
+     header langsung benar), avatar preset emoji tersimpan lokal per akun. */
+  var AVATARS = ["🧒","👧","👦","🐱","🦁","🐰","🌙","⭐"];
+  function profileCache(){
+    try{ return JSON.parse(localStorage.getItem("kawanngaji_profile")||"null"); }catch(e){ return null; }
+  }
+  function myProfile(){
+    var s = session(), c = profileCache();
+    if(s && s.user && c && c.user_id === s.user.id) return c;
+    return { display_name:"", child_name:"", avatar:"" };
+  }
+  function saveProfileCache(patch){
+    var s = session(); if(!s || !s.user) return;
+    var c = myProfile(); c.user_id = s.user.id;
+    Object.keys(patch).forEach(function(k){ c[k] = patch[k]; });
+    try{ localStorage.setItem("kawanngaji_profile", JSON.stringify(c)); }catch(e){}
+  }
+  function displayNames(){
+    var s = session(), p = myProfile(), meta = (s && s.user && s.user.user_metadata) || {};
+    var user = p.display_name || meta.full_name || meta.name || "";
+    var child = p.child_name || "";
+    return { user:user, child:child, head: child || user || "Anak Hebat" };
+  }
+  function avatarText(){
+    var p = myProfile();
+    if(p.avatar && AVATARS.indexOf(p.avatar) >= 0) return p.avatar;
+    var n = displayNames().head;
+    return n && n !== "Anak Hebat" ? n.trim().charAt(0).toUpperCase() : "🧒";
+  }
+  function renderHeaderProfile(){
+    var names = displayNames(), av = avatarText();
+    document.getElementById("profilePillName").textContent = names.head;
+    document.getElementById("profileAvatar").textContent = av;
+    document.getElementById("profileBigAvatar").textContent = av;
+    document.getElementById("heroGreeting").textContent =
+      "Assalamu'alaikum, "+(names.child || "Anak Hebat")+"! 👋";
+  }
+  function fillProfileForm(){
+    var s = session(), names = displayNames(), p = myProfile();
+    document.getElementById("profileHeadName").textContent = names.user || names.child || "Pengguna";
+    document.getElementById("profileHeadEmail").textContent = (s && s.user && s.user.email) || "";
+    document.getElementById("profileDisplayName").value = p.display_name || names.user || "";
+    document.getElementById("profileChildName").value = p.child_name || "";
+    document.getElementById("profileTopupCode").textContent =
+      localStorage.getItem("kawanngaji_topup_code") || "–";
+    var picker = document.getElementById("avatarPicker");
+    picker.innerHTML = "";
+    AVATARS.forEach(function(a){
+      var b = document.createElement("button");
+      b.type = "button"; b.textContent = a; b.setAttribute("aria-label","Avatar "+a);
+      if(p.avatar === a) b.className = "active";
+      b.addEventListener("click", function(){
+        saveProfileCache({ avatar: p.avatar === a ? "" : a });
+        renderHeaderProfile(); fillProfileForm();
+      });
+      picker.appendChild(b);
+    });
+  }
   function render(){
     var s = session(), logged = !!(s && s.access_token && s.user);
     document.getElementById("authFormWrap").hidden = logged;
-    document.getElementById("authLoggedWrap").hidden = !logged;
-    document.getElementById("authLogout").hidden = !logged;
+    document.getElementById("profileWrap").hidden = !logged;
     document.getElementById("authBalance").hidden = !logged;
-    document.getElementById("authPillLabel").textContent = logged ? (s.user.email||"Akun") : "Masuk";
+    document.getElementById("authTitle").textContent = logged ? "Profil Pengguna 👨‍👩‍👧" : "Akun Orang Tua 👨‍👩‍👧";
     document.getElementById("authSub").textContent = logged
-      ? "Masuk sebagai "+(s.user.email||"orang tua")
+      ? "Atur nama, avatar, dan kata sandi akun Ayah/Bunda."
       : "Masuk untuk melihat saldo Kredit AI dan menyimpan progres anak.";
+    renderHeaderProfile();
     if(!logged) document.getElementById("aiCreditCount").textContent = "–";
   }
   function api(path, opts){
@@ -1739,6 +1840,11 @@ function aiIsFallback(e){ return e && (e.status===503 || e.status===404); }
         document.getElementById("authBalanceCount").textContent =
           bal===null ? "belum aktif, tunggu aktivasi admin" : bal+" kredit";
         if(j.topup_code) localStorage.setItem("kawanngaji_topup_code", j.topup_code);
+        if(j.profile) saveProfileCache({
+          display_name: j.profile.display_name || "",
+          child_name: j.profile.child_name || ""
+        });
+        renderHeaderProfile();
         window.ngajiPurchases = Array.isArray(j.purchases) ? j.purchases : [];
         if(typeof renderPurchaseHistory==="function") renderPurchaseHistory();
         if(typeof refreshCreditModal==="function") refreshCreditModal();
@@ -1767,6 +1873,7 @@ function aiIsFallback(e){ return e && (e.status===503 || e.status===404); }
     req.then(function(j){
       if(j.access_token && j.user){
         localStorage.removeItem("kawanngaji_topup_code");
+        localStorage.removeItem("kawanngaji_profile");
         saveSession({ access_token:j.access_token, refresh_token:j.refresh_token,
           expires_at: Date.now()+(j.expires_in||3600)*1000, user:j.user });
         setMsg(""); toast("Assalamu'alaikum, Ayah/Bunda! 👋"); render(); return refreshBalance();
@@ -1776,7 +1883,7 @@ function aiIsFallback(e){ return e && (e.status===503 || e.status===404); }
     }).catch(function(e){ setMsg(e.message); })
       .then(function(){ btn.disabled = false; });
   }
-  document.getElementById("authPill").addEventListener("click", open);
+  document.getElementById("profilePill").addEventListener("click", open);
   document.getElementById("aiCreditPill").addEventListener("click", function(){ openCreditModal(); });
   document.getElementById("navCredit").addEventListener("click", function(){ openCreditModal(); });
   document.getElementById("authClose").addEventListener("click", close);
@@ -1787,7 +1894,73 @@ function aiIsFallback(e){ return e && (e.status===503 || e.status===404); }
   document.getElementById("authPassword").addEventListener("keydown", function(e){ if(e.key==="Enter") submit(); });
   document.getElementById("authLogout").addEventListener("click", function(){
     saveSession(null); localStorage.removeItem("kawanngaji_topup_code");
+    localStorage.removeItem("kawanngaji_profile");
     render(); setMsg("Sudah keluar. Sampai jumpa lagi! 🌙");
+  });
+  document.getElementById("profileSave").addEventListener("click", function(){
+    var btn = this; btn.disabled = true; setMsg("Menyimpan profil…");
+    freshSession().then(function(s){
+      if(!s) throw new Error("Sesi berakhir, masuk lagi ya.");
+      return fetch("/api/profile", { method:"POST",
+        headers:{ "Content-Type":"application/json", "Authorization":"Bearer "+s.access_token },
+        body: JSON.stringify({ action:"update",
+          display_name: document.getElementById("profileDisplayName").value.trim(),
+          child_name: document.getElementById("profileChildName").value.trim() }) });
+    }).then(function(r){ return r.json().catch(function(){ return {}; }).then(function(j){
+      if(!r.ok) throw new Error(j.error||("Gagal menyimpan ("+r.status+")"));
+      return j;
+    }); }).then(function(j){
+      if(j.profile) saveProfileCache({
+        display_name: j.profile.display_name || "",
+        child_name: j.profile.child_name || ""
+      });
+      renderHeaderProfile(); fillProfileForm();
+      setMsg("Profil tersimpan ✅"); toast("Profil tersimpan ✅");
+    }).catch(function(e){ setMsg(e.message); })
+      .then(function(){ btn.disabled = false; });
+  });
+  document.getElementById("profileCodeCopy").addEventListener("click", function(){
+    var code = localStorage.getItem("kawanngaji_topup_code") || "";
+    if(!code){ setMsg("Kode top-up belum dimuat, tutup lalu buka lagi ya."); return; }
+    if(navigator.clipboard) navigator.clipboard.writeText(code);
+    setMsg("Kode top-up disalin: "+code);
+  });
+  document.getElementById("profilePassChange").addEventListener("click", function(){
+    var s = session(), email = s && s.user && s.user.email;
+    var oldPass = document.getElementById("profilePassOld").value;
+    var newPass = document.getElementById("profilePassNew").value;
+    if(!email){ setMsg("Masuk akun dulu ya."); return; }
+    if(!oldPass || newPass.length < 8){ setMsg("Isi kata sandi sekarang dan kata sandi baru minimal 8 karakter ya."); return; }
+    var btn = this; btn.disabled = true; setMsg("Memeriksa kata sandi sekarang…");
+    /* Buktikan kata sandi lama benar lewat login ulang, baru ganti. */
+    api("/auth/v1/token?grant_type=password", { method:"POST", body:{ email:email, password:oldPass } })
+      .then(function(j){
+        if(!j.access_token) throw new Error("Kata sandi sekarang salah.");
+        saveSession({ access_token:j.access_token, refresh_token:j.refresh_token,
+          expires_at: Date.now()+(j.expires_in||3600)*1000, user:j.user });
+        return fetch(SUPABASE_URL+"/auth/v1/user", { method:"PUT",
+          headers:{ "apikey":SUPABASE_ANON_KEY, "Content-Type":"application/json",
+            "Authorization":"Bearer "+j.access_token },
+          body: JSON.stringify({ password:newPass }) });
+      }).then(function(r){ return r.json().catch(function(){ return {}; }).then(function(j){
+        if(!r.ok) throw new Error(j.msg||j.message||("Gagal ganti kata sandi ("+r.status+")"));
+        document.getElementById("profilePassOld").value = "";
+        document.getElementById("profilePassNew").value = "";
+        setMsg("Kata sandi berhasil diganti ✅ Pakai kata sandi baru saat masuk berikutnya.");
+      }); }).catch(function(e){
+        setMsg(/invalid|credential|salah/i.test(e.message) ? "Kata sandi sekarang salah." : e.message);
+      }).then(function(){ btn.disabled = false; });
+  });
+  document.getElementById("profilePassReset").addEventListener("click", function(){
+    var s = session(), email = s && s.user && s.user.email;
+    if(!email){ setMsg("Masuk akun dulu ya."); return; }
+    var btn = this; btn.disabled = true; setMsg("Mengirim email reset…");
+    api("/auth/v1/recover", { method:"POST",
+      body:{ email:email, redirect_to: location.origin+"/" } })
+      .then(function(){
+        setMsg("Email reset terkirim ke "+email+". Buka tautannya untuk membuat kata sandi baru; kata sandi lama tetap berlaku sampai diganti.");
+      }).catch(function(e){ setMsg(e.message); })
+      .then(function(){ btn.disabled = false; });
   });
   document.getElementById("navReward").addEventListener("click",function(){
     toast("🏆 Bintangmu: "+stars+" ⭐ · Koin: "+coins+" 🪙");
