@@ -1060,11 +1060,14 @@ function confetti(){
 
 /* ---------- Suara Arab (Web Speech) ---------- */
 var arabicVoice = null;
+var indonesianVoice = null;
 function pickVoice(){
   if(!("speechSynthesis" in window)) return;
   var voices = speechSynthesis.getVoices();
   for(var i=0;i<voices.length;i++){
-    if(voices[i].lang && voices[i].lang.toLowerCase().indexOf("ar")===0){ arabicVoice = voices[i]; break; }
+    var lang = voices[i].lang ? voices[i].lang.toLowerCase() : "";
+    if(!arabicVoice && lang.indexOf("ar")===0) arabicVoice = voices[i];
+    if(!indonesianVoice && (lang.indexOf("id")===0 || lang.indexOf("in")===0)) indonesianVoice = voices[i];
   }
 }
 if("speechSynthesis" in window){
@@ -1106,7 +1109,7 @@ function makeVoicePair(freeLabel,freeClass,onFree,kind,token){
   pair.appendChild(free); pair.appendChild(natural);
   return pair;
 }
-function speakArabic(text,repeat,onProgress){
+function speakTts(text,repeat,onProgress,lang,voice,rate){
   soundManager.duck("speech");
   if(typeof stopIqroAudio==="function") stopIqroAudio();
   if(typeof stopMurottal==="function") stopMurottal();
@@ -1124,18 +1127,24 @@ function speakArabic(text,repeat,onProgress){
   for(var i=0;i<times;i++){
     (function(idx){
     var u = new SpeechSynthesisUtterance(text);
-    u.lang = "ar-SA";
-    if(arabicVoice) u.voice = arabicVoice;
-    u.rate = 0.65;
+    u.lang = lang;
+    if(voice) u.voice = voice;
+    u.rate = rate;
     u.pitch = 1.05;
-    if(onProgress){
-      u.onstart = function(){ if(gen===arabicSpeechGen) onProgress(idx+1,times); };
-      u.onend = function(){ if(gen===arabicSpeechGen && idx===times-1){ soundManager.unduck("speech"); if(onProgress) onProgress(0,times); } };
-      u.onerror = function(){ if(gen===arabicSpeechGen){ soundManager.unduck("speech"); if(onProgress) onProgress(0,times); } };
-    }
+    u.onend = function(){ if(gen===arabicSpeechGen && idx===times-1){ soundManager.unduck("speech"); if(onProgress) onProgress(0,times); } };
+    u.onerror = function(){ if(gen===arabicSpeechGen){ soundManager.unduck("speech"); if(onProgress) onProgress(0,times); } };
+    if(onProgress) u.onstart = function(){ if(gen===arabicSpeechGen) onProgress(idx+1,times); };
     speechSynthesis.speak(u);
     })(i);
   }
+}
+function speakArabic(text,repeat,onProgress){
+  speakTts(text,repeat,onProgress,"ar-SA",arabicVoice,0.65);
+}
+/* Suku kata Iqro dibaca transliterasi Indonesia (شَ = "sya"):
+   TTS Arab untuk huruf berharakat tunggal bunyinya tidak natural. */
+function speakIndonesian(text){
+  speakTts(text,1,null,"id-ID",indonesianVoice,0.8);
 }
 function speakSequence(texts){
   soundManager.duck("speech");
@@ -1225,7 +1234,7 @@ function selectLetter(i,speak){
   }
 }
 document.getElementById("speakSyllable").addEventListener("click",function(){ playIqroAudio(LETTERS[current].slug,LETTERS[current].f); });
-document.getElementById("speakName").addEventListener("click",function(){ playIqroAudio(LETTERS[current].slug+"-name",LETTERS[current].ar); });
+document.getElementById("speakName").addEventListener("click",function(){ playIqroAudio(LETTERS[current].slug+"-name",LETTERS[current].ar,LETTERS[current].name.replace("'","")); });
 document.getElementById("toTrace").addEventListener("click",function(){
   document.getElementById("tulis").scrollIntoView({behavior:"smooth"});
 });
@@ -1531,6 +1540,121 @@ function iqroBookStats(book,done){
   });
   return {done:finished,total:total,pct:total ? Math.round(finished/total*100) : 0};
 }
+
+/* Transliterasi ucap Indonesia untuk fallback TTS Iqro/hijaiyah.
+   Contoh: شَ sya, سَ sa, صَ sho, زَ za, رَ ro, ذَ dza.
+   Huruf tebal/belakang (خ ر ص ض ط ظ غ ق) fathahnya dibaca o
+   sesuai Iqro: kho, ro, sho, dho, tho, zho, gho, qo. */
+function iqroSpokenText(ar,latin){
+  var CONS = {"ا":"","أ":"","إ":"","آ":"","ٱ":"","ب":"b","ت":"t","ث":"ts","ج":"j","ح":"h","خ":"kh","د":"d","ذ":"dz","ر":"r","ز":"z","س":"s","ش":"sy","ص":"sh","ض":"dh","ط":"th","ظ":"zh","ع":"'","غ":"gh","ف":"f","ق":"q","ك":"k","ل":"l","م":"m","ن":"n","و":"w","ه":"h","ة":"t","ي":"y","ى":"","ؤ":"'","ئ":"'","ء":"'"};
+  var O_LETTERS = "خرصضطظغق";
+  var SUN = "تثدذرزسشصضطظلن";
+  var IKHFA = "تثجدذزسشصضطظفكق";
+  var MARKS = {"ً":"an","ٌ":"un","ٍ":"in","َ":"a","ُ":"u","ِ":"i","ّ":"shadda","ْ":"sukun","ٰ":"mad","ٓ":"mad","ٔ":"","ٕ":""};
+  function cleanLatin(){
+    return String(latin||"").replace(/\([^)]*\)/g," ").replace(/[-·]/g," ")
+      .replace(/'/g,"").replace(/\s+/g," ").trim().toLowerCase();
+  }
+  var words = String(ar||"").replace(/ـ/g,"").split(/\s+/).filter(Boolean);
+  var outWords = [];
+  var pendingNun = -1; /* indeks kata berakhiran nun mati/tanwin */
+  var pendingIsolated = false;
+  words.forEach(function(word,wi){
+    var chars = Array.from(word);
+    var out = "";
+    var i = 0;
+    /* Alif lam syamsiah: النَّاسِ = annaasi, الشَّمْس = asysyams */
+    if(chars[0]==="ا" || chars[0]==="ٱ"){
+      var j = 1;
+      if(chars[j]==="ل"){
+        var k = j+1;
+        while(k<chars.length && MARKS[chars[k]]!==undefined) k++;
+        if(k<chars.length && SUN.indexOf(chars[k])>=0 &&
+           chars.slice(k+1,k+4).indexOf("ّ")>=0){
+          out += "a"; i = k;
+        }
+      }
+    }
+    var endsNun = false;
+    var prevTanwin = false;
+    while(i<chars.length){
+      var ch = chars[i];
+      if(CONS[ch]===undefined){ i++; continue; } /* tanda waqaf dll */
+      var marks = [];
+      var m = i+1;
+      while(m<chars.length && MARKS[chars[m]]!==undefined){ marks.push(chars[m]); m++; }
+      var vowel = "", tanwin = "", shadda = false, sukun = false, madMark = false;
+      marks.forEach(function(mk){
+        var v = MARKS[mk];
+        if(v==="shadda") shadda = true;
+        else if(v==="sukun") sukun = true;
+        else if(v==="mad") madMark = true;
+        else if(v.length===2) tanwin = v;
+        else if(v) vowel = v;
+      });
+      var cons = CONS[ch];
+      var next = m<chars.length ? chars[m] : "";
+      var nextMarks = [];
+      var nm = m+1;
+      while(nm<chars.length && MARKS[chars[nm]]!==undefined){ nextMarks.push(chars[nm]); nm++; }
+      var nextHasVowel = nextMarks.some(function(mk){ return "ًٌٍَُِ".indexOf(mk)>=0; });
+      /* Mad asli: fathah+alif, kasrah+ya, dhammah+wawu */
+      var longVowel = "";
+      if(vowel==="a" && (next==="ا" || next==="ى") && !nextHasVowel){ longVowel = O_LETTERS.indexOf(ch)>=0 ? "oo" : "aa"; }
+      else if(vowel==="i" && next==="ي" && !nextHasVowel){ longVowel = "ii"; }
+      else if(vowel==="u" && next==="و" && !nextHasVowel){ longVowel = "uu"; }
+      else if(madMark){ longVowel = vowel==="a" && O_LETTERS.indexOf(ch)>=0 ? "oo" : (vowel||"a")+(vowel||"a"); }
+      if(longVowel) m = nm;
+      /* Diftong fathah + wawu/ya sukun: بَوْ bau, بَيْ bai */
+      var diphthong = "";
+      if(vowel==="a" && (next==="و" || next==="ي") && nextMarks.indexOf("ْ")>=0){
+        diphthong = next==="و" ? "au" : "ai"; m = nm;
+      }
+      var v = tanwin || longVowel || diphthong || vowel;
+      if(v==="a" && O_LETTERS.indexOf(ch)>=0) v = "o";
+      if(ch==="آ") v = "aa";
+      if(ch==="ة" && !v) cons = "h";
+      if(ch==="ى" && !v) v = prevTanwin ? "" : "aa";
+      if((ch==="ا"||ch==="ٱ") && !v && !out) v = "a";
+      /* Nun mati di tengah kata: ikhfa/iqlab */
+      if(ch==="ن" && sukun && next && CONS[next]!==undefined){
+        if(next==="ب") cons = "m";
+        else if(IKHFA.indexOf(next)>=0) cons = "ng";
+      }
+      if(shadda && cons) cons = cons + cons;
+      if(cons==="'" && !out) cons = "";
+      out += cons + v;
+      endsNun = (ch==="ن" && sukun) || !!tanwin;
+      prevTanwin = !!tanwin;
+      i = m;
+    }
+    out = out.replace(/''/g,"'");
+    var mergeWithPrev = false;
+    if(pendingNun>=0 && outWords[pendingNun] && !pendingIsolated){
+      var first = chars.filter(function(c){ return CONS[c]!==undefined; })[0] || "";
+      var prev = outWords[pendingNun];
+      if(first==="ب") outWords[pendingNun] = prev.replace(/n$/,"m");
+      else if(IKHFA.indexOf(first)>=0) outWords[pendingNun] = prev.replace(/n$/,"ng");
+      else if("يومن".indexOf(first)>=0){
+        outWords[pendingNun] = prev.replace(/n$/,"");
+        out = (CONS[first]||"") + out;
+        mergeWithPrev = true;
+      }else if("لر".indexOf(first)>=0){
+        outWords[pendingNun] = prev.replace(/n$/,"");
+        out = (CONS[first]||"") + out;
+        mergeWithPrev = true;
+      }
+    }
+    var baseCount = chars.filter(function(c){ return CONS[c]!==undefined; }).length;
+    pendingIsolated = endsNun && baseCount<=1;
+    pendingNun = endsNun ? (mergeWithPrev ? outWords.length-1 : outWords.length) : -1;
+    if(out && mergeWithPrev && outWords.length) outWords[outWords.length-1] += out;
+    else if(out) outWords.push(out);
+    else if(pendingNun===outWords.length) pendingNun = -1;
+  });
+  var spoken = outWords.join(" ").replace(/\s+/g," ").trim();
+  return spoken || cleanLatin();
+}
 /*PURE-IQRO-END*/
 var iqroDone = store.get("iqroLineDone",{});
 var iqroPageDone = store.get("iqroPageDone",{});
@@ -1544,7 +1668,7 @@ function stopIqroAudio(){
   iqroAudioGen++;
   if(iqroAudio){ iqroAudio.pause(); iqroAudio.removeAttribute("src"); iqroAudio.load(); }
 }
-function playIqroAudio(slug,fallbackArabicText){
+function playIqroAudio(slug,fallbackArabicText,spokenText){
   soundManager.duck("iqro");
   var url = iqroAudioUrl(slug);
   var gen = ++iqroAudioGen;
@@ -1552,7 +1676,7 @@ function playIqroAudio(slug,fallbackArabicText){
   if(typeof stopSirahAudio==="function") stopSirahAudio();
   if(!url || iqroAudioMissing[url]){
     soundManager.unduck("iqro");
-    speakArabic(fallbackArabicText);
+    speakIndonesian(spokenText || iqroSpokenText(fallbackArabicText));
     return Promise.resolve("tts");
   }
   return fetch(url,{method:"HEAD",cache:"force-cache"}).then(function(r){
@@ -1568,7 +1692,7 @@ function playIqroAudio(slug,fallbackArabicText){
     if(gen!==iqroAudioGen) return "cancelled";
     iqroAudioMissing[url] = true;
     soundManager.unduck("iqro");
-    speakArabic(fallbackArabicText);
+    speakIndonesian(spokenText || iqroSpokenText(fallbackArabicText));
     return "tts";
   });
 }
@@ -1671,7 +1795,7 @@ function renderIqroBooks(){
       btn.addEventListener("click",function(){
         iqroState.row = ri;
         if(item.surah) playIqroVerse(item);
-        else playIqroAudio(item.slug,item.ar);
+        else playIqroAudio(item.slug,item.ar,iqroSpokenText(item.ar,item.latin));
         var firstDone = !iqroDone[key];
         if(firstDone) soundManager.playSuccess();
         iqroDone[key] = true;
