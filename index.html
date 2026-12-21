@@ -26,23 +26,28 @@
   .arabic,.font-arabic{font-family:"Scheherazade New","Amiri",serif;font-weight:700;direction:rtl;unicode-bidi:isolate}
   /* Top bar status */
   header{position:sticky;top:0;z-index:20;background:rgba(255,253,247,.94);backdrop-filter:blur(8px);border-bottom:2px solid #F1E9D2}
-  .header-in{max-width:448px;margin:0 auto;padding:8px 12px 6px;display:flex;align-items:center;gap:8px}
+  .header-in{max-width:448px;margin:0 auto;padding:calc(14px + env(safe-area-inset-top)) 14px 8px;display:flex;align-items:center;gap:10px}
   .logo{width:38px;height:38px;border-radius:15px;background:linear-gradient(145deg,var(--mint-primary),#38BDF8);display:flex;align-items:center;justify-content:center;font-size:24px;border-bottom:4px solid var(--mint-shadow);flex:none}
   .brand{flex:1;min-width:0}
   .brand h1{margin:0;font-size:19px;line-height:1.05;font-weight:700}
   .brand h1 span{color:var(--mint-shadow)}
   .brand p{margin:1px 0 0;font-size:11px;color:var(--ink-muted);font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  .status-bar{max-width:448px;margin:0 auto;padding:0 12px 8px;display:flex;flex-wrap:nowrap;gap:6px;align-items:stretch}
+  .status-bar{max-width:448px;margin:0 auto;padding:4px 14px 12px;display:flex;flex-wrap:nowrap;gap:7px;align-items:stretch}
   .status-bar::-webkit-scrollbar{display:none}
-  .pill{background:#fff;border:2px solid #F1E9D2;border-bottom:4px solid #E7DCC0;border-radius:999px;padding:5px 9px;font-weight:600;font-size:13px;white-space:nowrap;flex:none;color:var(--ink-dark);display:inline-flex;align-items:center;gap:4px;min-height:34px}
+  .pill{background:#fff;border:2px solid #F1E9D2;border-bottom:4px solid #E7DCC0;border-radius:999px;padding:6px 10px;font-weight:600;font-size:13px;white-space:nowrap;flex:none;color:var(--ink-dark);display:inline-flex;align-items:center;gap:4px;min-height:36px}
   #profilePill{flex:1 1 auto;min-width:0;justify-content:flex-start}
   #profilePillName{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
   button.pill{cursor:pointer;font-family:"Fredoka",sans-serif}
   button.pill:active{transform:translateY(2px);border-bottom-width:2px}
   .pill.ai{border-color:#E4DBFF;border-bottom-color:var(--lavender-ai);color:var(--lavender-shadow)}
   .pill .avatar{display:inline-flex;width:22px;height:22px;border-radius:50%;background:var(--peach-soft);align-items:center;justify-content:center;font-size:12px;font-weight:800;color:#9F1239;flex:none}
-  main{max-width:448px;margin:0 auto;padding:16px;background:var(--cream-bg);min-height:100vh;box-shadow:0 0 40px rgba(148,163,184,.18)}
-  section{margin:26px 0;scroll-margin-top:168px}
+  main{max-width:448px;margin:0 auto;padding:20px 16px 16px;background:var(--cream-bg);min-height:100vh;box-shadow:0 0 40px rgba(148,163,184,.18)}
+  section{margin:26px 0;scroll-margin-top:calc(134px + env(safe-area-inset-top))}
+  @media(min-width:768px){
+    .header-in{padding-top:calc(18px + env(safe-area-inset-top));padding-left:18px;padding-right:18px}
+    .status-bar{padding-left:18px;padding-right:18px;padding-bottom:14px}
+    main{padding:24px 20px 20px}
+  }
   .sec-head{display:flex;align-items:center;gap:10px;margin:0 2px 12px}
   .sec-head .ico{width:42px;height:42px;border-radius:15px;display:flex;align-items:center;justify-content:center;font-size:21px;flex:none;border-bottom:4px solid rgba(30,41,59,.14)}
   .sec-head h2{margin:0;font-size:21px;line-height:1.1;font-weight:600}
@@ -180,6 +185,29 @@
   .verse .latin{font-weight:800;color:#5B21B6;line-height:1.45;margin-top:4px}
   .verse .arti{color:var(--ink-muted);font-weight:700;line-height:1.5;margin-top:3px}
   .verse .row{justify-content:flex-start;margin-top:10px}
+  .verse.playing{border-color:var(--mint-primary);border-bottom-color:var(--mint-shadow);background:#F0FDF9}
+  .verse{scroll-margin-top:calc(134px + env(safe-area-inset-top))}
+  .continue-card{display:flex;align-items:center;gap:12px;width:100%;text-align:left;font:inherit;cursor:pointer;margin-top:14px;background:linear-gradient(150deg,#FFFBEB,#FCE7F3 60%,#EDE9FE);border:2px solid #fff;border-bottom:5px solid var(--honey-gold);border-radius:26px;box-shadow:var(--clay-shadow);padding:16px;color:var(--ink-dark)}
+  .continue-card:active{transform:translateY(2px);border-bottom-width:2px}
+  .continue-card .play-ico{width:52px;height:52px;flex:none;border-radius:50%;background:var(--mint-primary);color:#fff;display:flex;align-items:center;justify-content:center;font-size:22px;border-bottom:4px solid var(--mint-shadow)}
+  .continue-card b{display:block;font-family:"Fredoka",sans-serif;font-size:17px}
+  .continue-card small{font-weight:800;color:#475569;font-size:13.5px}
+  .surah-toolbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:0 0 12px}
+  .surah-toolbar .seg{display:flex;background:#fff;border:2px solid #F1E9D2;border-bottom:4px solid #E7DCC0;border-radius:999px;padding:3px}
+  .surah-toolbar .seg button{appearance:none;border:0;background:transparent;font:inherit;font-weight:800;font-size:13px;min-height:42px;padding:7px 13px;border-radius:999px;cursor:pointer;color:var(--ink-muted)}
+  .surah-toolbar .seg button.active{background:var(--lavender-ai);color:#fff}
+  .surah-toolbar label{font-weight:800;font-size:13px;color:var(--ink-muted);display:flex;align-items:center;gap:6px;flex:1;min-width:210px}
+  .surah-toolbar select{flex:1;min-width:0;font:inherit;font-weight:800;font-size:13.5px;min-height:46px;padding:8px 10px;border-radius:999px;background:#fff;color:var(--ink-dark);border:2px solid #F1E9D2;border-bottom:4px solid #E7DCC0}
+  .skeleton-verse{height:118px;border-radius:20px;margin-bottom:10px;background:linear-gradient(100deg,#F5F3FF 40%,#FCE7F3 50%,#F5F3FF 60%);background-size:200% 100%;animation:skeleton-slide 1.2s infinite;border:2px solid #EDE9FE}
+  @keyframes skeleton-slide{to{background-position:-200% 0}}
+  .surah-error{background:#FFF7ED;border:2px solid #FDBA74;border-bottom:4px solid #FB923C;border-radius:22px;padding:18px;text-align:center;font-weight:800;line-height:1.55}
+  .history-bars{display:grid;gap:10px;margin:0 0 12px}
+  .history-bar-row{font-weight:800;font-size:13.5px}
+  .history-bar-row .lbl{display:flex;justify-content:space-between;gap:10px;margin-bottom:4px}
+  .history-track{height:14px;border-radius:999px;background:#F1F5F9;border:2px solid #E2E8F0;overflow:hidden}
+  .history-fill{height:100%;border-radius:999px;background:linear-gradient(90deg,var(--mint-primary),var(--honey-gold))}
+  .history-item{padding:9px 0;border-bottom:2px solid #F1E9D2;font-weight:700;font-size:14px;line-height:1.5}
+  .history-item small{color:var(--ink-muted);font-weight:800}
   @media(max-width:400px){.world .tag{display:none}.node{width:158px}.node b{max-width:158px}.verse .arabic{font-size:30px}.lesson-card .arabic{font-size:40px}}
   footer{text-align:center;color:var(--ink-muted);font-size:13px;font-weight:700;padding:8px 16px 20px}
   /* Bottom nav 5 tab */
@@ -190,8 +218,9 @@
   nav .n-ico{font-size:22px;line-height:1.1}
   nav a:active,nav button:active{color:var(--mint-shadow)}
   /* Focus bar halaman belajar/game */
-  .focus-bar{position:fixed;left:50%;transform:translateX(-50%) translateY(-130%);width:calc(100% - 24px);max-width:424px;top:calc(156px + env(safe-area-inset-top));z-index:18;background:rgba(255,255,255,.97);border:2px solid #F1F5F9;border-bottom:4px solid #E2E8F0;border-radius:20px;box-shadow:var(--clay-shadow);padding:8px 12px;display:flex;align-items:center;gap:12px;transition:transform .25s}
-  body.focus-mode .focus-bar{transform:translateX(-50%) translateY(0)}
+  .focus-bar{position:fixed;left:50%;transform:translateX(-50%) translateY(-16px);opacity:0;visibility:hidden;pointer-events:none;width:calc(100% - 24px);max-width:424px;top:calc(128px + env(safe-area-inset-top));z-index:18;background:rgba(255,255,255,.97);border:2px solid #F1F5F9;border-bottom:4px solid #E2E8F0;border-radius:20px;box-shadow:var(--clay-shadow);padding:10px 12px;display:flex;align-items:center;gap:12px;transition:transform .25s,opacity .25s,visibility .25s}
+  body.focus-mode .focus-bar{transform:translateX(-50%) translateY(0);opacity:1;visibility:visible;pointer-events:auto}
+  @media(min-width:768px){.focus-bar{top:calc(136px + env(safe-area-inset-top))}}
   .focus-exit{appearance:none;width:44px;height:44px;flex:none;border-radius:14px;border:2px solid #F1E9D2;border-bottom:4px solid #E7DCC0;background:#fff;font-size:18px;font-weight:800;cursor:pointer;color:var(--ink-dark)}
   .focus-exit:active{transform:translateY(2px);border-bottom-width:2px}
   .progress-track{flex:1;height:16px;border-radius:999px;background:#F1F5F9;overflow:hidden;border:2px solid #E2E8F0}
@@ -262,7 +291,7 @@
   .night-toggle{appearance:none;cursor:pointer;font-family:"Fredoka",sans-serif;font-weight:600;font-size:13px;min-height:48px;padding:9px 14px;border-radius:999px;background:#312E81;color:#FEF3C7;border:0;border-bottom:4px solid #1E1B3A;flex:none}
   .night-toggle:active{transform:translateY(2px);border-bottom-width:2px}
   .sirah-reader.night .night-toggle{background:#FEF3C7;color:#312E81;border-bottom-color:#FBBF24}
-  .sirah-para{font-size:17px;line-height:1.75;font-weight:600;margin:0 0 10px;padding:12px 14px;border-radius:18px;border:2px solid transparent;cursor:pointer;scroll-margin-top:140px;transition:background .25s,border-color .25s}
+  .sirah-para{font-size:17px;line-height:1.75;font-weight:600;margin:0 0 10px;padding:12px 14px;border-radius:18px;border:2px solid transparent;cursor:pointer;scroll-margin-top:calc(134px + env(safe-area-inset-top));transition:background .25s,border-color .25s}
   .sirah-para.active{background:#EDE9FE;border-color:var(--lavender-ai)}
   .sirah-reader.night .sirah-para{color:#FEF3C7}
   .sirah-reader.night .sirah-para.active{background:#433878;color:#FFFFFF;border-color:#433878;border-left:5px solid #FBBF24;padding-left:11px}
@@ -439,6 +468,11 @@
     <img class="hero-mascot" src="mascot/mascot-hero.png" alt="Maskot kucing oren berpeci menyapa sambil memegang buku" width="353" height="480">
   </div>
 
+  <button class="continue-card" type="button" id="continueCard" hidden>
+    <span class="play-ico" aria-hidden="true">▶</span>
+    <span><b>▶ Lanjutkan Belajar Terakhir</b><small id="continueText"></small></span>
+  </button>
+
   <!-- PETA PETUALANGAN -->
   <section id="peta">
     <div class="sec-head">
@@ -550,11 +584,27 @@
   <section id="hafalan">
     <div class="sec-head">
       <div class="ico n-pink">📖</div>
-      <div><h2>Hafalan Juz Amma</h2><p>Al-Fatihah, Al-Ikhlas, Al-Falaq &amp; An-Nas</p></div>
+      <div><h2>Hafalan Juz Amma</h2><p>Al-Fatihah + 37 surat Juz 30 · murottal qari asli 🎧</p></div>
+    </div>
+    <div class="surah-toolbar">
+      <div class="seg" role="group" aria-label="Urutan surat">
+        <button type="button" id="orderDesc">114→78 Ramah Anak</button>
+        <button type="button" id="orderAsc">78→114 Urutan Mushaf</button>
+      </div>
+      <label for="qariSelect">🎧 Qari
+        <select id="qariSelect">
+          <option value="01">Abdullah Al-Juhany</option>
+          <option value="02">Abdul Muhsin Al-Qasim</option>
+          <option value="03">Abdurrahman as-Sudais</option>
+          <option value="04">Ibrahim Al-Dossari</option>
+          <option value="05" selected>Misyari Rasyid Al-Afasy</option>
+          <option value="06">Yasser Al-Dosari</option>
+        </select>
+      </label>
     </div>
     <div id="surahList"></div>
     <div id="surahDetail"></div>
-    <p class="note">Ketuk surat untuk membuka ayat lengkap dengan latin dan artinya. Tetap didampingi orang tua/guru ya.</p>
+    <p class="note">Ketuk surat untuk membuka ayat lengkap dengan latin, artinya, dan murottal qari asli (gratis dari EQuran.id, butuh internet pertama kali dibuka). Tetap didampingi orang tua/guru ya.</p>
   </section>
 
 
@@ -633,6 +683,7 @@
       <div class="ai7-card" id="raporCard">
         <h3>📊 Rapor Pintar &amp; Tips 7 Hari AI</h3>
         <p class="sub">Ringkasan belajar anak + tips 7 hari, siap dibagikan ke WhatsApp keluarga. Biaya saat aktif: <b>2 Token</b>.</p>
+        <div id="learningHistoryRapor"></div>
         <button class="btn ai" type="button" id="raporBtn" style="width:100%">✨ Buat Rapor Pintar (2 Token)</button>
         <div id="raporBox" style="margin-top:12px"></div>
         <div class="ai7-actions">
@@ -720,6 +771,8 @@
       <div class="auth-actions">
         <button class="btn ai" type="button" id="profileSave">Simpan Profil</button>
       </div>
+      <h3 class="profile-sec">📚 Riwayat Belajar</h3>
+      <div id="learningHistoryBox"></div>
       <h3 class="profile-sec">Kode Top-up Kredit AI</h3>
       <div class="profile-code"><code id="profileTopupCode">–</code>
         <button class="btn ghost" type="button" id="profileCodeCopy">📋 Salin</button></div>
@@ -857,10 +910,37 @@ CURRICULUM.worlds.forEach(function(world){
     });
   });
 });
-var ARABIC_SURAH_NAMES = {"al-fatihah":"الفاتحة","al-ikhlas":"الإخلاص","al-falaq":"الفلق","an-nas":"الناس"};
-var SURAHS = CURRICULUM.surahs.map(function(S){
-  return {id:S.id,number:S.number,name:S.name,meaning:S.meaning,ar:ARABIC_SURAH_NAMES[S.id]||S.name,ayah:S.ayat_count,verses:S.verses};
-});
+/* Juz Amma lengkap: Al-Fatihah + 37 surat Juz 30 (78-114).
+   Ayat 4 surat kurikulum lama disimpan lokal sebagai cadangan offline;
+   surat lain diambil dari EQuran.id saat dibuka lalu di-cache. */
+var JUZ_AMMA_META = [
+[78,"An-Naba","Berita Besar","النبأ",40],[79,"An-Nazi'at","Malaikat yang Mencabut","النازعات",46],
+[80,"'Abasa","Ia Bermuka Masam","عبس",42],[81,"At-Takwir","Menggulung","التكوير",29],
+[82,"Al-Infitar","Terbelah","الانفطار",19],[83,"Al-Mutaffifin","Orang-Orang yang Curang","المطففين",36],
+[84,"Al-Insyiqaq","Terbelah","الانشقاق",25],[85,"Al-Buruj","Gugusan Bintang","البروج",22],
+[86,"At-Tariq","Yang Datang di Malam Hari","الطارق",17],[87,"Al-A'la","Yang Paling Tinggi","الأعلى",19],
+[88,"Al-Ghasyiyah","Hari Pembalasan","الغاشية",26],[89,"Al-Fajr","Fajar","الفجر",30],
+[90,"Al-Balad","Negeri","البلد",20],[91,"Asy-Syams","Matahari","الشمس",15],
+[92,"Al-Lail","Malam","الليل",21],[93,"Ad-Duha","Waktu Duha","الضحى",11],
+[94,"Asy-Syarh","Melapangkan","الشرح",8],[95,"At-Tin","Buah Tin","التين",8],
+[96,"Al-'Alaq","Segumpal Darah","العلق",19],[97,"Al-Qadr","Kemuliaan","القدر",5],
+[98,"Al-Bayyinah","Bukti Nyata","البينة",8],[99,"Az-Zalzalah","Guncangan","الزلزلة",8],
+[100,"Al-'Adiyat","Kuda Perang yang Berlari Kencang","العاديات",11],[101,"Al-Qari'ah","Hari Kiamat","القارعة",11],
+[102,"At-Takasur","Bermegah-megahan","التكاثر",8],[103,"Al-'Asr","Masa","العصر",3],
+[104,"Al-Humazah","Pengumpat","الهمزة",9],[105,"Al-Fil","Gajah","الفيل",5],
+[106,"Quraisy","Suku Quraisy","قريش",4],[107,"Al-Ma'un","Barang yang Berguna","الماعون",7],
+[108,"Al-Kausar","Nikmat yang Banyak","الكوثر",3],[109,"Al-Kafirun","Orang-Orang Kafir","الكافرون",6],
+[110,"An-Nasr","Pertolongan","النصر",3],[111,"Al-Lahab","Sabut Api","المسد",5],
+[112,"Al-Ikhlas","Memurnikan Keesaan Allah","الإخلاص",4],[113,"Al-Falaq","Waktu Subuh","الفلق",5],
+[114,"An-Nas","Manusia","الناس",6]];
+var LEGACY_SURAH_ID = {1:"al-fatihah",112:"al-ikhlas",113:"al-falaq",114:"an-nas"};
+var LOCAL_VERSES = {};
+CURRICULUM.surahs.forEach(function(S){ LOCAL_VERSES[S.number] = S.verses; });
+var SURAHS = [{id:"al-fatihah",number:1,name:"Al-Fatihah",meaning:"Pembukaan",ar:"الفاتحة",ayah:7,verses:LOCAL_VERSES[1]||null}]
+  .concat(JUZ_AMMA_META.map(function(m){
+    return {id:LEGACY_SURAH_ID[m[0]]||("qs-"+m[0]),number:m[0],name:m[1],meaning:m[2],ar:m[3],ayah:m[4],verses:LOCAL_VERSES[m[0]]||null};
+  }));
+function surahByNumber(n){ return SURAHS.filter(function(x){ return x.number===Number(n); })[0] || null; }
 function findWorldNode(nodeId){
   for(var wi=0;wi<CURRICULUM.worlds.length;wi++){
     var world=CURRICULUM.worlds[wi];
@@ -975,6 +1055,7 @@ function makeVoicePair(freeLabel,freeClass,onFree,kind,token){
   return pair;
 }
 function speakArabic(text,repeat,onProgress){
+  if(typeof stopMurottal==="function") stopMurottal();
   var gen = ++arabicSpeechGen;
   resetRepeatButtons();
   if(typeof stopSirahAudio==="function") stopSirahAudio();
@@ -1002,6 +1083,7 @@ function speakArabic(text,repeat,onProgress){
   }
 }
 function speakSequence(texts){
+  if(typeof stopMurottal==="function") stopMurottal();
   arabicSpeechGen++;
   resetRepeatButtons();
   if(typeof stopSirahAudio==="function") stopSirahAudio();
@@ -1045,6 +1127,7 @@ function setLetterNode(node){
   if(visibleLetterIdx.length) current = visibleLetterIdx[0];
   renderLetterGrid();
   if(visibleLetterIdx.length) selectLetter(current,false);
+  recordActivity("iqro",node.id,"Iqro 1 · "+node.title,"Huruf "+LETTERS[current].name,current);
 }
 document.getElementById("showAllLetters").addEventListener("click",function(){
   visibleLetterIdx = LETTERS.map(function(_,i){ return i; });
@@ -1066,6 +1149,7 @@ function selectLetter(i,speak){
   setTraceLetter(i,false);
   if(speak){
     speakArabic(L.f);
+    recordActivity("iqro",L.nodeId,"Iqro 1 · "+L.nodeTitle,"Huruf "+L.name,i);
     if(!heard[i]){
       heard[i] = true; store.set("heard",heard);
       var card = grid.querySelector('[data-idx="'+i+'"] .done');
@@ -1169,6 +1253,7 @@ document.getElementById("clearTrace").addEventListener("click",clearCanvas);
 document.getElementById("doneTrace").addEventListener("click",function(){
   if(!hasDrawn){ toast("Jiplak dulu hurufnya ya ✏️"); return; }
   speakArabic(LETTERS[traceIdx].f);
+  recordActivity("iqro","trace","Latihan Menulis","Huruf "+LETTERS[traceIdx].name+" selesai ditulis ⭐",traceIdx);
   addStars(2);
   clearCanvas();
 });
@@ -1235,103 +1320,505 @@ document.getElementById("gameNext").addEventListener("click",function(){
   newQuestion(true);
 });
 
-/* ---------- Juz Amma kurikulum: ayat + latin + arti ---------- */
+/* ---------- Lanjutkan Belajar & Riwayat Belajar ----------
+   Dicatat tiap anak membuka/menyelesaikan Iqro, Juz Amma, atau Sirah.
+   Tersimpan di HP (localStorage) dan disinkron ke child_profiles di
+   Supabase lewat /api/profile bila orang tua sudah login. */
+var appReady = false;
+var lastActivity = store.get("lastActivity",null);
+var learningHistory = store.get("learningHistory",[]);
+if(!Array.isArray(learningHistory)) learningHistory = [];
+var surahDone = store.get("surahDone",{});
+/*PURE-START*/
+function orderedSurahNumbers(order){
+  var juz = [];
+  for(var n=78;n<=114;n++) juz.push(n);
+  if(order!=="asc") juz.reverse();
+  return [1].concat(juz);
+}
+function puzzleSlice(verses,start){
+  var s = Math.max(0,Number(start)||0);
+  return verses.slice(s,s+5);
+}
+function mergeLearningHistory(local,server){
+  var byKey = {};
+  (local||[]).concat(server||[]).forEach(function(a){
+    if(!a || !a.type || a.id===undefined || a.id===null) return;
+    var k = a.type+":"+a.id;
+    if(!byKey[k] || Number(a.updatedAt||0) > Number(byKey[k].updatedAt||0)) byKey[k] = a;
+  });
+  return Object.keys(byKey).map(function(k){ return byKey[k]; })
+    .sort(function(a,b){ return Number(b.updatedAt||0)-Number(a.updatedAt||0); })
+    .slice(0,20);
+}
+function normalizeEquran(data){
+  if(!data || !Array.isArray(data.ayat)) return null;
+  return {
+    number:data.nomor, name:data.namaLatin, ar:data.nama, meaning:data.arti,
+    ayah:data.jumlahAyat, place:data.tempatTurun||"",
+    verses:data.ayat.map(function(v){
+      return {no:v.nomorAyat,arabic:v.teksArab,latin:v.teksLatin,id_text:v.teksIndonesia,audio:v.audio||{}};
+    })
+  };
+}
+function qariNameFromUrl(url,code){
+  var fallback = {"01":"Abdullah Al-Juhany","02":"Abdul Muhsin Al-Qasim","03":"Abdurrahman as-Sudais",
+    "04":"Ibrahim Al-Dossari","05":"Misyari Rasyid Al-Afasy","06":"Yasser Al-Dosari"};
+  var m = String(url||"").match(/audio-(?:partial|full)\/([^/]+)\//);
+  if(m) return decodeURIComponent(m[1]).replace(/-/g," ").replace(/Al Afasi/i,"Al-Afasy");
+  return fallback[code] || ("Qari "+code);
+}
+/*PURE-END*/
+function recordActivity(type,id,title,subtitle,stepIndex){
+  if(!appReady) return;
+  var entry = {type:type,id:String(id),title:String(title||""),subtitle:String(subtitle||""),
+    stepIndex:Math.max(0,Number(stepIndex)||0),updatedAt:Date.now()};
+  lastActivity = entry;
+  learningHistory = mergeLearningHistory([entry],learningHistory);
+  store.set("lastActivity",lastActivity);
+  store.set("learningHistory",learningHistory);
+  renderContinueCard();
+  renderLearningHistory();
+  syncLearningHistory();
+}
+var historySyncTimer = null;
+function syncLearningHistory(){
+  clearTimeout(historySyncTimer);
+  historySyncTimer = setTimeout(function(){
+    var s = null;
+    try{ s = JSON.parse(localStorage.getItem("kawanngaji_session")||"null"); }catch(e){}
+    if(!s || !s.access_token) return;
+    var send = function(token){
+      return fetch("/api/profile",{method:"POST",
+        headers:{"Content-Type":"application/json","Authorization":"Bearer "+token},
+        body:JSON.stringify({action:"history",last_activity:lastActivity,learning_history:learningHistory})});
+    };
+    if(window.refreshNgajiSession){
+      window.refreshNgajiSession().then(function(fresh){
+        if(fresh && fresh.access_token) return send(fresh.access_token);
+      }).catch(function(){});
+    }else{
+      send(s.access_token).catch(function(){});
+    }
+  },800);
+}
+window.applyServerHistory = function(server){
+  if(!server) return;
+  var serverLast = server.last_activity || null;
+  var merged = mergeLearningHistory(learningHistory,server.learning_history||[]);
+  var localNewer = lastActivity && (!serverLast || Number(lastActivity.updatedAt||0) > Number(serverLast.updatedAt||0));
+  learningHistory = merged;
+  if(serverLast && (!lastActivity || Number(serverLast.updatedAt||0) > Number(lastActivity.updatedAt||0)))
+    lastActivity = serverLast;
+  if(!lastActivity && learningHistory.length) lastActivity = learningHistory[0];
+  store.set("lastActivity",lastActivity);
+  store.set("learningHistory",learningHistory);
+  renderContinueCard();
+  renderLearningHistory();
+  if(localNewer) syncLearningHistory();
+};
+function renderContinueCard(){
+  var card = document.getElementById("continueCard");
+  if(!card) return;
+  if(!lastActivity){ card.hidden = true; return; }
+  card.hidden = false;
+  document.getElementById("continueText").textContent =
+    lastActivity.title + (lastActivity.subtitle ? " · "+lastActivity.subtitle : "");
+}
+function continueLastActivity(){
+  if(!lastActivity) return;
+  var a = lastActivity;
+  if(a.type==="juz"){
+    openSurah(Number(a.id),true,{ayat:(Number(a.stepIndex)||0)+1});
+    return;
+  }
+  if(a.type==="sirah"){
+    scrollToId("sirah");
+    openSirah(a.id,Number(a.stepIndex)||0);
+    return;
+  }
+  if(a.id==="trace"){
+    setTraceLetter(Math.min(Number(a.stepIndex)||0,LETTERS.length-1),false);
+    scrollToId("tulis");
+    return;
+  }
+  var found = findWorldNode(a.id);
+  if(found){
+    openNode(found.world,found.node);
+    if(found.node.type==="learn_letters" && LETTERS[Number(a.stepIndex)])
+      setTimeout(function(){ selectLetter(Number(a.stepIndex),false); scrollToId("iqro"); },60);
+  }else{
+    scrollToId("peta");
+  }
+}
+document.getElementById("continueCard").addEventListener("click",continueLastActivity);
+function historyProgress(){
+  var iqroNodes = [], iqroDone = 0;
+  CURRICULUM.worlds.slice(0,3).forEach(function(w){
+    w.nodes.forEach(function(n){ iqroNodes.push(n); if(nodeDone[n.id]) iqroDone++; });
+  });
+  var juzSet = {};
+  Object.keys(surahDone||{}).forEach(function(k){ if(surahDone[k]) juzSet[k] = true; });
+  [["w4-s1",1],["w4-s2",112],["w4-s3",113],["w4-s4",114]].forEach(function(pair){
+    if(nodeDone[pair[0]]) juzSet[pair[1]] = true;
+  });
+  var sirahCount = Object.keys(typeof sirahDone!=="undefined" ? sirahDone : {})
+    .filter(function(k){ return sirahDone[k]; }).length;
+  var sirahTotal = (typeof allSirahStories==="function") ? allSirahStories().length : 3;
+  return {
+    iqroPct: iqroNodes.length ? Math.round(iqroDone/iqroNodes.length*100) : 0,
+    iqroDone:iqroDone, iqroTotal:iqroNodes.length,
+    juzDone:Object.keys(juzSet).length, juzTotal:38,
+    sirahDone:sirahCount, sirahTotal:sirahTotal
+  };
+}
+function learningHistoryHtml(){
+  var pr = historyProgress();
+  function bar(label,val,pct){
+    return '<div class="history-bar-row"><div class="lbl"><span>'+label+'</span><span>'+val+'</span></div>'
+      + '<div class="history-track"><div class="history-fill" style="width:'+Math.max(0,Math.min(100,pct))+'%"></div></div></div>';
+  }
+  var html = '<div class="history-bars">'
+    + bar("🌱 Iqro 1–6",pr.iqroPct+"% ("+pr.iqroDone+"/"+pr.iqroTotal+" node)",pr.iqroPct)
+    + bar("📖 Juz Amma",pr.juzDone+"/"+pr.juzTotal+" surat",Math.round(pr.juzDone/pr.juzTotal*100))
+    + bar("🌙 Sirah selesai",pr.sirahDone+"/"+pr.sirahTotal+" cerita",
+        pr.sirahTotal ? Math.round(pr.sirahDone/pr.sirahTotal*100) : 0)
+    + '</div>';
+  if(!learningHistory.length){
+    html += '<p class="profile-note">Belum ada aktivitas belajar. Yuk mulai dari Peta Petualangan, Hafalan, atau Sirah 🌙</p>';
+    return html;
+  }
+  html += learningHistory.map(function(a){
+    var tgl = a.updatedAt ? new Date(a.updatedAt).toLocaleString("id-ID",
+      {day:"numeric",month:"short",year:"numeric",hour:"2-digit",minute:"2-digit"}) : "";
+    var ico = a.type==="juz" ? "📖" : a.type==="sirah" ? "🌙" : "🌱";
+    return '<div class="history-item">'+ico+' <b>'+escHtml(a.title)+'</b>'
+      + (a.subtitle ? '<br>'+escHtml(a.subtitle) : '')
+      + (tgl ? '<br><small>'+escHtml(tgl)+'</small>' : '') + '</div>';
+  }).join("");
+  return html;
+}
+function renderLearningHistory(){
+  var html = learningHistoryHtml();
+  ["learningHistoryBox","learningHistoryRapor"].forEach(function(id){
+    var el = document.getElementById(id);
+    if(el) el.innerHTML = html;
+  });
+}
+function markSurahDone(number){
+  if(!surahDone[number]){
+    surahDone[number] = true;
+    store.set("surahDone",surahDone);
+    renderLearningHistory();
+  }
+}
+
+/* ---------- Juz Amma 38 surat + murottal EQuran.id ---------- */
 var surahList = document.getElementById("surahList");
 var currentSurahId = "al-fatihah";
+var currentSurahNumber = 1;
+var currentSurahVerses = [];
+var surahOrder = store.get("surahOrder","desc") === "asc" ? "asc" : "desc";
+var qariCode = store.get("qariCode","05");
+if(["01","02","03","04","05","06"].indexOf(qariCode)<0) qariCode = "05";
+var surahLoadGen = 0;
+function renderOrderToggle(){
+  document.getElementById("orderDesc").classList.toggle("active",surahOrder==="desc");
+  document.getElementById("orderAsc").classList.toggle("active",surahOrder==="asc");
+  document.getElementById("qariSelect").value = qariCode;
+}
+document.getElementById("orderDesc").addEventListener("click",function(){
+  surahOrder = "desc"; store.set("surahOrder",surahOrder); renderOrderToggle(); renderSurahs();
+});
+document.getElementById("orderAsc").addEventListener("click",function(){
+  surahOrder = "asc"; store.set("surahOrder",surahOrder); renderOrderToggle(); renderSurahs();
+});
+document.getElementById("qariSelect").addEventListener("change",function(){
+  qariCode = this.value; store.set("qariCode",qariCode);
+  stopMurottal();
+  toast("🎧 Qari diganti: "+this.options[this.selectedIndex].text);
+});
 function renderSurahs(){
   surahList.innerHTML = "";
-  SURAHS.forEach(function(S){
+  orderedSurahNumbers(surahOrder).forEach(function(n){
+    var S = surahByNumber(n);
+    if(!S) return;
     var row = document.createElement("button");
     row.type = "button";
-    row.className = "surah" + (S.id===currentSurahId ? " active" : "");
+    row.className = "surah" + (S.number===currentSurahNumber ? " active" : "");
     row.dataset.surahId = S.id;
     row.innerHTML =
       '<span class="num">'+S.number+'</span>'+
-      '<span class="info"><b>QS. '+S.name+'</b><small>'+S.ayah+' ayat · '+S.meaning+'</small></span>'+
+      '<span class="info"><b>QS. '+S.name+(surahDone[S.number]?' ✓':'')+'</b><small>'+S.ayah+' ayat · '+S.meaning+'</small></span>'+
       '<span class="ar arabic">'+S.ar+'</span>';
-    row.addEventListener("click",function(){ openSurah(S.id,true); });
+    row.addEventListener("click",function(){ openSurah(S.number,true); });
     surahList.appendChild(row);
   });
 }
-function openSurah(id,scroll){
-  var S = SURAHS.filter(function(x){ return x.id===id; })[0] || SURAHS[0];
+/* Pemutar murottal MP3 asli (bukan TTS). Satu Audio dipakai bergantian. */
+var murottalAudio = null;
+var murottalState = null; /* {mode,idx,repeatLeft,repeatTotal,btn,playAllBtn} */
+function stopMurottal(){
+  if(murottalAudio){ murottalAudio.pause(); murottalAudio.removeAttribute("src"); murottalAudio.load(); }
+  document.querySelectorAll(".verse.playing").forEach(function(el){ el.classList.remove("playing"); });
+  if(murottalState && murottalState.btn) setMurottalRepeatBtn(murottalState.btn,0,3);
+  if(murottalState && murottalState.playAllBtn) murottalState.playAllBtn.textContent = "▶ Dengar Berurutan";
+  murottalState = null;
+}
+function setMurottalRepeatBtn(btn,now,total){
+  if(!btn) return;
+  btn.classList.toggle("repeat-active",now>0);
+  btn.setAttribute("aria-pressed",now>0 ? "true" : "false");
+  btn.innerHTML = iconSvg("rotateCw")+"<span>"+(now>0 ? "Mengulang "+now+"/"+total+"..." : "Ulangi 3x")+"</span>";
+}
+function highlightVerse(idx,scroll){
+  document.querySelectorAll(".verse.playing").forEach(function(el){ el.classList.remove("playing"); });
+  var el = document.getElementById("verse-"+(idx+1));
+  if(el){
+    el.classList.add("playing");
+    if(scroll) el.scrollIntoView({behavior:"smooth",block:"center"});
+  }
+}
+function playMurottal(idx,mode,opts){
+  opts = opts || {};
+  var verse = currentSurahVerses[idx];
+  var S = surahByNumber(currentSurahNumber);
+  if(!verse || !S) return;
+  var url = verse.audio && verse.audio[qariCode];
+  if(!url){
+    toast("🎧 Murottal butuh internet ya, ayatnya tetap bisa dibaca 🙏");
+    stopMurottal();
+    return;
+  }
+  if("speechSynthesis" in window) speechSynthesis.cancel();
+  if(typeof stopSirahAudio==="function" && sirahPlaying) stopSirahAudio();
+  if(!murottalAudio) murottalAudio = new Audio();
+  murottalState = {mode:mode,idx:idx,
+    repeatLeft:opts.repeatLeft||1,repeatTotal:opts.repeatTotal||1,
+    btn:opts.btn||null,playAllBtn:opts.playAllBtn||null};
+  if(mode==="repeat") setMurottalRepeatBtn(opts.btn,opts.repeatTotal-opts.repeatLeft+1,opts.repeatTotal);
+  if(mode==="sequence" && opts.playAllBtn) opts.playAllBtn.textContent = "⏹ Berhenti";
+  highlightVerse(idx,mode==="sequence");
+  recordActivity("juz",S.number,"QS. "+S.name,"Ayat "+verse.no,idx);
+  murottalAudio.src = url;
+  murottalAudio.onended = function(){
+    var st = murottalState;
+    if(!st) return;
+    if(st.mode==="repeat" && st.repeatLeft>1){
+      playMurottal(st.idx,"repeat",{repeatLeft:st.repeatLeft-1,repeatTotal:st.repeatTotal,btn:st.btn});
+      return;
+    }
+    if(st.mode==="sequence" && st.idx+1<currentSurahVerses.length){
+      playMurottal(st.idx+1,"sequence",{playAllBtn:st.playAllBtn});
+      return;
+    }
+    var wasSequence = st.mode==="sequence";
+    stopMurottal();
+    if(wasSequence){
+      markSurahDone(S.number);
+      recordActivity("juz",S.number,"QS. "+S.name,"Selesai didengar berurutan ⭐",currentSurahVerses.length-1);
+      toast("🎉 Selesai mendengar QS. "+S.name+"! MasyaAllah");
+    }
+  };
+  murottalAudio.onerror = function(){
+    stopMurottal();
+    toast("🎧 Audio belum bisa diputar, cek internet lalu coba lagi ya 🙏");
+  };
+  var pr = murottalAudio.play();
+  if(pr && pr.catch) pr.catch(function(){
+    stopMurottal();
+    toast("🎧 Audio belum bisa diputar, ketuk lagi ya 🙏");
+  });
+}
+function surahSkeleton(box,S){
+  box.innerHTML = '<div class="surah-detail"><h3>QS. '+escHtml(S.name)+' · '+S.ayah+' ayat</h3>'
+    + '<p class="meaning">Sebentar ya, lagi mengambil ayat &amp; murottal… 🎧</p>'
+    + '<div class="skeleton-verse"></div><div class="skeleton-verse"></div><div class="skeleton-verse"></div></div>';
+}
+function surahError(box,S,retry){
+  box.innerHTML = "";
+  var wrap = document.createElement("div"); wrap.className = "surah-detail";
+  var err = document.createElement("div"); err.className = "surah-error";
+  err.innerHTML = "🌧️ Ayat QS. "+escHtml(S.name)+" belum bisa diambil.<br>Cek internet Ayah/Bunda, lalu coba lagi ya.";
+  var row = document.createElement("div"); row.className = "row"; row.style.marginTop = "12px";
+  var btn = document.createElement("button"); btn.type = "button"; btn.className = "btn";
+  btn.textContent = "🔁 Coba Lagi";
+  btn.addEventListener("click",retry);
+  row.appendChild(btn); err.appendChild(row); wrap.appendChild(err); box.appendChild(wrap);
+}
+function openSurah(idOrNumber,scroll,opts){
+  opts = opts || {};
+  var S = typeof idOrNumber==="number" ? surahByNumber(idOrNumber)
+    : SURAHS.filter(function(x){ return x.id===idOrNumber; })[0];
+  if(!S) S = SURAHS[0];
+  stopMurottal();
   currentSurahId = S.id;
+  currentSurahNumber = S.number;
+  renderOrderToggle();
   renderSurahs();
+  var ayat = Math.max(1,Math.min(Number(opts.ayat)||1,S.ayah));
+  if(opts.record!==false)
+    recordActivity("juz",S.number,"QS. "+S.name,"Ayat "+ayat,ayat-1);
+  var box = document.getElementById("surahDetail");
+  var gen = ++surahLoadGen;
+  var cached = store.get("equran_"+S.number,null);
+  if(cached && Array.isArray(cached.verses) && cached.verses.length){
+    renderSurahDetail(S,cached,ayat,scroll,false);
+    return;
+  }
+  surahSkeleton(box,S);
+  if(scroll) box.scrollIntoView({behavior:"smooth"});
+  fetch("https://equran.id/api/v2/surat/"+S.number,{headers:{"Accept":"application/json"}})
+    .then(function(r){ if(!r.ok) throw new Error("EQuran "+r.status); return r.json(); })
+    .then(function(j){
+      if(gen!==surahLoadGen) return;
+      var data = normalizeEquran(j && j.data);
+      if(!data || !data.verses.length) throw new Error("Data ayat kosong");
+      store.set("equran_"+S.number,data);
+      renderSurahDetail(S,data,ayat,scroll,false);
+    })
+    .catch(function(){
+      if(gen!==surahLoadGen) return;
+      if(S.verses && S.verses.length){
+        renderSurahDetail(S,{number:S.number,name:S.name,ar:S.ar,meaning:S.meaning,
+          ayah:S.ayah,place:"",verses:S.verses},ayat,scroll,true);
+      }else{
+        surahError(box,S,function(){ openSurah(S.number,true,opts); });
+      }
+    });
+}
+function renderSurahDetail(S,data,ayat,scroll,offline){
+  currentSurahVerses = data.verses;
   var box = document.getElementById("surahDetail");
   box.innerHTML = "";
   var wrap = document.createElement("div"); wrap.className = "surah-detail";
-  var h = document.createElement("h3"); h.textContent = "QS. "+S.name+" · "+S.ayah+" ayat"; wrap.appendChild(h);
-  var meaning = document.createElement("p"); meaning.className = "meaning"; meaning.textContent = "Artinya: "+S.meaning+" · setoran AI "+(CURRICULUM.meta.ai_credit_costs.check_surah_recitation||2)+" kredit"; wrap.appendChild(meaning);
-  var actions = document.createElement("div"); actions.className = "row"; actions.style.justifyContent = "flex-start"; actions.style.marginBottom = "12px";
-  var playAll = document.createElement("button"); playAll.type="button"; playAll.className="btn violet small"; playAll.textContent="▶ Dengar Berurutan";
-  playAll.addEventListener("click",function(){ speakSequence(S.verses.map(function(v){ return v.arabic; })); });
-  var doneBtn = document.createElement("button"); doneBtn.type="button"; doneBtn.className="btn small"; doneBtn.textContent="Selesai Murojaah ⭐";
+  var h = document.createElement("h3");
+  h.textContent = "QS. "+S.name+" · "+data.verses.length+" ayat";
+  wrap.appendChild(h);
+  var meaning = document.createElement("p"); meaning.className = "meaning";
+  meaning.textContent = "Artinya: "+(data.meaning||S.meaning)
+    + (data.place ? " · turun di "+data.place : "")
+    + " · murottal qari asli 🎧 · setoran AI "
+    + (CURRICULUM.meta.ai_credit_costs.check_surah_recitation||2)+" kredit"
+    + (offline ? " · lagi offline, ayat dari simpanan HP" : "");
+  wrap.appendChild(meaning);
+  var actions = document.createElement("div"); actions.className = "row";
+  actions.style.justifyContent = "flex-start"; actions.style.marginBottom = "12px";
+  var playAll = document.createElement("button"); playAll.type = "button";
+  playAll.className = "btn violet small"; playAll.textContent = "▶ Dengar Berurutan";
+  playAll.addEventListener("click",function(){
+    if(murottalState && murottalState.mode==="sequence"){ stopMurottal(); return; }
+    playMurottal(0,"sequence",{playAllBtn:playAll});
+  });
+  var doneBtn = document.createElement("button"); doneBtn.type = "button";
+  doneBtn.className = "btn small"; doneBtn.textContent = "Selesai Murojaah ⭐";
   doneBtn.addEventListener("click",function(){
+    markSurahDone(S.number);
+    recordActivity("juz",S.number,"QS. "+S.name,"Selesai murojaah ⭐",data.verses.length-1);
     var found = CURRICULUM.worlds[3].nodes.filter(function(n){ return n.surah_id===S.id; })[0];
     if(found) markNodeDone(found.id,3); else addStars(3);
+    renderSurahs();
   });
   actions.appendChild(playAll); actions.appendChild(doneBtn); wrap.appendChild(actions);
-  var tabs = document.createElement("div"); tabs.className="surah-tabs"; tabs.setAttribute("role","tablist");
-  var tabBaca = document.createElement("button"); tabBaca.type="button"; tabBaca.className="surah-tab active"; tabBaca.textContent="Baca Ayat";
-  var tabPuzzle = document.createElement("button"); tabPuzzle.type="button"; tabPuzzle.className="surah-tab"; tabPuzzle.textContent="Puzzle Susun Ayat";
+  var tabs = document.createElement("div"); tabs.className = "surah-tabs"; tabs.setAttribute("role","tablist");
+  var tabBaca = document.createElement("button"); tabBaca.type = "button";
+  tabBaca.className = "surah-tab active"; tabBaca.textContent = "Baca Ayat";
+  var tabPuzzle = document.createElement("button"); tabPuzzle.type = "button";
+  tabPuzzle.className = "surah-tab"; tabPuzzle.textContent = "Puzzle Susun Ayat";
   tabs.appendChild(tabBaca); tabs.appendChild(tabPuzzle); wrap.appendChild(tabs);
   var bacaBox = document.createElement("div"); wrap.appendChild(bacaBox);
   var puzzleBox = document.createElement("div"); puzzleBox.hidden = true; wrap.appendChild(puzzleBox);
-  tabBaca.addEventListener("click",function(){ tabBaca.classList.add("active"); tabPuzzle.classList.remove("active"); bacaBox.hidden=false; puzzleBox.hidden=true; });
-  tabPuzzle.addEventListener("click",function(){ tabPuzzle.classList.add("active"); tabBaca.classList.remove("active"); bacaBox.hidden=true; puzzleBox.hidden=false; renderPuzzle(S,puzzleBox); });
-  S.verses.forEach(function(v){
-    var card = document.createElement("div"); card.className = "verse";
+  tabBaca.addEventListener("click",function(){
+    tabBaca.classList.add("active"); tabPuzzle.classList.remove("active");
+    bacaBox.hidden = false; puzzleBox.hidden = true;
+  });
+  tabPuzzle.addEventListener("click",function(){
+    stopMurottal();
+    tabPuzzle.classList.add("active"); tabBaca.classList.remove("active");
+    bacaBox.hidden = true; puzzleBox.hidden = false;
+    renderPuzzle(S,data.verses,puzzleBox,0);
+  });
+  data.verses.forEach(function(v,idx){
+    var card = document.createElement("div"); card.className = "verse"; card.id = "verse-"+v.no;
     var top = document.createElement("div"); top.className = "verse-top";
     var no = document.createElement("span"); no.className = "verse-no"; no.textContent = v.no;
-    var ar = document.createElement("div"); ar.className = "arabic"; ar.setAttribute("dir","rtl"); ar.textContent = v.arabic;
+    var ar = document.createElement("div"); ar.className = "arabic"; ar.setAttribute("dir","rtl");
+    ar.textContent = v.arabic;
     top.appendChild(no); top.appendChild(ar); card.appendChild(top);
-    var latin = document.createElement("div"); latin.className = "latin"; latin.textContent = v.latin; card.appendChild(latin);
-    var arti = document.createElement("div"); arti.className = "arti"; arti.textContent = v.id_text; card.appendChild(arti);
+    var latin = document.createElement("div"); latin.className = "latin"; latin.textContent = v.latin;
+    card.appendChild(latin);
+    var arti = document.createElement("div"); arti.className = "arti"; arti.textContent = v.id_text;
+    card.appendChild(arti);
     var row = document.createElement("div"); row.className = "row";
-    var listen = document.createElement("button"); listen.type="button"; listen.className="btn sky small"; listen.textContent="🔊 Dengar Ayat";
-    listen.addEventListener("click",function(){ speakArabic(v.arabic); });
-    var repeat = document.createElement("button"); repeat.type="button"; repeat.className="btn ghost small";
-    repeat.setAttribute("aria-pressed","false");
+    var listen = document.createElement("button"); listen.type = "button";
+    listen.className = "btn sky small"; listen.textContent = "🔊 Dengar Ayat";
+    listen.addEventListener("click",function(){ playMurottal(idx,"single"); });
+    var repeat = document.createElement("button"); repeat.type = "button";
+    repeat.className = "btn ghost small"; repeat.setAttribute("aria-pressed","false");
     repeat.innerHTML = iconSvg("rotateCw")+"<span>Ulangi 3x</span>";
     repeat.addEventListener("click",function(){
-      speakArabic(v.arabic,3,function(now,total){
-        setRepeatButtonState(repeat,now>0);
-      });
-      if("speechSynthesis" in window) setRepeatButtonState(repeat,true);
+      playMurottal(idx,"repeat",{repeatLeft:3,repeatTotal:3,btn:repeat});
     });
     row.appendChild(listen); row.appendChild(repeat); card.appendChild(row);
     bacaBox.appendChild(card);
   });
   box.appendChild(wrap);
-  if(scroll) document.getElementById("hafalan").scrollIntoView({behavior:"smooth"});
+  if(scroll){
+    if(ayat>1){
+      var target = document.getElementById("verse-"+ayat);
+      if(target){ highlightVerse(ayat-1,false); target.scrollIntoView({behavior:"smooth",block:"center"}); }
+      else box.scrollIntoView({behavior:"smooth"});
+    }else{
+      box.scrollIntoView({behavior:"smooth"});
+    }
+  }
 }
-
-
 var puzzleDone = store.get("puzzleDone",{});
-function renderPuzzle(S,box){
+function renderPuzzle(S,verses,box,roundStart){
   box.innerHTML = "";
-  var next = 1;
-  var prog = document.createElement("p"); prog.className="puzzle-progress";
-  prog.textContent = "Ketuk kartu ayat berurutan dari ayat 1 sampai "+S.verses.length+" ya! Selesai dapat +3 bintang ⭐";
+  var round = puzzleSlice(verses,roundStart);
+  var totalRounds = Math.ceil(verses.length/5);
+  var roundNo = Math.floor(roundStart/5)+1;
+  var next = round.length ? round[0].no : 1;
+  var lastNo = round.length ? round[round.length-1].no : 0;
+  var prog = document.createElement("p"); prog.className = "puzzle-progress";
+  prog.textContent = "Ronde "+roundNo+" dari "+totalRounds+" · ketuk kartu berurutan dari ayat "
+    + next + " sampai " + lastNo + " ya! 🧩";
   box.appendChild(prog);
-  var feedback = document.createElement("p"); feedback.className="quiz-feedback"; box.appendChild(feedback);
-  var grid = document.createElement("div"); grid.className="puzzle-grid"; box.appendChild(grid);
-  var order = shuffle(S.verses.slice());
-  if(order.every(function(v,i){ return v.no===i+1; }) && order.length>1){ var t=order[0]; order[0]=order[1]; order[1]=t; }
+  var feedback = document.createElement("p"); feedback.className = "quiz-feedback"; box.appendChild(feedback);
+  var grid = document.createElement("div"); grid.className = "puzzle-grid"; box.appendChild(grid);
+  var order = shuffle(round.slice());
+  if(order.length>1 && order.every(function(v,i){ return v.no===round[i].no; })){
+    var t = order[0]; order[0] = order[1]; order[1] = t;
+  }
   order.forEach(function(v){
-    var card = document.createElement("button"); card.type="button"; card.className="puzzle-card";
+    var card = document.createElement("button"); card.type = "button"; card.className = "puzzle-card";
     card.setAttribute("aria-label","Kartu ayat puzzle QS. "+S.name);
-    card.innerHTML = '<span class="arabic font-arabic" dir="rtl">'+v.arabic+'</span><span class="latin">'+v.latin+'</span>';
+    card.innerHTML = '<span class="arabic font-arabic" dir="rtl">'+escHtml(v.arabic)+'</span>'
+      + '<span class="latin">'+escHtml(v.latin)+'</span>';
     card.addEventListener("click",function(){
       if(card.classList.contains("placed")) return;
       if(v.no===next){
         card.classList.add("placed"); card.disabled = true;
         feedback.textContent = "Benar! Itu ayat "+v.no+" 🌟";
         beep(); next++;
-        prog.textContent = next>S.verses.length ? "Puzzle selesai! MasyaAllah 🎉" : "Hebat! Sekarang cari ayat "+next+" dari "+S.verses.length;
-        if(next>S.verses.length){
-          if(!puzzleDone[S.id]){ puzzleDone[S.id]=true; store.set("puzzleDone",puzzleDone); addStars(3); }
-          else toast("Puzzle surat ini sudah pernah selesai ⭐");
+        if(next>lastNo){
+          prog.textContent = "Ronde "+roundNo+" selesai! MasyaAllah 🎉";
+          recordActivity("juz",S.number,"QS. "+S.name,"Puzzle ayat "+round[0].no+"–"+lastNo+" selesai 🧩",lastNo-1);
+          if(lastNo>=verses.length){
+            markSurahDone(S.number);
+            if(!puzzleDone[S.id]){ puzzleDone[S.id] = true; store.set("puzzleDone",puzzleDone); addStars(3); }
+            else toast("Puzzle surat ini sudah pernah selesai ⭐");
+          }else{
+            confetti();
+            var row = document.createElement("div"); row.className = "row"; row.style.marginTop = "12px";
+            var nextBtn = document.createElement("button"); nextBtn.type = "button"; nextBtn.className = "btn";
+            nextBtn.textContent = "Ronde Berikutnya ▶ Ayat "+(lastNo+1)+"–"+Math.min(lastNo+5,verses.length);
+            nextBtn.addEventListener("click",function(){ renderPuzzle(S,verses,box,roundStart+5); });
+            row.appendChild(nextBtn); box.appendChild(row);
+          }
+        }else{
+          prog.textContent = "Hebat! Sekarang cari ayat "+next+" dari "+lastNo;
         }
       }else{
         card.classList.add("wrong");
@@ -1341,12 +1828,13 @@ function renderPuzzle(S,box){
     });
     grid.appendChild(card);
   });
-  var row = document.createElement("div"); row.className="row"; row.style.marginTop="12px";
-  var again = document.createElement("button"); again.type="button"; again.className="btn ghost small";
+  var row2 = document.createElement("div"); row2.className = "row"; row2.style.marginTop = "12px";
+  var again = document.createElement("button"); again.type = "button"; again.className = "btn ghost small";
   again.innerHTML = iconSvg("rotateCw")+"<span>Acak Lagi</span>";
-  again.addEventListener("click",function(){ renderPuzzle(S,box); });
-  row.appendChild(again); box.appendChild(row);
+  again.addEventListener("click",function(){ renderPuzzle(S,verses,box,roundStart); });
+  row2.appendChild(again); box.appendChild(row2);
 }
+
 /* ---------- Peta & node kurikulum ---------- */
 function markNodeDone(nodeId,award){
   if(!nodeDone[nodeId]){
@@ -1444,6 +1932,7 @@ function openNode(world,node){
       return LETTERS.findIndex(function(L){ return L.g===g; });
     }).filter(function(i){ return i>=0; });
     gameRight = 0; gameRound = 1;
+    recordActivity("iqro",node.id,"Iqro 1 · "+node.title,"Game tebak suara huruf",0);
     document.getElementById("gameRight").textContent = "0";
     newQuestion(false); scrollToId("game"); return;
   }
@@ -1467,6 +1956,7 @@ function doneButton(node,label,award){
 function openMateri(world,node){
   var box = materiShell(world,node);
   if(node.lessons){
+    recordActivity("iqro",node.id,node.title,world.subtitle,0);
     var grid = document.createElement("div"); grid.className="lesson-grid";
     node.lessons.forEach(function(lesson){
       var card = document.createElement("div"); card.className="lesson-card";
@@ -1522,6 +2012,7 @@ function openMateri(world,node){
   }
 }
 function openQuiz(world,node){
+  recordActivity("iqro",node.id,node.title,world.subtitle,0);
   document.getElementById("kuisTitle").textContent = node.title;
   document.getElementById("kuisSub").textContent = "Dunia "+world.order+" · "+world.name+" · "+node.questions.length+" soal";
   var box=document.getElementById("kuisContent"); box.innerHTML="";
@@ -1540,7 +2031,7 @@ function openQuiz(world,node){
           b.classList.add("correct");
           feedback.textContent=PRAISE[Math.floor(Math.random()*PRAISE.length)];
           beep();
-          if(Object.keys(answered).length===node.questions.length){ markNodeDone(node.id,3); maybeAutoDonatePopup(); }
+          if(Object.keys(answered).length===node.questions.length){ recordActivity("iqro",node.id,node.title,"Kuis selesai ⭐",node.questions.length); markNodeDone(node.id,3); maybeAutoDonatePopup(); }
         }else{
           b.classList.add("wrong");
           feedback.textContent="Yuk coba lagi pelan-pelan! 💪";
@@ -1860,6 +2351,7 @@ function aiIsFallback(e){ return e && (e.status===503 || e.status===404); }
         });
         renderHeaderProfile();
         window.ngajiPurchases = Array.isArray(j.purchases) ? j.purchases : [];
+        if(j.history && window.applyServerHistory) window.applyServerHistory(j.history);
         if(typeof renderPurchaseHistory==="function") renderPurchaseHistory();
         if(typeof refreshCreditModal==="function") refreshCreditModal();
       }).catch(function(){
@@ -2156,7 +2648,10 @@ function speakSirahPara(){
   u.rate = sirahRate; u.pitch = 1;
   u.onend = function(){
     if(gen!==sirahGen || !sirahPlaying || sirahPaused) return;
-    sirahParaIdx++; speakSirahPara();
+    sirahParaIdx++;
+    if(sirahParaIdx < sirahStory.paragraphs.length)
+      recordActivity("sirah",sirahStory.id,sirahStory.title,"Paragraf "+(sirahParaIdx+1)+" dari "+sirahStory.paragraphs.length,sirahParaIdx);
+    speakSirahPara();
   };
   u.onerror = function(){
     if(gen!==sirahGen) return;
@@ -2221,12 +2716,15 @@ function closeSirah(){
   renderSirahCatalog();
   document.getElementById("sirah").scrollIntoView({behavior:"smooth"});
 }
-function openSirah(id){
+function openSirah(id,startPara){
   var st = null;
   allSirahStories().forEach(function(x){ if(x.id===id) st = x; });
   if(!st) return;
   stopSirahAudio();
-  sirahStory = st; sirahParaIdx = 0; sirahQuizRight = {}; sirahDockSuppressed=false;
+  sirahStory = st;
+  sirahParaIdx = Math.max(0,Math.min(Number(startPara)||0,st.paragraphs.length-1));
+  sirahQuizRight = {}; sirahDockSuppressed=false;
+  recordActivity("sirah",st.id,st.title,"Paragraf "+(sirahParaIdx+1)+" dari "+st.paragraphs.length,sirahParaIdx);
   var reader = document.getElementById("sirahReader");
   var html = '<div class="sirah-reader'+(sirahNight?" night":"")+'" id="sirahReaderCard">'
     + '<div class="reader-top"><button class="btn ghost small" type="button" id="sirahBack">'+iconSvg("arrowLeft")+'<span>Cerita</span></button>'
@@ -2265,6 +2763,7 @@ function openSirah(id){
   document.getElementById("sirahCatalog").hidden = true;
   document.body.classList.add("sirah-reading");
   highlightSirahPara(false);
+  if(sirahParaIdx>0) setTimeout(function(){ highlightSirahPara(true); },350);
   document.getElementById("sirahBack").addEventListener("click",closeSirah);
   document.getElementById("sirahNightBtn").addEventListener("click",function(){
     sirahNight = !sirahNight; store.set("sirahNight",sirahNight);
@@ -2288,6 +2787,7 @@ function openSirah(id){
       sirahDockSuppressed=false; updateSirahDock();
       sirahParaIdx = parseInt(el.getAttribute("data-para"),10);
       highlightSirahPara(false);
+      recordActivity("sirah",st.id,st.title,"Paragraf "+(sirahParaIdx+1)+" dari "+st.paragraphs.length,sirahParaIdx);
       if(sirahPlaying){ sirahPaused=false; speakSirahPara(); }
     });
   });
@@ -2313,6 +2813,7 @@ function answerSirahQuiz(btn){
     sirahQuizRight[qi] = true;
     if(Object.keys(sirahQuizRight).length >= sirahStory.quiz.length && !sirahDone[sirahStory.id]){
       sirahDone[sirahStory.id] = true; store.set("sirahDone",sirahDone);
+      recordActivity("sirah",sirahStory.id,sirahStory.title,"Selesai dibaca ⭐",sirahStory.paragraphs.length-1);
       coins += sirahStory.reward_coins; store.set("coins",coins);
       confetti();
       toast("🏆 Cerita selesai! +"+sirahStory.reward_coins+" koin · Total "+coins+" koin");
@@ -2749,12 +3250,15 @@ renderLetterGrid();
 selectLetter(1,false);
 openMateri(CURRICULUM.worlds[1],CURRICULUM.worlds[1].nodes[0]);
 openQuiz(CURRICULUM.worlds[1],CURRICULUM.worlds[1].nodes[3]);
-openSurah("al-fatihah",false);
+openSurah("al-fatihah",false,{record:false});
 fitCanvas();
 window.addEventListener("resize",fitCanvas);
 newQuestion(false);
 renderNodeStatus();
 renderSirahCatalog();
+appReady = true;
+renderContinueCard();
+renderLearningHistory();
 drawPaths();
 requestAnimationFrame(drawPaths);
 
