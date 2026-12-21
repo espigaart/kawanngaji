@@ -5,11 +5,11 @@
 // topup_code. Webhook mencocokkan kode itu ke daftar dompet
 // ngaji_token_wallets, lalu menambah saldo user yang cocok.
 //
-// Signature: HMAC-SHA256 dari RAW body persis seperti dikirim Saweria,
-// memakai SAWERIA_STREAM_KEY, header saweria-callback-signature. Body TIDAK
-// boleh di-parse lalu di-stringify ulang (urutan kunci/format angka bisa
-// berubah -> signature meleset -> 401), jadi bodyParser Vercel dimatikan
-// dan stream dibaca mentah.
+// Signature resmi Saweria (saweria.co/docs/webhook): HMAC-SHA256 hex
+// dengan key SAWERIA_STREAM_KEY, msg = gabungan string
+// [version, id, amount_raw, donator_name, donator_email] persis urutan itu
+// (amount_raw jadi string), header Saweria-Callback-Signature.
+// BUKAN HMAC raw body.
 //
 // Schema live ngaji_token_transactions: id,user_id,amount,tx_type,
 // description,balance_after,created_at (tidak ada delta/external_ref).
@@ -18,14 +18,6 @@
 const crypto = require("crypto");
 const { json, service, env, topupCode } = require("../_lib");
 const PACKS = { 10000: 15, 25000: 45, 50000: 100 };
-
-async function readRawBody(req) {
-  if (Buffer.isBuffer(req.body)) return req.body;
-  if (typeof req.body === "string") return Buffer.from(req.body);
-  const chunks = [];
-  for await (const chunk of req) chunks.push(Buffer.isBuffer(chunk) ? chunk : Buffer.from(chunk));
-  return Buffer.concat(chunks);
-}
 
 async function findWalletByCode(code) {
   const wallets = await service("/rest/v1/ngaji_token_wallets?select=user_id,balance&limit=1000");
@@ -38,18 +30,19 @@ async function handler(req, res) {
   if (req.method !== "POST") return json(res, 405, { error: "POST saja." });
   const key = env("SAWERIA_STREAM_KEY");
   if (!key) { log("no_key", {}); return json(res, 503, { error: "Webhook belum aktif: SAWERIA_STREAM_KEY belum dipasang." }); }
-  let raw;
-  try { raw = await readRawBody(req); }
-  catch (e) { log("read_error", { error: String(e.message || e) }); return json(res, 400, { error: "Body tidak terbaca." }); }
+  let b = req.body || {};
+  try { if (typeof b === "string" || Buffer.isBuffer(b)) b = JSON.parse(b.toString("utf8") || "{}"); }
+  catch (e) { log("bad_json", {}); return json(res, 400, { error: "Body JSON tidak valid." }); }
+  const msg = [b.version, b.id, b.amount_raw, b.donator_name, b.donator_email]
+    .map(v => String(v == null ? "" : v)).join("");
   const sig = String(req.headers["saweria-callback-signature"] || "").trim().toLowerCase();
-  const expected = crypto.createHmac("sha256", key).update(raw).digest("hex");
+  const expected = crypto.createHmac("sha256", key).update(msg).digest("hex");
   const ok = sig.length === expected.length && crypto.timingSafeEqual(Buffer.from(sig), Buffer.from(expected));
   if (!ok) {
-    log("bad_signature", { sig_len: sig.length, body_len: raw.length });
+    log("bad_signature", { sig_len: sig.length, version: b.version || null, amount_raw: b.amount_raw || null });
     return json(res, 401, { error: "Signature tidak valid." });
   }
   try {
-    const b = JSON.parse(raw.toString("utf8") || "{}");
     const amount = Number(b.amount_raw || b.amount || 0);
     const tokens = PACKS[amount] || 0;
     const code = ((String(b.message || "").match(/NGAJI-[A-Z0-9]{6}/i) || [null])[0] || "").toUpperCase();
@@ -57,9 +50,9 @@ async function handler(req, res) {
     const wallet = await findWalletByCode(code);
     if (!wallet) { log("unmatched", { amount, code }); return json(res, 200, { ok: true, unmatched: true }); }
     // Ref idempoten: id transaksi Saweria; bila payload tidak membawanya,
-    // pakai hash raw body agar kiriman ulang payload sama tetap duplicate.
+    // pakai hash msg+message agar kiriman ulang payload sama tetap duplicate.
     const txId = String(b.id || b.transaction_id || "") ||
-      "sha256:" + crypto.createHash("sha256").update(raw).digest("hex").slice(0, 32);
+      "sha256:" + crypto.createHash("sha256").update(msg + "|" + String(b.message || "")).digest("hex").slice(0, 32);
     const refTag = "[ref:" + txId + "]";
     const dup = await service(
       "/rest/v1/ngaji_token_transactions?select=id&tx_type=eq.saweria_topup&description=ilike." +
@@ -114,5 +107,3 @@ async function handler(req, res) {
 }
 
 module.exports = handler;
-// Raw body wajib untuk HMAC Saweria: jangan biarkan Vercel parse duluan.
-module.exports.config = { api: { bodyParser: false } };
