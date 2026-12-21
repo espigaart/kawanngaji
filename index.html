@@ -458,7 +458,7 @@
   @media(max-width:400px){.ai7-card{padding:15px}.ai7-doa .arabic{font-size:32px}}
   /* Dock audio Sirah hanya saat pembaca aktif & terlihat */
   .sirah-player{display:none}
-  body.sirah-reading.sirah-dock-visible .sirah-player{display:block}
+  body.sirah-dock-visible .sirah-player{display:block}
   .renew-shortcut{width:100%;justify-content:center;margin:6px 0 14px}
   .btn:disabled{opacity:.45;cursor:not-allowed;transform:none}
   /* Modal Kredit AI & Donasi Saweria */
@@ -3559,6 +3559,8 @@ function speakSirahPara(){
   if(typeof stopIqroAudio==="function") stopIqroAudio();
   if(typeof stopMurottal==="function") stopMurottal();
   soundManager.duck("sirah");
+  document.body.classList.add("sirah-reading");
+  sirahDockSuppressed=false; updateSirahDock();
   var gen = ++sirahGen;
   arabicSpeechGen++;
   resetRepeatButtons();
@@ -3633,9 +3635,22 @@ function armSirahSleep(){
   }
 }
 var sirahDockObserver=null, sirahDockSuppressed=false;
+/* Chrome (bottom nav + FAB bulat + panah ↑) hanya boleh sembunyi
+   selama pembaca Sirah benar-benar terlihat di layar. Semua jalur
+   keluar — Berhenti, tombol Cerita, pindah tab, hash berubah,
+   Escape, dan scroll menjauh dari pembaca — wajib lewat sini agar
+   class tidak tertinggal dan scroll tidak terkunci. */
+function clearSirahChrome(keepDock){
+  document.body.classList.remove("sirah-reading","focus-mode");
+  if(!keepDock) document.body.classList.remove("sirah-dock-visible");
+  document.body.style.overflow = "";
+  document.documentElement.style.overflow = "";
+  var bt = document.getElementById("backTop");
+  if(bt) bt.classList.toggle("show", window.scrollY > 350);
+}
 function updateSirahDock(){
   var reader=document.getElementById("sirahReader");
-  var show=!!(sirahStory && reader && !reader.hidden && !sirahDockSuppressed && document.body.classList.contains("sirah-reading"));
+  var show=!!(sirahStory && reader && !reader.hidden && !sirahDockSuppressed);
   document.body.classList.toggle("sirah-dock-visible", show);
 }
 function watchSirahDock(){
@@ -3644,17 +3659,33 @@ function watchSirahDock(){
   if(!card || !("IntersectionObserver" in window)){ updateSirahDock(); return; }
   sirahDockObserver=new IntersectionObserver(function(entries){
     var visible=entries[0] && entries[0].isIntersecting;
-    document.body.classList.toggle("sirah-dock-visible", !!(visible && sirahStory && !sirahDockSuppressed));
+    if(visible && sirahStory && !sirahDockSuppressed){
+      document.body.classList.add("sirah-reading","sirah-dock-visible");
+    } else {
+      /* Pembaca sudah tidak terlihat (scroll ke bagian lain):
+         kembalikan bottom nav, FAB, dan panah ke atas. */
+      clearSirahChrome();
+    }
   },{threshold:0.02});
   sirahDockObserver.observe(card);
 }
+/* Jaring pengaman bila observer terlewat: scroll menjauh dari
+   pembaca selalu mengembalikan chrome, tidak pernah menyembunyikan. */
+window.addEventListener("scroll",function(){
+  if(!sirahStory) return;
+  if(!document.body.classList.contains("sirah-reading") &&
+     !document.body.classList.contains("sirah-dock-visible")) return;
+  var reader=document.getElementById("sirahReader");
+  if(!reader || reader.hidden){ clearSirahChrome(); return; }
+  var r=reader.getBoundingClientRect();
+  if(r.bottom < 0 || r.top > window.innerHeight) clearSirahChrome();
+},{passive:true});
 function closeSirah(opts){
   stopSirahAudio();
   sirahDockSuppressed=true;
-  document.body.classList.remove("sirah-dock-visible");
   if(sirahDockObserver) sirahDockObserver.disconnect();
   sirahStory = null;
-  document.body.classList.remove("sirah-reading");
+  clearSirahChrome();
   document.getElementById("sirahReader").hidden = true;
   document.getElementById("sirahCatalog").hidden = false;
   renderSirahCatalog();
@@ -3717,7 +3748,7 @@ function openSirah(id,startPara){
     this.setAttribute("aria-pressed", sirahNight ? "true" : "false");
   });
   document.getElementById("sirahPlayBtn").addEventListener("click",toggleSirahPlay);
-  document.getElementById("sirahStopBtn").addEventListener("click",function(){ stopSirahAudio(); sirahParaIdx = 0; highlightSirahPara(false); sirahDockSuppressed=false; updateSirahDock(); });
+  document.getElementById("sirahStopBtn").addEventListener("click",function(){ stopSirahAudio(); sirahParaIdx = 0; highlightSirahPara(false); sirahDockSuppressed=false; updateSirahDock(); clearSirahChrome(true); });
   reader.querySelectorAll("[data-rate]").forEach(function(btn){
     btn.addEventListener("click",function(){
       sirahRate = parseFloat(btn.getAttribute("data-rate"));
@@ -3769,9 +3800,11 @@ function answerSirahQuiz(btn){
     fb.textContent = "Yuk coba lagi pelan-pelan! 💪";
   }
 }
-document.querySelectorAll("nav a").forEach(function(a){
+document.querySelectorAll("nav a, nav button").forEach(function(a){
   a.addEventListener("click",function(){
-    if(a.getAttribute("href")!=="#sirah" && sirahStory) closeSirah();
+    if(a.getAttribute("href")==="#sirah") return;
+    if(sirahStory && a.tagName==="A") closeSirah();
+    else if(sirahStory) clearSirahChrome();
   });
 });
 window.addEventListener("hashchange",function(){
