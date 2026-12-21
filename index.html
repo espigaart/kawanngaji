@@ -319,6 +319,21 @@
   .feedback-count{text-align:right;font-size:12px;font-weight:800;color:var(--ink-muted);margin:-6px 0 10px}
   .feedback-open{width:100%;margin-top:14px}
   footer .feedback-open{width:auto;margin-top:10px}
+  /* Admin: daftar masukan masuk (hanya tampil untuk email admin) */
+  .admin-fb-open{width:100%;margin-top:14px}
+  .admin-fb-summary{font-weight:800;font-size:13px;color:var(--ink-muted);margin:0 0 10px}
+  .admin-fb-item{background:#fff;border:2px solid #F1E9D2;border-bottom:4px solid #E7DCC0;border-radius:18px;padding:12px 14px;margin-bottom:10px}
+  .admin-fb-item.is-baru{border-color:var(--honey-gold);border-bottom-color:#D97706;background:#FFFBEB}
+  .admin-fb-top{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:6px}
+  .admin-fb-cat{font-family:"Fredoka",sans-serif;font-weight:600;font-size:14px}
+  .admin-fb-badge{border-radius:999px;padding:1px 9px;font-size:11.5px;font-weight:800;border:2px solid}
+  .admin-fb-badge.b-baru{background:#FEF3C7;color:#92400E;border-color:var(--honey-gold)}
+  .admin-fb-badge.b-dibaca{background:#E0F2FE;color:#075985;border-color:#7DD3FC}
+  .admin-fb-badge.b-selesai{background:#DCFCE7;color:#166534;border-color:#86EFAC}
+  .admin-fb-msg{margin:0 0 8px;font-weight:700;line-height:1.55;white-space:pre-wrap;word-break:break-word}
+  .admin-fb-meta{font-size:12.5px;color:var(--ink-muted);font-weight:700;line-height:1.5;word-break:break-all}
+  .admin-fb-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+  .admin-fb-actions .btn{min-height:40px;padding:8px 14px;font-size:14px;flex:1;min-width:120px}
 
   /* ---------- Sirah Nabi Tahap 6 ---------- */
   body.sirah-reading nav{transform:translateY(110%)}
@@ -860,6 +875,7 @@
       <div class="auth-actions">
         <button class="btn ai" type="button" id="profileSave">Simpan Profil</button>
       </div>
+      <button class="btn gold admin-fb-open" type="button" id="adminFeedbackOpen" hidden>📥 Masukan Masuk</button>
       <h3 class="profile-sec">📚 Riwayat Belajar</h3>
       <div id="learningHistoryBox"></div>
       <h3 class="profile-sec">Kode Top-up Kredit AI</h3>
@@ -916,6 +932,25 @@
       <button class="btn ai" type="button" id="feedbackSend">Kirim Masukan</button>
     </div>
     <p class="auth-msg" id="feedbackMsg" role="status"></p>
+  </div>
+</div>
+
+<!-- ADMIN: DAFTAR MASUKAN (hanya email admin, diverifikasi server) -->
+<div class="auth-backdrop" id="adminFeedbackBackdrop" role="dialog" aria-modal="true" aria-labelledby="adminFeedbackTitle" style="z-index:85">
+  <div class="auth-sheet">
+    <div class="auth-sheet-head">
+      <div>
+        <h2 id="adminFeedbackTitle">📥 Masukan Masuk</h2>
+        <p>Kritik, saran &amp; laporan bug dari pengguna KawanNgaji, terbaru di atas.</p>
+      </div>
+      <button class="auth-close" type="button" id="adminFeedbackClose" aria-label="Tutup"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button>
+    </div>
+    <p class="admin-fb-summary" id="adminFeedbackSummary">Memuat…</p>
+    <div id="adminFeedbackList"></div>
+    <div class="auth-actions">
+      <button class="btn ghost" type="button" id="adminFeedbackRefresh">🔄 Muat Ulang</button>
+    </div>
+    <p class="auth-msg" id="adminFeedbackMsg" role="status"></p>
   </div>
 </div>
 
@@ -3267,6 +3302,7 @@ function aiIsFallback(e){ return e && (e.status===503 || e.status===404); }
       ? "Atur nama, avatar, dan kata sandi akun Ayah/Bunda."
       : "Masuk untuk melihat saldo Kredit AI dan menyimpan progres anak.";
     renderHeaderProfile();
+    if(window.updateNgajiAdminButton) window.updateNgajiAdminButton();
     if(!logged) document.getElementById("aiCreditCount").textContent = "–";
   }
   function api(path, opts){
@@ -4588,6 +4624,132 @@ function maybeAutoDonatePopup(){
   messageEl.addEventListener("input", function(){
     document.getElementById("feedbackCount").textContent = messageEl.value.length;
   });
+
+  function getToken(){
+    var p = window.refreshNgajiSession
+      ? window.refreshNgajiSession().catch(function(){ return null; })
+      : Promise.resolve(null);
+    return p.then(function(s){
+      if(s && s.access_token) return s.access_token;
+      try{
+        var raw = JSON.parse(localStorage.getItem("kawanngaji_session") || "null");
+        return (raw && raw.access_token) || "";
+      }catch(e){ return ""; }
+    });
+  }
+
+  /* ---------- Admin: daftar masukan masuk ----------
+     Tombol hanya tampil bila email sesi termasuk admin, tapi itu cuma
+     tampilan: server tetap memverifikasi token + email admin, user
+     biasa yang memaksa panggil API kena 403. */
+  var ADMIN_EMAILS = ["parlindungan.work@gmail.com",
+    "espiga.ndung@gmail.com", "ndung.espiga@gmail.com"];
+  var adminBtn = document.getElementById("adminFeedbackOpen");
+  var adminBackdrop = document.getElementById("adminFeedbackBackdrop");
+  var adminList = document.getElementById("adminFeedbackList");
+  var adminSummary = document.getElementById("adminFeedbackSummary");
+  var adminMsg = document.getElementById("adminFeedbackMsg");
+  function isAdmin(){ return ADMIN_EMAILS.indexOf(sessionEmail().toLowerCase()) >= 0; }
+  window.updateNgajiAdminButton = function(){
+    if(adminBtn) adminBtn.hidden = !isAdmin();
+  };
+  window.updateNgajiAdminButton();
+  var CAT_LABEL = { saran:"💡 Saran", kritik:"💬 Kritik",
+    laporan_bug:"🐞 Laporan Bug", lainnya:"🌙 Lainnya" };
+  var STATUS_LABEL = { baru:"Baru", dibaca:"Dibaca", selesai:"Selesai" };
+  function fmtWib(iso){
+    var d = new Date(iso);
+    if(isNaN(d)) return "";
+    try{
+      return new Intl.DateTimeFormat("id-ID", { timeZone:"Asia/Jakarta",
+        day:"numeric", month:"short", year:"numeric",
+        hour:"2-digit", minute:"2-digit" }).format(d) + " WIB";
+    }catch(e){ return d.toLocaleString("id-ID"); }
+  }
+  function adminApi(body){
+    return getToken().then(function(token){
+      var headers = { "Content-Type":"application/json", "Accept":"application/json" };
+      if(token) headers.Authorization = "Bearer " + token;
+      return fetch("/api/feedback", { method:"POST", headers:headers,
+        body: JSON.stringify(body) });
+    }).then(function(r){
+      return r.json().catch(function(){ return {}; }).then(function(j){
+        if(!r.ok) throw new Error(j.error || ("Gagal (" + r.status + ")"));
+        return j;
+      });
+    });
+  }
+  function renderAdminItems(items, counts){
+    adminSummary.textContent = items.length
+      ? ("Total " + counts.total + " masukan · " + counts.baru + " baru · " +
+         counts.dibaca + " dibaca · " + counts.selesai + " selesai")
+      : "Belum ada masukan masuk 🌙";
+    adminList.innerHTML = "";
+    items.forEach(function(it){
+      var card = document.createElement("div");
+      card.className = "admin-fb-item" + (it.status === "baru" ? " is-baru" : "");
+      var top = document.createElement("div"); top.className = "admin-fb-top";
+      var cat = document.createElement("span"); cat.className = "admin-fb-cat";
+      cat.textContent = CAT_LABEL[it.category] || it.category || "Masukan";
+      var badge = document.createElement("span");
+      badge.className = "admin-fb-badge b-" + (it.status || "baru");
+      badge.textContent = STATUS_LABEL[it.status] || it.status || "Baru";
+      top.appendChild(cat); top.appendChild(badge);
+      var msgEl = document.createElement("p"); msgEl.className = "admin-fb-msg";
+      msgEl.textContent = it.message || ""; // textContent: pesan user tidak jadi HTML
+      var meta = document.createElement("div"); meta.className = "admin-fb-meta";
+      meta.textContent = (it.email || "tanpa email") + " · " + fmtWib(it.created_at);
+      card.appendChild(top); card.appendChild(msgEl); card.appendChild(meta);
+      var actions = document.createElement("div"); actions.className = "admin-fb-actions";
+      [["dibaca","✓ Tandai Dibaca"],["selesai","✅ Selesai"],["baru","↩️ Baru Lagi"]]
+      .forEach(function(pair){
+        if(it.status === pair[0]) return;
+        if(pair[0] === "baru" && it.status !== "selesai") return;
+        var b = document.createElement("button");
+        b.type = "button"; b.className = "btn ghost"; b.textContent = pair[1];
+        b.addEventListener("click", function(){
+          b.disabled = true; adminMsg.textContent = "";
+          adminApi({ action:"status", id: it.id, status: pair[0] })
+            .then(function(){ return loadAdminList(); })
+            .catch(function(e){
+              b.disabled = false;
+              adminMsg.textContent = (e && e.message) || "Status belum tersimpan.";
+            });
+        });
+        actions.appendChild(b);
+      });
+      if(actions.children.length) card.appendChild(actions);
+      adminList.appendChild(card);
+    });
+  }
+  function loadAdminList(){
+    adminSummary.textContent = "Memuat masukan…";
+    adminMsg.textContent = "";
+    return adminApi({ action:"list" }).then(function(j){
+      renderAdminItems(j.items || [], j.counts || {baru:0,dibaca:0,selesai:0,total:0});
+    }).catch(function(e){
+      adminSummary.textContent = "";
+      adminList.innerHTML = "";
+      adminMsg.textContent = (e && e.message) || "Daftar masukan belum bisa dimuat.";
+    });
+  }
+  if(adminBtn && adminBackdrop){
+    adminBtn.addEventListener("click", function(){
+      adminBackdrop.classList.add("open");
+      loadAdminList();
+    });
+    document.getElementById("adminFeedbackClose").addEventListener("click", function(){
+      adminBackdrop.classList.remove("open");
+    });
+    adminBackdrop.addEventListener("click", function(e){
+      if(e.target === adminBackdrop) adminBackdrop.classList.remove("open");
+    });
+    document.addEventListener("keydown", function(e){
+      if(e.key === "Escape" && adminBackdrop.classList.contains("open"))
+        adminBackdrop.classList.remove("open");
+    });
+    document.getElementById("adminFeedbackRefresh").addEventListener("click", loadAdminList);
+  }
   sendBtn.addEventListener("click", function(){
     var message = messageEl.value.trim();
     var email = emailEl.value.trim();
@@ -4601,17 +4763,7 @@ function maybeAutoDonatePopup(){
     var orig = sendBtn.textContent;
     sendBtn.textContent = "Mengirim…";
     setMsg("");
-    var tokenPromise = window.refreshNgajiSession
-      ? window.refreshNgajiSession().catch(function(){ return null; })
-      : Promise.resolve(null);
-    tokenPromise.then(function(s){
-      var token = (s && s.access_token) || "";
-      if(!token){
-        try{
-          var raw = JSON.parse(localStorage.getItem("kawanngaji_session") || "null");
-          token = (raw && raw.access_token) || "";
-        }catch(e){}
-      }
+    getToken().then(function(token){
       var headers = { "Content-Type": "application/json", "Accept": "application/json" };
       if(token) headers.Authorization = "Bearer " + token;
       return fetch("/api/feedback", {
