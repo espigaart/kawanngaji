@@ -7,7 +7,15 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@500;600;700;800&family=Scheherazade+New:wght@400;700&family=Noto+Naskh+Arabic:wght@400;700&display=swap" rel="stylesheet">
-<meta name="description" content="KawanNgaji: web belajar ngaji anak 4-10 tahun. Iqro 1, tracing huruf hijaiyah, game tebak huruf, hafalan Juz Amma.">
+<meta name="description" content="KawanNgaji: web belajar ngaji anak 4-10 tahun. Iqro 1-6, tracing huruf hijaiyah, game tebak huruf, hafalan Juz Amma murottal qari asli, dibantu AI.">
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="theme-color" content="#2DD4BF">
+<link rel="icon" type="image/png" sizes="192x192" href="/icons/icon-192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/icons/apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="KawanNgaji">
 <style>
   /* ===== Opsi B: Pastel Soft-3D & Kartu Hadiah ===== */
   :root{
@@ -20,8 +28,8 @@
   }
   *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
   html{scroll-behavior:smooth}
-  body{margin:0;font-family:"Nunito",system-ui,-apple-system,"Segoe UI",Roboto,"Scheherazade New",serif;background:linear-gradient(180deg,var(--sky-soft),#FFF7E6);color:var(--ink-dark);padding-bottom:calc(96px + env(safe-area-inset-bottom));transition:padding .2s}
-  body.focus-mode{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
+  body{margin:0;font-family:"Nunito",system-ui,-apple-system,"Segoe UI",Roboto,"Scheherazade New",serif;background:linear-gradient(180deg,var(--sky-soft),#FFF7E6);color:var(--ink-dark);padding-bottom:calc(210px + env(safe-area-inset-bottom));transition:padding .2s}
+  body.focus-mode{padding-bottom:calc(210px + env(safe-area-inset-bottom))}
   h1,h2,h3,.btn,.node b,.world,.pill{font-family:"Fredoka","Nunito",sans-serif}
   .arabic,.font-arabic{font-family:"Scheherazade New","Noto Naskh Arabic","Amiri",serif;font-weight:700;direction:rtl;unicode-bidi:isolate;line-height:1.95;padding-top:.06em;padding-bottom:.1em}
   select,option{font-family:"Nunito","Scheherazade New",sans-serif}
@@ -42,12 +50,15 @@
   button.pill:active{transform:translateY(2px);border-bottom-width:2px}
   .pill.ai{border-color:#E4DBFF;border-bottom-color:var(--lavender-ai);color:var(--lavender-shadow)}
   .pill .avatar{display:inline-flex;width:22px;height:22px;border-radius:50%;background:var(--peach-soft);align-items:center;justify-content:center;font-size:12px;font-weight:800;color:#9F1239;flex:none}
-  main{max-width:448px;margin:0 auto;padding:20px 16px 16px;background:var(--cream-bg);min-height:100vh;box-shadow:0 0 40px rgba(148,163,184,.18)}
-  section{margin:26px 0;scroll-margin-top:calc(134px + env(safe-area-inset-top))}
+  main{max-width:448px;margin:0 auto;padding:20px 16px 130px;background:var(--cream-bg);min-height:100vh;box-shadow:0 0 40px rgba(148,163,184,.18)}
+  section{margin:26px 0;scroll-margin-top:calc(140px + env(safe-area-inset-top))}
+  body.focus-mode section,body.focus-mode .surah-detail,body.focus-mode #surahDetail,body.focus-mode #materiContent,body.focus-mode #iqroBooks,body.focus-mode #sirahReader{scroll-margin-top:calc(208px + env(safe-area-inset-top))}
+  #surahDetail,.surah-detail,#materiContent,#iqroBooks,#sirahReader,#renewCard{scroll-margin-top:calc(140px + env(safe-area-inset-top))}
   @media(min-width:768px){
     .header-in{padding-top:calc(18px + env(safe-area-inset-top));padding-left:18px;padding-right:18px}
     .status-bar{padding-left:18px;padding-right:18px;padding-bottom:14px}
-    main{padding:24px 20px 20px}
+    main{padding:24px 20px 130px}
+    section,#surahDetail,.surah-detail,#materiContent,#iqroBooks,#sirahReader{scroll-margin-top:calc(148px + env(safe-area-inset-top))}
   }
   .sec-head{display:flex;align-items:center;gap:10px;margin:0 2px 12px}
   .sec-head .ico{width:42px;height:42px;border-radius:15px;display:flex;align-items:center;justify-content:center;font-size:21px;flex:none;border-bottom:4px solid rgba(30,41,59,.14)}
@@ -214,6 +225,14 @@
   .verse .row{justify-content:flex-start;margin-top:10px}
   .verse.playing{border-color:var(--mint-primary);border-bottom-color:var(--mint-shadow);background:#F0FDF9}
   .verse{scroll-margin-top:calc(134px + env(safe-area-inset-top))}
+  .install-banner{display:flex;align-items:center;gap:12px;background:linear-gradient(135deg,#ECFDF5,#EFF6FF);border:2px solid #A7F3D0;border-bottom:5px solid var(--mint-primary);border-radius:22px;padding:13px 15px;margin-top:14px;box-shadow:var(--clay-shadow)}
+  .install-banner[hidden]{display:none}
+  .install-banner img{width:46px;height:46px;border-radius:14px;flex:none}
+  .install-banner .install-text{flex:1;min-width:0}
+  .install-banner b{display:block;font-family:"Fredoka",sans-serif;font-size:16px}
+  .install-banner small{font-weight:700;color:var(--ink-muted);line-height:1.45;display:block}
+  .install-banner .install-btn{flex:none}
+  .install-close{appearance:none;background:none;border:0;cursor:pointer;font-size:18px;font-weight:800;color:var(--ink-muted);width:36px;height:36px;flex:none}
   .continue-card{display:flex;align-items:center;gap:12px;width:100%;text-align:left;font:inherit;cursor:pointer;margin-top:14px;background:linear-gradient(150deg,#FFFBEB,#FCE7F3 60%,#EDE9FE);border:2px solid #fff;border-bottom:5px solid var(--honey-gold);border-radius:26px;box-shadow:var(--clay-shadow);padding:16px;color:var(--ink-dark)}
   .continue-card:active{transform:translateY(2px);border-bottom-width:2px}
   .continue-card .play-ico{width:52px;height:52px;flex:none;border-radius:50%;background:var(--mint-primary);color:#fff;display:flex;align-items:center;justify-content:center;font-size:22px;border-bottom:4px solid var(--mint-shadow)}
@@ -252,7 +271,7 @@
   .progress-track{flex:1;height:16px;border-radius:999px;background:#F1F5F9;overflow:hidden;border:2px solid #E2E8F0}
   .progress-fill{height:100%;width:0%;border-radius:999px;background:linear-gradient(90deg,var(--mint-primary),var(--honey-gold));transition:width .4s}
   .focus-label{font-size:12px;font-weight:800;color:var(--ink-muted);white-space:nowrap}
-  .toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%) translateY(20px);background:var(--ink-dark);color:#fff;font-weight:800;padding:11px 20px;border-radius:999px;opacity:0;pointer-events:none;transition:.25s;z-index:50;max-width:92vw;text-align:center}
+  .toast{position:fixed;left:50%;bottom:calc(216px + env(safe-area-inset-bottom));transform:translateX(-50%) translateY(20px);background:var(--ink-dark);color:#fff;font-weight:800;padding:11px 20px;border-radius:999px;opacity:0;pointer-events:none;transition:.25s;z-index:55;max-width:min(92vw,400px);width:max-content;text-align:center}
   .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
   .confetti{position:fixed;inset:0;pointer-events:none;z-index:50;overflow:hidden}
   .confetti i{position:absolute;top:-14px;width:10px;height:14px;border-radius:3px;animation:fall 1.6s ease-in forwards}
@@ -404,19 +423,23 @@
   .ai7-cert{width:100%;height:auto;border-radius:18px;border:2px solid #FDE68A;box-shadow:var(--clay-shadow);background:#FFFBEB}
   .ai7-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
   .ai7-actions .btn{flex:1;min-width:140px;text-align:center;text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
-  /* FAB Tanya Ustaz: di atas BottomNav, tampil terus termasuk mode fokus;
-     hanya sembunyi saat overlay pembaca Sirah layar penuh terbuka */
-  .ustaz-fab{position:fixed;right:max(12px,calc(50% - 212px));bottom:calc(84px + env(safe-area-inset-bottom));z-index:35;appearance:none;cursor:pointer;font-size:22px;width:52px;height:52px;min-height:52px;padding:0;border-radius:50%;color:#fff;background:var(--lavender-ai);border:2px solid #fff;border-bottom:5px solid var(--lavender-shadow);box-shadow:0 12px 28px -8px rgba(124,58,237,.55);display:flex;align-items:center;justify-content:center}
-  .ustaz-fab:active{transform:translateY(3px);border-bottom-width:2px}
-  body.sirah-reading .ustaz-fab{display:none}
-  /* FAB Donasi Saweria: pill kuning madu pojok kiri bawah (bottom-24 left-4 z-40),
-     tampil terus termasuk mode fokus; hanya sembunyi saat overlay Sirah penuh */
-  .donate-fab{position:fixed;left:max(16px,calc(50% - 208px));bottom:calc(96px + env(safe-area-inset-bottom));z-index:40;appearance:none;cursor:pointer;font-family:"Fredoka",sans-serif;font-weight:600;font-size:15px;min-height:48px;padding:10px 18px;border-radius:999px;color:#451A03;background:#FBBF24;border:2px solid #fff;border-bottom:5px solid #D97706;box-shadow:0 12px 28px -8px rgba(217,119,6,.55);display:flex;align-items:center;gap:7px;animation:donatePulse 5s ease-in-out infinite}
-  .donate-fab:active{transform:translateY(3px);border-bottom-width:2px}
-  .donate-fab svg{width:20px;height:20px;flex:none}
-  @keyframes donatePulse{0%,86%,100%{transform:scale(1)}91%{transform:scale(1.07)}96%{transform:scale(1.02)}}
-  body.sirah-reading .donate-fab{display:none}
-  @media(prefers-reduced-motion:reduce){.donate-fab{animation:none}}
+  /* Satu tombol bulat melayang: Donasi + Tanya Ustaz dalam menu.
+     Tampil terus termasuk mode fokus; hanya sembunyi overlay Sirah penuh. */
+  .fab-menu{position:fixed;right:max(14px,calc(50% - 210px));bottom:calc(84px + env(safe-area-inset-bottom));z-index:41;display:flex;flex-direction:column;align-items:flex-end;gap:10px}
+  body.sirah-reading .fab-menu{display:none}
+  .fab-options{display:flex;flex-direction:column;align-items:flex-end;gap:10px;opacity:0;visibility:hidden;transform:translateY(12px) scale(.96);transform-origin:bottom right;pointer-events:none;transition:opacity .22s,transform .22s,visibility .22s}
+  .fab-menu.open .fab-options{opacity:1;visibility:visible;transform:none;pointer-events:auto}
+  .fab-option{appearance:none;cursor:pointer;font-family:"Fredoka",sans-serif;font-weight:600;font-size:15px;min-height:50px;padding:10px 18px;border-radius:999px;display:flex;align-items:center;gap:8px;box-shadow:0 12px 28px -8px rgba(30,41,59,.45)}
+  .fab-option:active{transform:translateY(2px)}
+  .fab-option.donate{color:#451A03;background:#FBBF24;border:2px solid #fff;border-bottom:5px solid #D97706}
+  .fab-option.donate svg{width:20px;height:20px;flex:none}
+  .fab-option.ustaz{color:#4C1D95;background:#EDE9FE;border:2px solid #fff;border-bottom:5px solid var(--lavender-shadow)}
+  .fab-option.ustaz img{width:30px;height:30px;border-radius:50%;object-fit:cover;object-position:50% 18%}
+  .fab-toggle{appearance:none;cursor:pointer;width:58px;height:58px;min-height:58px;border-radius:50%;padding:0;overflow:hidden;background:#EDE9FE;border:3px solid #fff;border-bottom:6px solid var(--lavender-shadow);box-shadow:0 14px 30px -8px rgba(124,58,237,.6);position:relative;flex:none}
+  .fab-toggle img{width:100%;height:100%;object-fit:cover;object-position:50% 18%;display:block}
+  .fab-toggle .fab-plus{position:absolute;right:1px;bottom:1px;width:22px;height:22px;border-radius:50%;background:var(--honey-gold);color:#451A03;font-weight:800;font-size:17px;line-height:22px;text-align:center;border:2px solid #fff;transition:transform .22s}
+  .fab-menu.open .fab-toggle .fab-plus{transform:rotate(45deg)}
+  .fab-toggle:active{transform:translateY(2px)}
   /* Popup Modal Donasi Saweria */
   .donate-modal{position:fixed;inset:0;z-index:66;background:rgba(30,27,58,.55);display:none;align-items:center;justify-content:center;padding:16px}
   .donate-modal.open{display:flex}
@@ -432,16 +455,18 @@
   .ustaz-sheet{background:#FFFDF7;width:100%;max-width:448px;border-radius:28px 28px 0 0;padding:20px 18px calc(20px + env(safe-area-inset-bottom));max-height:90vh;overflow:auto}
   .ustaz-sheet h3{margin:0;font-size:20px}
   .ustaz-answer{display:none;background:#F5F3FF;border:2px solid #EDE9FE;border-bottom:4px solid var(--lavender-ai);border-radius:18px;padding:13px 15px;font-weight:700;line-height:1.65;margin-top:12px}
-  @media(max-width:400px){.ai7-card{padding:15px}.ai7-doa .arabic{font-size:32px}.ustaz-fab{width:48px;height:48px;min-height:48px;font-size:20px}}
+  @media(max-width:400px){.ai7-card{padding:15px}.ai7-doa .arabic{font-size:32px}}
   /* Dock audio Sirah hanya saat pembaca aktif & terlihat */
   .sirah-player{display:none}
   body.sirah-reading.sirah-dock-visible .sirah-player{display:block}
   .renew-shortcut{width:100%;justify-content:center;margin:6px 0 14px}
   .btn:disabled{opacity:.45;cursor:not-allowed;transform:none}
   /* Modal Kredit AI & Donasi Saweria */
-  .credit-modal{position:fixed;inset:0;z-index:65;background:rgba(30,27,58,.55);display:none;align-items:flex-end;justify-content:center}
+  .credit-modal{position:fixed;inset:0;z-index:65;background:rgba(30,27,58,.55);display:none;align-items:flex-end;justify-content:center;padding-top:calc(16px + env(safe-area-inset-top));box-sizing:border-box}
   .credit-modal.open{display:flex}
-  .credit-sheet{background:#FFFDF7;width:100%;max-width:448px;border-radius:28px 28px 0 0;padding:20px 18px calc(20px + env(safe-area-inset-bottom));max-height:92vh;overflow:auto}
+  .credit-sheet{background:#FFFDF7;width:100%;max-width:448px;border-radius:28px 28px 0 0;padding:20px 18px calc(24px + env(safe-area-inset-bottom));max-height:calc(100vh - 16px - env(safe-area-inset-top));max-height:calc(100dvh - 16px - env(safe-area-inset-top));overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;box-sizing:border-box}
+  .btn.disabled{opacity:.55;pointer-events:none;filter:grayscale(.25)}
+  .credit-pack:disabled{opacity:.55;cursor:not-allowed}
   .credit-sheet h3{margin:0;font-size:21px}
   .credit-pack{display:flex;justify-content:space-between;align-items:center;gap:10px;width:100%;text-align:left;appearance:none;cursor:pointer;font:inherit;font-weight:800;background:#fff;color:var(--ink-dark);border:2px solid #FDE68A;border-bottom:4px solid var(--honey-gold);border-radius:18px;padding:13px 15px;margin-top:9px;min-height:56px}
   .credit-pack.active{background:#FFFBEB;border-color:var(--honey-gold)}
@@ -457,8 +482,6 @@
   @keyframes mascotFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
   @media(max-width:400px){.hero{padding-right:104px}.hero-mascot{width:96px;right:4px}}
   @media(prefers-reduced-motion:reduce){.hero-mascot{animation:none}}
-  .ustaz-fab{overflow:hidden;padding:0;background:#EDE9FE}
-  .ustaz-fab img{width:100%;height:100%;object-fit:cover;object-position:50% 18%;border-radius:50%;display:block}
   .sirah-hero{padding-right:132px;min-height:112px}
   .sirah-hero-mascot{position:absolute;right:8px;bottom:2px;width:116px;height:auto;pointer-events:none;filter:drop-shadow(0 8px 12px rgba(0,0,0,.25))}
   @media(max-width:400px){.sirah-hero{padding-right:108px}.sirah-hero-mascot{width:98px}}
@@ -481,7 +504,7 @@
   .sirah-hero .mascot-bubble{right:108px;top:12px}
   @media(max-width:400px){.mascot-bubble{right:84px;max-width:178px;font-size:12.5px}.sirah-hero .mascot-bubble{right:88px}}
   @media(prefers-reduced-motion:reduce){.mascot-meow{animation:none!important}}
-  .back-top{position:fixed;left:max(16px,calc(50% - 208px));bottom:calc(152px + env(safe-area-inset-bottom));z-index:40;appearance:none;cursor:pointer;width:48px;height:48px;border-radius:50%;background:#fff;color:var(--mint-shadow);border:2px solid #CCFBF1;border-bottom:5px solid var(--mint-primary);box-shadow:0 12px 28px -8px rgba(13,148,136,.45);display:flex;align-items:center;justify-content:center;opacity:0;visibility:hidden;transform:translateY(10px);pointer-events:none;transition:opacity .25s,transform .25s,visibility .25s}
+  .back-top{position:fixed;left:max(16px,calc(50% - 208px));bottom:calc(84px + env(safe-area-inset-bottom));z-index:41;appearance:none;cursor:pointer;width:48px;height:48px;border-radius:50%;background:#fff;color:var(--mint-shadow);border:2px solid #CCFBF1;border-bottom:5px solid var(--mint-primary);box-shadow:0 12px 28px -8px rgba(13,148,136,.45);display:flex;align-items:center;justify-content:center;opacity:0;visibility:hidden;transform:translateY(10px);pointer-events:none;transition:opacity .25s,transform .25s,visibility .25s}
   .back-top.show{opacity:1;visibility:visible;transform:translateY(0);pointer-events:auto}
   .back-top:active{transform:translateY(3px);border-bottom-width:2px}
   .back-top .icon-svg{width:24px;height:24px}
@@ -514,6 +537,14 @@
     <p>Yuk jalan di Peta Petualangan: kenal huruf hijaiyah, latihan menulis, main tebak huruf, lalu hafalan surat pendek.</p>
     <a href="#peta"><button class="btn" type="button">▶ Mulai Petualangan</button></a>
     <img class="hero-mascot" data-mascot src="mascot/mascot-hero.png" alt="Maskot kucing oren berpeci menyapa sambil memegang buku — ketuk untuk dengar meong" width="353" height="480" role="button" tabindex="0" aria-label="Ketuk maskot kucing" title="Ketuk aku!">
+  </div>
+
+  <div class="install-banner" id="installBanner" hidden>
+    <img src="/icons/icon-192.png" alt="">
+    <div class="install-text"><b>Pasang KawanNgaji 📲</b>
+      <small id="installHint">Tambahkan ke layar utama/desktop, buka sekali ketuk seperti aplikasi.</small></div>
+    <button class="btn small install-btn" type="button" id="installBtn">Pasang</button>
+    <button class="install-close" type="button" id="installClose" aria-label="Tutup tawaran pasang">✕</button>
   </div>
 
   <button class="continue-card" type="button" id="continueCard" hidden>
@@ -550,19 +581,19 @@
           <span class="voice-label" id="syllableVoiceLabel">Bunyi “ba”</span>
           <div class="voice-pair">
             <button class="btn voice-btn" type="button" id="speakSyllable" title="Suara Arab bawaan HP/browser">🔊 Gratis</button>
-            <button class="btn voice-btn voice-natural" type="button" data-natural-voice="pelafalan huruf" data-natural-token="1" title="Suara Natural AI belum aktif">✨ Natural AI · 1 Token</button>
+            <button class="btn voice-btn voice-natural" type="button" data-natural-voice="pelafalan huruf" data-natural-token="1" title="Suara Natural AI belum aktif">✨ Segera hadir</button>
           </div>
         </div>
         <div class="voice-group">
           <span class="voice-label">Nama huruf</span>
           <div class="voice-pair">
             <button class="btn sky voice-btn" type="button" id="speakName" title="Suara Arab bawaan HP/browser">🔊 Gratis</button>
-            <button class="btn voice-btn voice-natural" type="button" data-natural-voice="nama huruf" data-natural-token="1" title="Suara Natural AI belum aktif">✨ Natural AI · 1 Token</button>
+            <button class="btn voice-btn voice-natural" type="button" data-natural-voice="nama huruf" data-natural-token="1" title="Suara Natural AI belum aktif">✨ Segera hadir</button>
           </div>
         </div>
         <button class="btn ghost small" type="button" id="toTrace">✏️ Latihan tulis</button>
       </div>
-      <p class="voice-note">Gratis = suara bawaan HP (bisa terdengar robotik). Natural AI belum aktif di preview ini, jadi token tidak terpotong.</p>
+      <p class="voice-note">Gratis = suara bawaan HP (bisa terdengar robotik). Suara Natural AI segera hadir.</p>
     </div>
     <div class="iqro-books" id="iqroBooks" aria-label="Latihan Iqro 1 sampai 6 per baris"></div>
     <p class="note">Audio Iqro memakai MP3 ustaz/qari lokal bila tersedia, lalu otomatis memakai suara Gratis bawaan HP/browser bila file belum ada. Ayat pendek Iqro 5–6 memakai murottal qari asli.</p>
@@ -602,7 +633,7 @@
       <p class="q">Huruf apa yang bunyinya ini?</p>
       <div class="voice-pair centered">
         <button class="btn peach voice-btn" type="button" id="gamePlay" title="Suara Arab bawaan HP/browser">🔊 Gratis · Putar Bunyi</button>
-        <button class="btn voice-btn voice-natural" type="button" data-natural-voice="bunyi huruf" data-natural-token="1" title="Suara Natural AI belum aktif">✨ Natural AI · 1 Token</button>
+        <button class="btn voice-btn voice-natural" type="button" data-natural-voice="bunyi huruf" data-natural-token="1" title="Suara Natural AI belum aktif">✨ Segera hadir</button>
       </div>
       <div class="options" id="gameOptions" style="margin-top:16px"></div>
       <p class="feedback" id="gameFeedback"></p>
@@ -697,7 +728,7 @@
         <button class="btn ai" type="button" id="renewQuizBtn" style="width:100%">✨ Renew 5 Soal Baru (1 Token)</button>
         <p class="ai7-status" id="renewStatus" role="status"></p>
         <div id="renewQuizBox"></div>
-        <div class="ai7-note preview-note" data-ai-note>Preview UI: endpoint server <b>/api/ai/renew-quiz</b> belum terpasang, token tidak terpotong. Soal di atas contoh latihan lokal dari huruf hijaiyah, bukan hasil AI.</div>
+        <div class="ai7-note preview-note" data-ai-note>Contoh latihan dulu ya: soal di atas disiapkan dari huruf hijaiyah. Soal baru buatan AI segera hadir, Kredit AI tidak berkurang.</div>
       </div>
 
       <!-- 7A: Doa Situasional -->
@@ -706,7 +737,7 @@
         <p class="sub">Pilih situasinya, dapat doa Arab + latin + arti + cerita mini. Biaya saat aktif: <b>1 Token</b>.</p>
         <div class="ai7-chips" id="doaChips"></div>
         <div id="doaBox"></div>
-        <div class="ai7-note preview-note" data-ai-note>Preview UI: endpoint server <b>/api/ai/situational-doa</b> belum terpasang, token tidak terpotong. Doa di atas contoh lokal yang sudah disiapkan, bukan hasil AI.</div>
+        <div class="ai7-note preview-note" data-ai-note>Doa di atas contoh yang sudah disiapkan untuk Ayah/Bunda. Pilihan doa buatan AI segera hadir, Kredit AI tidak berkurang.</div>
       </div>
 
       <!-- 7B: Setoran Suara -->
@@ -725,7 +756,7 @@
         <button class="btn ai" type="button" id="recordBtn" style="width:100%"><span class="ai7-rec-dot" id="recDot"></span><span id="recordLabel">Mulai Rekam Setoran</span></button>
         <p class="ai7-status" id="recordStatus" role="status">Mikrofon hanya dipakai saat tombol rekam ditekan.</p>
         <audio class="ai7-audio" id="recordAudio" controls hidden></audio>
-        <div class="ai7-note preview-note" data-ai-note>Preview UI: endpoint server <b>/api/ai/evaluate-recitation</b> belum terpasang, token tidak terpotong. Rekaman hanya tersimpan sementara di HP ini untuk didengar ulang, <b>tidak diunggah</b> dan belum dinilai AI.</div>
+        <div class="ai7-note preview-note" data-ai-note>Rekaman hanya tersimpan sementara di HP ini untuk didengar ulang. Bila penilaian AI belum tersambung, rekaman <b>tidak diunggah</b> dan Kredit AI tidak berkurang.</div>
       </div>
 
       <!-- 7B: Rapor Pintar -->
@@ -739,7 +770,7 @@
           <button class="btn" type="button" id="raporWa" disabled aria-disabled="true">💬 Bagikan ke WhatsApp</button>
           <button class="btn ghost" type="button" id="raporCopy" hidden>📋 Salin Rapor</button>
         </div>
-        <div class="ai7-note preview-note" data-ai-note>Preview UI: endpoint server <b>/api/ai/weekly-report</b> belum terpasang, token tidak terpotong. Rapor di atas dihitung lokal dari bintang, koin, dan progres di HP ini, bukan hasil AI.</div>
+        <div class="ai7-note preview-note" data-ai-note>Rapor di atas dihitung dari bintang, koin, dan progres belajar anak. Rapor buatan AI segera hadir, Kredit AI tidak berkurang.</div>
       </div>
 
       <!-- 7B: Sertifikat -->
@@ -763,7 +794,7 @@
           <button class="btn gold" type="button" id="certDownload">⬇️ Unduh Sertifikat PNG</button>
         </div>
         <p class="ai7-status" id="certStatus" role="status"></p>
-        <div class="ai7-note preview-note" data-ai-note>Preview UI: endpoint server <b>/api/ai/certificate</b> belum terpasang, token tidak terpotong. Sertifikat ini digambar lokal di HP ini.</div>
+        <div class="ai7-note preview-note" data-ai-note>Sertifikat ini dibuat langsung di HP Ayah/Bunda. Kredit AI tidak berkurang.</div>
       </div>
     </div>
   </section>
@@ -874,7 +905,6 @@
 </div>
 
 <!-- 7A: FAB + POPUP TANYA USTAZ AI -->
-<button class="ustaz-fab" type="button" id="ustazFab" aria-haspopup="dialog" aria-label="Tanya Ustaz AI" title="Tanya Ustaz AI"><img src="mascot/mascot-hero.png" alt="Tanya Ustaz AI"></button>
 <div class="ustaz-modal" id="ustazModal" role="dialog" aria-modal="true" aria-labelledby="ustazTitle">
   <div class="ustaz-sheet">
     <div class="refresh-head"><h3 id="ustazTitle">💬 Tanya Ustaz AI</h3>
@@ -889,11 +919,17 @@
     <div class="ai7-actions">
       <button class="btn ghost" type="button" id="ustazSpeak" hidden>🔊 Dengarkan Jawaban</button>
     </div>
-    <div class="ai7-note preview-note" data-ai-note id="ustazNotice" hidden>Preview UI: endpoint server <b>/api/ai/ask-ustaz</b> belum terpasang, token tidak terpotong. Jawaban contoh di atas disiapkan lokal, bukan hasil AI.</div>
+    <div class="ai7-note preview-note" data-ai-note id="ustazNotice" hidden>Jawaban contoh di atas disiapkan untuk Ayah/Bunda, bukan jawaban AI. Kredit AI tidak berkurang.</div>
   </div>
 </div>
 <!-- FAB + POPUP DONASI SAWERIA -->
-<button class="donate-fab" type="button" id="donateFab" aria-haspopup="dialog" aria-label="Donasi Saweria untuk KawanNgaji" title="Donasi Saweria"><svg viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>Donasi</button>
+<div class="fab-menu" id="fabMenu">
+  <div class="fab-options" id="fabOptions">
+    <button class="fab-option donate" type="button" id="donateFab" aria-haspopup="dialog" aria-label="Donasi Saweria untuk KawanNgaji"><svg viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>Donasi</button>
+    <button class="fab-option ustaz" type="button" id="ustazFab" aria-haspopup="dialog" aria-label="Tanya Ustaz AI"><img src="mascot/mascot-hero.png" alt="">Tanya Ustaz</button>
+  </div>
+  <button class="fab-toggle" type="button" id="fabMenuToggle" aria-haspopup="true" aria-expanded="false" aria-controls="fabOptions" aria-label="Buka menu Donasi dan Tanya Ustaz" title="Donasi &amp; Tanya Ustaz"><img src="mascot/mascot-hero.png" alt=""><span class="fab-plus" aria-hidden="true">+</span></button>
+</div>
 <div class="donate-modal" id="donateModal" role="dialog" aria-modal="true" aria-labelledby="donateTitle">
   <div class="donate-sheet">
     <button class="icon-btn donate-close" type="button" id="donateClose" aria-label="Tutup donasi"></button>
@@ -936,7 +972,7 @@
       <button class="btn ghost" type="button" id="creditLogin">👨‍👩‍👧 Masuk Akun Orang Tua</button>
     </div>
     </div>
-    <div class="ai7-note preview-note credit-note">Jujur ya: webhook server <b>/api/webhooks/saweria</b> dan endpoint AI <b>belum terpasang</b> di preview ini, jadi top-up <b>belum otomatis menambah kredit</b>. Tombol Saweria memakai alamat <b>saweria.co/EspigArtStudio</b>. Jangan top-up dulu sampai Ayah/Bunda dapat kabar fitur kredit sudah aktif.</div>
+    <div class="ai7-note credit-note">Penting: tulis <b>Kode Top-up Unik</b> di kolom pesan Saweria saat membayar, supaya token masuk otomatis ke akun Ayah/Bunda. Donasi sukarela tanpa kode tidak menambah token.</div>
   </div>
 </div>
 <div class="toast" id="toast"></div>
@@ -1011,6 +1047,7 @@ var coins = store.get("coins",0);
 function renderStars(){ document.getElementById("starCount").textContent = stars; }
 function addStars(n){
   stars += n; store.set("stars",stars); renderStars();
+  if(typeof syncLearningHistory==="function") syncLearningHistory();
   if(n>0){ toast("⭐ +"+n+" bintang! Hebat!"); confetti(); }
 }
 
@@ -1085,9 +1122,9 @@ function setRepeatButtonState(btn,active){
 function resetRepeatButtons(){
   document.querySelectorAll(".repeat-active").forEach(function(btn){ setRepeatButtonState(btn,false); });
 }
-/* Suara Natural AI: endpoint belum terpasang, tidak memotong token */
+/* Suara Natural AI: segera hadir, belum bisa dipakai */
 function naturalVoiceNotActive(kind,token){
-  toast("✨ Natural AI ("+kind+") belum aktif di preview ini — "+token+" Token tidak terpotong. Pakai Gratis dulu ya 🙏");
+  toast("✨ Suara Natural AI segera hadir. Pakai tombol Gratis dulu ya 🙏");
 }
 document.addEventListener("click",function(e){
   var btn = e.target.closest ? e.target.closest("[data-natural-voice]") : null;
@@ -1103,7 +1140,7 @@ function makeVoicePair(freeLabel,freeClass,onFree,kind,token){
   free.addEventListener("click",onFree);
   var natural = document.createElement("button"); natural.type = "button";
   natural.className = "btn voice-btn voice-natural";
-  natural.textContent = "✨ Natural AI · " + (token||1) + " Token";
+  natural.textContent = "✨ Segera hadir";
   natural.title = "Suara Natural AI belum aktif";
   natural.setAttribute("data-natural-voice",kind||"suara");
   natural.setAttribute("data-natural-token",String(token||1));
@@ -1462,7 +1499,7 @@ var IQRO_BOOKS = [
  ]},
  {jilid:4,title:"Tanwin, Sukun & Qalqalah",desc:"Bunyi an-in-un, huruf mati, dan pantulan qalqalah.",pages:[
    {title:"Tanwin · An, In, Un",note:"Harakat ganda di akhir kata menghasilkan bunyi n.",rows:[
-     [iqroWord("بً بٍ بٌ","Ban Bin Bun"),iqroWord("تً تٍ تُ","Tan Tin Tun"),iqroWord("مً مٍ مُ","Man Min Mun")],
+     [iqroWord("بً بٍ بٌ","Ban Bin Bun"),iqroWord("تً تٍ تٌ","Tan Tin Tun"),iqroWord("مً مٍ مٌ","Man Min Mun")],
      [iqroWord("كِتَابٌ","Ki-taa-bun"),iqroWord("عَلِيمٌ","'A-lii-mun"),iqroWord("رَحِيمٌ","Ro-hii-mun"),iqroWord("سَلَامٌ","Sa-laa-mun")],
      [iqroWord("نُورٌ","Nuu-run"),iqroWord("هُدًى","Hu-dan"),iqroWord("قَلْبٍ","Qol-bin"),iqroWord("رَجُلٍ","Ro-ju-lin")]]},
    {title:"Sukun · Huruf Mati",note:"Tanda lingkaran kecil berarti huruf dibaca mati.",rows:[
@@ -1706,6 +1743,7 @@ function playIqroVerse(item){
     var url = verse && verse.audio && (verse.audio[code] || verse.audio["05"]);
     if(!url) return false;
     stopIqroAudio();
+    soundManager.duck("iqro"); /* stopIqroAudio melepas blocker, pasang lagi */
     if(typeof stopMurottal==="function") stopMurottal();
     if("speechSynthesis" in window) speechSynthesis.cancel();
     if(!iqroAudio) iqroAudio = new Audio();
@@ -1884,6 +1922,35 @@ function mergeLearningHistory(local,server){
     .sort(function(a,b){ return Number(b.updatedAt||0)-Number(a.updatedAt||0); })
     .slice(0,20);
 }
+/*PURE-PROGRESS-START*/
+function mergeProgress(local,server){
+  local = local || {}; server = server || {};
+  function num(v){ return Math.max(0,Math.floor(Number(v)||0)); }
+  function union(a,b){
+    var out = {};
+    [a,b].forEach(function(m){
+      if(m && typeof m==="object") Object.keys(m).forEach(function(k){ if(m[k]) out[k] = true; });
+    });
+    return out;
+  }
+  var lVisit = num(local.lastVisit), sVisit = num(server.lastVisit);
+  return {
+    stars: Math.max(num(local.stars),num(server.stars)),
+    coins: Math.max(num(local.coins),num(server.coins)),
+    streak: lVisit===sVisit ? Math.max(num(local.streak)||1,num(server.streak)||1)
+      : (lVisit>sVisit ? (num(local.streak)||1) : (num(server.streak)||1)),
+    lastVisit: Math.max(lVisit,sVisit),
+    heard: union(local.heard,server.heard),
+    nodeDone: union(local.nodeDone,server.nodeDone),
+    iqroDone: union(local.iqroDone,server.iqroDone),
+    iqroPageDone: union(local.iqroPageDone,server.iqroPageDone),
+    surahDone: union(local.surahDone,server.surahDone),
+    puzzleDone: union(local.puzzleDone,server.puzzleDone),
+    sirahDone: union(local.sirahDone,server.sirahDone),
+    updatedAt: Math.max(num(local.updatedAt),num(server.updatedAt))
+  };
+}
+/*PURE-PROGRESS-END*/
 function cleanEquranArabic(text){
   /* Buang tanda waqaf/anotasi Quran non-standar (mis. akhir Al-Fatihah 7 &
      Al-Ikhlas 4) yang tampil sebagai kotak di sebagian font HP.
@@ -1923,6 +1990,42 @@ function recordActivity(type,id,title,subtitle,stepIndex){
   renderLearningHistory();
   syncLearningHistory();
 }
+function collectProgress(){
+  return {
+    stars:stars, coins:coins,
+    streak:store.get("streak",1), lastVisit:store.get("lastVisit",0),
+    heard:heard, nodeDone:nodeDone,
+    iqroDone:iqroDone, iqroPageDone:iqroPageDone,
+    surahDone:surahDone, puzzleDone:(typeof puzzleDone!=="undefined"?puzzleDone:{}),
+    sirahDone:(typeof sirahDone!=="undefined"?sirahDone:{}),
+    updatedAt:Date.now()
+  };
+}
+window.applyServerProgress = function(server){
+  if(!server) return;
+  var m = mergeProgress(collectProgress(),server);
+  stars = m.stars; coins = m.coins; heard = m.heard; nodeDone = m.nodeDone;
+  iqroDone = m.iqroDone; iqroPageDone = m.iqroPageDone; surahDone = m.surahDone;
+  if(typeof puzzleDone!=="undefined") puzzleDone = m.puzzleDone;
+  if(typeof sirahDone!=="undefined") sirahDone = m.sirahDone;
+  store.set("stars",stars); store.set("coins",coins); store.set("heard",heard);
+  store.set("nodeDone",nodeDone); store.set("iqroLineDone",iqroDone);
+  store.set("iqroPageDone",iqroPageDone); store.set("surahDone",surahDone);
+  store.set("puzzleDone",m.puzzleDone); store.set("sirahDone",m.sirahDone);
+  store.set("streak",m.streak); store.set("lastVisit",m.lastVisit);
+  renderStars();
+  var sc = document.getElementById("streakCount"); if(sc) sc.textContent = m.streak;
+  if(typeof updateMapStatus==="function") updateMapStatus();
+  if(typeof renderIqroBooks==="function") renderIqroBooks();
+  if(typeof renderSurahs==="function") renderSurahs();
+  if(typeof renderSirahCatalog==="function") renderSirahCatalog();
+  renderLearningHistory();
+  /* Lokal lebih maju dari server: kirim naik hasil merge */
+  var serverJson = JSON.stringify(mergeProgress(server,server));
+  var mergedJson = JSON.stringify(Object.assign({},m,{updatedAt:0}));
+  var serverNorm = JSON.stringify(Object.assign({},mergeProgress(server,server),{updatedAt:0}));
+  if(mergedJson!==serverNorm) syncLearningHistory();
+};
 var historySyncTimer = null;
 function syncLearningHistory(){
   clearTimeout(historySyncTimer);
@@ -1933,7 +2036,7 @@ function syncLearningHistory(){
     var send = function(token){
       return fetch("/api/profile",{method:"POST",
         headers:{"Content-Type":"application/json","Authorization":"Bearer "+token},
-        body:JSON.stringify({action:"history",last_activity:lastActivity,learning_history:learningHistory})});
+        body:JSON.stringify({action:"history",last_activity:lastActivity,learning_history:learningHistory,progress:collectProgress()})});
     };
     if(window.refreshNgajiSession){
       window.refreshNgajiSession().then(function(fresh){
@@ -2059,6 +2162,7 @@ function markSurahDone(number){
     surahDone[number] = true;
     store.set("surahDone",surahDone);
     renderLearningHistory();
+    if(typeof syncLearningHistory==="function") syncLearningHistory();
   }
 }
 
@@ -2392,6 +2496,7 @@ function markNodeDone(nodeId,award){
   if(!nodeDone[nodeId]){
     nodeDone[nodeId] = true;
     store.set("nodeDone",nodeDone);
+    if(typeof syncLearningHistory==="function") syncLearningHistory();
     if(award) addStars(award);
     updateMapStatus();
     setTimeout(drawPaths,60);
@@ -2530,7 +2635,7 @@ function openMateri(world,node){
     });
     box.appendChild(aiGrid);
     var note=document.createElement("p"); note.className="note";
-    note.textContent="Setoran AI memakai "+node.token_cost+" kredit. Rekam suara AI belum aktif di preview ini; masuk akun orang tua untuk melihat saldo Kredit AI.";
+    note.textContent="Setoran AI memakai "+node.token_cost+" kredit. Masuk akun orang tua untuk melihat saldo Kredit AI.";
     box.appendChild(note);
     var row=document.createElement("div"); row.className="row"; row.style.marginTop="12px";
     var login=document.createElement("button"); login.type="button"; login.className="btn ai"; login.textContent="✨ Masuk / Kredit AI";
@@ -2637,7 +2742,7 @@ var soundManager = (function(){
   var ctx = null, master = null;
   var mp3Missing = {};
   var blockers = {}; /* alasan BGM jeda: murottal/iqro/speech/sirah/record */
-  var bgmAudio = null, bgmMode = null, bgmTimer = null, bgmStep = 0, bgmWanted = false;
+  var bgmAudio = null, bgmMode = null, bgmTimer = null, bgmStep = 0, bgmWanted = false, bgmGen = 0;
   var SFX_FILES = {pop:"/audio/sfx/pop.mp3",success:"/audio/sfx/success.mp3",
     wrong:"/audio/sfx/wrong.mp3",celebration:"/audio/sfx/celebration.mp3",
     meow:"/audio/sfx/meow.mp3"};
@@ -2681,7 +2786,7 @@ var soundManager = (function(){
     }
   };
   function playSfx(name){
-    if(!enabled) return;
+    if(!enabled || blocked()) return; /* efek tidak menimpa bacaan/rekaman */
     var url = SFX_FILES[name];
     if(url && !mp3Missing[url]){
       fetch(url,{method:"HEAD",cache:"force-cache"}).then(function(r){
@@ -2714,17 +2819,19 @@ var soundManager = (function(){
     if(bgmMode==="synth" && bgmTimer) return;
     var url = "/audio/sfx/bgm-soft.mp3";
     if(mp3Missing[url]){ startBgmSynth(); return; }
+    var gen = ++bgmGen;
     fetch(url,{method:"HEAD",cache:"force-cache"}).then(function(r){
       if(!r.ok) throw new Error("bgm tidak ada");
-      if(!enabled || !bgmWanted || blocked()) return;
+      if(gen!==bgmGen || !enabled || !bgmWanted || blocked()) return;
       if(!bgmAudio){ bgmAudio = new Audio(url); bgmAudio.loop = true; }
       bgmAudio.volume = 0.15;
       bgmMode = "mp3";
       var pr = bgmAudio.play();
-      if(pr && pr.catch) pr.catch(function(){ bgmMode = null; startBgmSynth(); });
-    }).catch(function(){ mp3Missing[url] = true; startBgmSynth(); });
+      if(pr && pr.catch) pr.catch(function(){ if(gen===bgmGen && !blocked()){ bgmMode = null; startBgmSynth(); } });
+    }).catch(function(){ mp3Missing[url] = true; if(gen===bgmGen && !blocked()) startBgmSynth(); });
   }
   function pauseBgm(){
+    bgmGen++; /* batalkan start BGM yang masih menunggu jaringan */
     if(bgmAudio && !bgmAudio.paused) bgmAudio.pause();
     stopBgmSynth();
   }
@@ -2737,8 +2844,8 @@ var soundManager = (function(){
     if(!btn) return;
     btn.innerHTML = iconSvg(enabled ? "volume2" : "volumeX");
     btn.setAttribute("aria-pressed",enabled ? "true" : "false");
-    btn.setAttribute("aria-label",enabled ? "Matikan musik dan suara" : "Nyalakan musik dan suara");
-    btn.title = enabled ? "Musik & suara: nyala" : "Musik & suara: mati";
+    btn.setAttribute("aria-label",enabled ? "Matikan musik latar dan efek suara" : "Nyalakan musik latar dan efek suara");
+    btn.title = enabled ? "Musik latar & efek: nyala (suara belajar tetap bunyi)" : "Musik latar & efek: mati (suara belajar tetap bunyi)";
   }
   function setEnabled(on){
     enabled = !!on;
@@ -2767,13 +2874,13 @@ soundManager.renderToggle();
 document.getElementById("soundToggle").addEventListener("click",function(){
   var on = soundManager.toggle();
   if(on) soundManager.playPop();
-  toast(on ? "🎵 Musik & suara nyala lembut" : "🔇 Musik & suara mati");
+  toast(on ? "🎵 Musik latar & efek nyala lembut" : "🔇 Musik latar & efek mati — suara belajar tetap bunyi");
 });
 /* Pop lembut untuk klik tombol/tab/kartu (yang punya bunyi sendiri dikecualikan) */
 document.addEventListener("click",function(e){
   var el = e.target.closest ? e.target.closest("button,a,.node,.sirah-card,.surah,.letter") : null;
   if(!el || el.disabled) return;
-  if(el.id==="soundToggle" || el.id==="backTop") return;
+  if(el.id==="soundToggle" || el.id==="backTop" || el.id==="fabMenuToggle") return;
   if(el.closest(".quiz-opt,.opt,.puzzle-card,.iqro-word,[data-mascot]")) return;
   soundManager.playPop();
 });
@@ -2907,7 +3014,7 @@ async function callAi(endpoint,body){
   if(!r.ok){
     if(r.status===401){ localStorage.removeItem("kawanngaji_session"); if(window.openAuthModal) window.openAuthModal(); }
     if(r.status===402 && typeof openCreditModal==="function") openCreditModal();
-    throw aiMakeError(r.status,data.error||("Fitur AI gagal ("+r.status+"), token tidak terpotong."));
+    throw aiMakeError(r.status,data.error||("Fitur AI gagal ("+r.status+"), Kredit AI tidak berkurang."));
   }
   return data.result;
 }
@@ -3076,6 +3183,7 @@ function aiIsFallback(e){ return e && (e.status===503 || e.status===404); }
         renderHeaderProfile();
         window.ngajiPurchases = Array.isArray(j.purchases) ? j.purchases : [];
         if(j.history && window.applyServerHistory) window.applyServerHistory(j.history);
+        if(j.progress && window.applyServerProgress) window.applyServerProgress(j.progress);
         if(typeof renderPurchaseHistory==="function") renderPurchaseHistory();
         if(typeof refreshCreditModal==="function") refreshCreditModal();
       }).catch(function(){
@@ -3323,7 +3431,7 @@ function openRefreshModal(){
         toast("🌙 Cerita AI baru siap dibaca!");
       }catch(e){
         status.textContent = aiIsFallback(e)
-          ? "Pilihanmu: "+choice+". Backend AI belum siap di preview ini, jadi belum ada cerita baru dibuat dan tidak ada Token/Kredit AI yang terpotong. Saat aktif: masuk akun orang tua, saldo minimal 2 kredit, cerita baru tersimpan di Cerita AI Koleksiku."
+          ? "Pilihanmu: "+choice+". Cerita baru buatan AI belum tersambung, jadi belum ada cerita baru dibuat dan Kredit AI tidak berkurang. Nanti Ayah/Bunda masuk akun, saldo minimal 2 kredit, cerita baru tersimpan di Cerita AI Koleksiku."
           : e.message;
       }finally{ buttons.forEach(function(x){ x.disabled=false; }); }
     });
@@ -3470,7 +3578,7 @@ function openSirah(id,startPara){
     + '<button class="btn violet voice-btn" type="button" id="sirahPlayBtn" title="Suara Indonesia bawaan HP/browser">'+iconSvg("play")+'<span>Gratis · Dengar Cerita</span></button>'
     + '<button class="btn voice-btn voice-natural" type="button" data-natural-voice="cerita Sirah" data-natural-token="1" title="Suara Natural AI segera hadir">✨ Segera hadir</button></div>'
     + '<button class="btn ghost small voice-btn" type="button" id="sirahStopBtn">'+iconSvg("x")+'<span>Berhenti</span></button></div>'
-    + '<p class="voice-note">Gratis = suara bawaan HP. Natural AI (1 Token/cerita) belum aktif, token tidak terpotong.</p>'
+    + '<p class="voice-note">Gratis = suara bawaan HP. Suara Natural AI segera hadir.</p>'
     + '<div class="sirah-seg"><span class="seg-label">Kecepatan:</span>'
     + '<button type="button" data-rate="0.85"'+(sirahRate===0.85?' class="active"':'')+'>0.85x Tenang</button>'
     + '<button type="button" data-rate="1"'+(sirahRate===1?' class="active"':'')+'>1.0x Normal</button></div>'
@@ -3573,9 +3681,9 @@ window.addEventListener("beforeunload",function(){ if("speechSynthesis" in windo
 
 /* ---------- Tahap 7A+7B: Fitur AI terhubung /api/ai/* ----------
    Backend siap -> hasil AI asli + token dipotong server bila berhasil.
-   Backend belum siap -> fallback contoh lokal, token tidak terpotong. */
+   Backend belum siap -> fallback contoh lokal, Kredit AI tidak berkurang. */
 function ai7NotActive(endpoint, token){
-  return "Backend AI belum siap di preview ini ("+endpoint+"), jadi "+token+" Token/Kredit AI tidak terpotong.";
+  return "Fitur AI ini belum tersambung, jadi Kredit AI tidak berkurang.";
 }
 
 /* --- 7A: Renew Soal (contoh latihan lokal 5 soal) --- */
@@ -3689,7 +3797,7 @@ async function doDoa(d,btn){
     toast("🤲 Doa dari Ustaz AI siap! 1 Token terpotong.");
   }catch(e){
     renderDoa(d.id);
-    if(aiIsFallback(e)) toast("Backend AI belum siap, ini contoh doa lokal. Token tidak terpotong.");
+    if(aiIsFallback(e)) toast("Backend AI belum siap, ini contoh doa lokal. Kredit AI tidak berkurang.");
     else toast(e.message);
   }finally{ setBtnLoading(btn,false); }
 }
@@ -3754,8 +3862,11 @@ function showUstazAnswer(text){
   document.getElementById("ustazSpeak").addEventListener("click", function(){
     if(!("speechSynthesis" in window)){ toast("Browser ini belum bisa bersuara 🙏"); return; }
     if(typeof stopSirahAudio==="function") stopSirahAudio();
+    soundManager.duck("speech");
     speechSynthesis.cancel();
     var u = new SpeechSynthesisUtterance(ustazLastAnswer);
+    u.onend = function(){ soundManager.unduck("speech"); };
+    u.onerror = function(){ soundManager.unduck("speech"); };
     u.lang = "id-ID"; u.rate = 0.95;
     var v = (typeof indonesianVoice==="function") ? indonesianVoice() : null;
     if(v) u.voice = v;
@@ -3788,9 +3899,10 @@ document.getElementById("recordBtn").addEventListener("click", function(){
   var status = document.getElementById("recordStatus");
   if(mediaRecorder && mediaRecorder.state==="recording"){ mediaRecorder.stop(); return; }
   if(!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia || typeof MediaRecorder==="undefined"){
-    status.textContent = "Browser ini belum mendukung rekaman suara. Coba buka di Safari/Chrome terbaru ya. Token tidak terpotong.";
+    status.textContent = "Browser ini belum mendukung rekaman suara. Coba buka di Safari/Chrome terbaru ya. Kredit AI tidak berkurang.";
     return;
   }
+  soundManager.duck("record");
   navigator.mediaDevices.getUserMedia({audio:true}).then(function(stream){
     recordStream = stream; recordChunks = []; recordSeconds = 0;
     mediaRecorder = new MediaRecorder(stream);
@@ -3824,7 +3936,6 @@ document.getElementById("recordBtn").addEventListener("click", function(){
           +(aiIsFallback(e) ? ai7NotActive("/api/ai/evaluate-recitation",t.token)+" Rekaman tidak diunggah dan belum dinilai AI." : e.message);
       }
     };
-    soundManager.duck("record");
     mediaRecorder.start();
     setRecordUi(true);
     status.textContent = "Merekam… bacakan pelan-pelan, maks 20 detik.";
@@ -3836,7 +3947,7 @@ document.getElementById("recordBtn").addEventListener("click", function(){
   }).catch(function(){
     soundManager.unduck("record");
     stopRecordTracks(); setRecordUi(false);
-    status.textContent = "Izin mikrofon belum diberikan. Ketuk Izinkan/Allow saat browser bertanya, lalu coba lagi. Token tidak terpotong.";
+    status.textContent = "Izin mikrofon belum diberikan. Ketuk Izinkan/Allow saat browser bertanya, lalu coba lagi. Kredit AI tidak berkurang.";
   });
 });
 
@@ -4036,9 +4147,25 @@ function refreshCreditModal(){
       ? "Sebentar ya, Kode Top-up Unikmu sedang dimuat."
       : "Masuk akun orang tua dulu untuk melihat Kode Top-up Unikmu.";
   document.getElementById("saweriaDonate").href = SAWERIA_URL;
-  document.getElementById("saweriaPay").href = SAWERIA_URL;
+  var pay = document.getElementById("saweriaPay");
+  var canPay = !!(logged && code);
+  document.querySelectorAll("#creditPacks .credit-pack").forEach(function(b){ b.disabled = !canPay; });
+  if(canPay){
+    pay.href = SAWERIA_URL;
+    pay.textContent = "💛 Bayar / Top-up di Saweria";
+    pay.classList.remove("disabled");
+    pay.removeAttribute("aria-disabled");
+    pay.removeAttribute("tabindex");
+  }else{
+    pay.removeAttribute("href");
+    pay.textContent = logged ? "⏳ Kode top-up sedang dimuat…" : "🔒 Masuk dulu untuk top-up";
+    pay.classList.add("disabled");
+    pay.setAttribute("aria-disabled","true");
+    pay.setAttribute("tabindex","-1");
+  }
 }
 function openCreditModal(){
+  showCreditTab("topup");
   refreshCreditModal();
   if(window.refreshNgajiBalance) window.refreshNgajiBalance();
   document.getElementById("creditModal").classList.add("open");
@@ -4087,6 +4214,26 @@ function maybeAutoDonatePopup(){
     },1200);
   }catch(e){}
 }
+/* Satu tombol bulat melayang: klik membuka Donasi + Tanya Ustaz, klik lagi menutup */
+(function initFabMenu(){
+  var menu = document.getElementById("fabMenu");
+  var toggle = document.getElementById("fabMenuToggle");
+  function setOpen(open){
+    menu.classList.toggle("open", !!open);
+    toggle.setAttribute("aria-expanded", open ? "true" : "false");
+    toggle.setAttribute("aria-label", open ? "Tutup menu Donasi dan Tanya Ustaz" : "Buka menu Donasi dan Tanya Ustaz");
+  }
+  toggle.addEventListener("click", function(){ setOpen(!menu.classList.contains("open")); });
+  menu.querySelectorAll(".fab-option").forEach(function(b){
+    b.addEventListener("click", function(){ setOpen(false); });
+  });
+  document.addEventListener("click", function(e){
+    if(menu.classList.contains("open") && !menu.contains(e.target)) setOpen(false);
+  });
+  document.addEventListener("keydown", function(e){
+    if(e.key==="Escape") setOpen(false);
+  });
+})();
 (function initDonate(){
   document.getElementById("donateClose").innerHTML = iconSvg("x");
   document.getElementById("donateFab").addEventListener("click", openDonateModal);
@@ -4120,6 +4267,58 @@ function maybeAutoDonatePopup(){
   document.getElementById("creditLogin").addEventListener("click", function(){
     closeCreditModal();
     if(window.openAuthModal) window.openAuthModal();
+  });
+})();
+</script>
+<script>
+/* PWA: pasang KawanNgaji ke layar utama/desktop */
+(function(){
+  if("serviceWorker" in navigator){
+    window.addEventListener("load",function(){
+      navigator.serviceWorker.register("/sw.js").catch(function(){});
+    });
+  }
+  var banner=document.getElementById("installBanner");
+  var btn=document.getElementById("installBtn");
+  var hint=document.getElementById("installHint");
+  var deferred=null;
+  function installed(){
+    return window.matchMedia("(display-mode: standalone)").matches ||
+      window.navigator.standalone===true;
+  }
+  function dismissed(){
+    try{ return Date.now()-Number(localStorage.getItem("kawanngaji_install_dismissed")||0) < 14*24*60*60*1000; }
+    catch(e){ return false; }
+  }
+  function show(){ if(!installed() && !dismissed()) banner.hidden=false; }
+  function hide(){ banner.hidden=true; }
+  if(installed()){ hide(); return; }
+  window.addEventListener("beforeinstallprompt",function(e){
+    e.preventDefault();
+    deferred=e;
+    btn.hidden=false;
+    show();
+  });
+  window.addEventListener("appinstalled",function(){ deferred=null; hide(); });
+  var ua=navigator.userAgent||"";
+  var isIos=/iphone|ipad|ipod/i.test(ua);
+  var isSafari=/safari/i.test(ua) && !/crios|fxios|edgios/i.test(ua);
+  if(isIos && isSafari){
+    btn.hidden=true;
+    hint.textContent="Di iPhone/iPad: ketuk tombol Bagikan (Share) di Safari, lalu pilih \u201CTambah ke Layar Utama\u201D.";
+    show();
+  }
+  btn.addEventListener("click",function(){
+    if(!deferred) return;
+    deferred.prompt();
+    deferred.userChoice.then(function(choice){
+      if(choice && choice.outcome==="accepted") hide();
+      deferred=null;
+    }).catch(function(){ deferred=null; });
+  });
+  document.getElementById("installClose").addEventListener("click",function(){
+    try{ localStorage.setItem("kawanngaji_install_dismissed",String(Date.now())); }catch(e){}
+    hide();
   });
 })();
 </script>

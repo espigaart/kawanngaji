@@ -1,0 +1,17 @@
+{
+  "name": "KawanNgaji — Belajar Ngaji Anak",
+  "short_name": "KawanNgaji",
+  "description": "Belajar ngaji anak 4-10 tahun: Iqro 1-6, hafalan Juz Amma murottal qari asli, Sirah, dan dibantu AI.",
+  "lang": "id",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "theme_color": "#2DD4BF",
+  "background_color": "#FFFDF7",
+  "icons": [
+    { "src": "/icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
