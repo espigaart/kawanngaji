@@ -23,7 +23,8 @@
   body{margin:0;font-family:"Nunito",system-ui,-apple-system,"Segoe UI",Roboto,"Scheherazade New",serif;background:linear-gradient(180deg,var(--sky-soft),#FFF7E6);color:var(--ink-dark);padding-bottom:calc(96px + env(safe-area-inset-bottom));transition:padding .2s}
   body.focus-mode{padding-bottom:24px}
   h1,h2,h3,.btn,.node b,.world,.pill{font-family:"Fredoka","Nunito",sans-serif}
-  .arabic,.font-arabic{font-family:"Scheherazade New","Amiri",serif;font-weight:700;direction:rtl;unicode-bidi:isolate}
+  .arabic,.font-arabic{font-family:"Scheherazade New","Amiri",serif;font-weight:700;direction:rtl;unicode-bidi:isolate;line-height:1.95;padding-top:.06em;padding-bottom:.1em}
+  select,option{font-family:"Nunito","Scheherazade New",sans-serif}
   /* Top bar status */
   header{position:sticky;top:0;z-index:20;background:rgba(255,253,247,.94);backdrop-filter:blur(8px);border-bottom:2px solid #F1E9D2}
   .header-in{max-width:448px;margin:0 auto;padding:calc(14px + env(safe-area-inset-top)) 14px 8px;display:flex;align-items:center;gap:10px}
@@ -113,16 +114,42 @@
   .letters{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
   .letter{appearance:none;border:2px solid #F1F5F9;border-bottom:4px solid #E2E8F0;cursor:pointer;font:inherit;background:#fff;border-radius:18px;padding:8px 2px 7px;box-shadow:var(--clay-shadow);display:flex;flex-direction:column;align-items:center;gap:1px;transition:transform .1s;min-height:76px}
   .letter:active{transform:translateY(2px);border-bottom-width:2px}
-  .letter .glyph{font-size:36px;line-height:1.5}
+  .letter .glyph{font-size:36px;line-height:1.9;padding:.05em 0 .12em}
   .letter .name{font-size:12px;font-weight:800;color:var(--ink-muted)}
   .letter .done{font-size:11px;height:14px;color:var(--honey-gold)}
   .letter.active{border-color:var(--mint-primary);border-bottom-color:var(--mint-shadow);background:#F0FDF9}
   .detail{margin-top:14px;text-align:center;background:#F0FDF9;border:2px solid #CCFBF1;border-radius:24px;padding:16px;box-shadow:var(--clay-shadow)}
-  .detail .big{font-size:92px;line-height:1.7}
+  .detail .big{font-size:92px;line-height:1.85;padding:.04em 0 .1em}
   .detail h3{margin:2px 0;font-size:22px;font-weight:600}
   .detail p{margin:0 0 14px;color:#0F766E;font-weight:800;font-size:14px}
   .row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
   .note{font-size:12.5px;color:var(--ink-muted);font-weight:700;text-align:center;margin-top:10px}
+  /* Iqro 1-6 per baris */
+  .iqro-books{margin-top:18px;background:#FFFBEB;border:2px solid #FDE68A;border-bottom:5px solid var(--honey-gold);border-radius:26px;padding:16px;box-shadow:var(--clay-shadow)}
+  .iqro-books-head h3{margin:0 0 3px;font-size:20px}.iqro-books-head p{margin:0 0 12px;color:var(--ink-muted);font-weight:700;font-size:13.5px;line-height:1.45}
+  .iqro-tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+  .iqro-tab{appearance:none;cursor:pointer;font:inherit;font-family:"Fredoka",sans-serif;font-weight:600;min-height:48px;border-radius:15px;background:#fff;color:var(--ink-dark);border:2px solid #F1E9D2;border-bottom:4px solid #E7DCC0;padding:8px 4px}
+  .iqro-tab.active{background:var(--mint-primary);border-color:var(--mint-primary);border-bottom-color:var(--mint-shadow);color:#fff}
+  .iqro-tab.locked{opacity:.62}
+  .iqro-parent{display:flex;align-items:center;gap:8px;font-weight:800;font-size:13.5px;color:#92400E;margin:12px 2px}
+  .iqro-parent input{width:22px;height:22px;accent-color:var(--mint-shadow)}
+  .iqro-book-info{background:#fff;border:2px solid #F1F5F9;border-radius:18px;padding:12px 14px;display:grid;gap:6px}
+  .iqro-book-info b{font-family:"Fredoka",sans-serif;font-size:17px}.iqro-book-info span,.iqro-book-info small{color:var(--ink-muted);font-weight:700;line-height:1.4}
+  .iqro-page-head{margin:14px 2px 10px}.iqro-page-head b{display:block;font-family:"Fredoka",sans-serif;font-size:17px}.iqro-page-head span{color:var(--ink-muted);font-weight:700;font-size:13px;line-height:1.45}
+  .iqro-line{background:#fff;border:2px solid #F1F5F9;border-bottom:4px solid #E2E8F0;border-radius:20px;padding:10px;margin-bottom:10px;scroll-margin-top:calc(150px + env(safe-area-inset-top))}
+  .iqro-line.current{border-color:var(--mint-primary);border-bottom-color:var(--mint-shadow);background:#F0FDF9}
+  .iqro-line-label{font-family:"Fredoka",sans-serif;font-weight:600;font-size:13px;color:var(--mint-shadow);margin:0 2px 6px}
+  .iqro-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(118px,1fr));gap:9px;direction:rtl}
+  .iqro-word{appearance:none;cursor:pointer;font:inherit;background:var(--cream-bg);color:var(--ink-dark);border:2px solid #F1E9D2;border-bottom:4px solid #E7DCC0;border-radius:17px;padding:8px 6px 10px;min-height:104px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;direction:ltr}
+  .iqro-word:active{transform:translateY(2px);border-bottom-width:2px}
+  .iqro-word .arabic{font-size:34px;line-height:2;padding:.08em 0 .14em;text-align:center}
+  .iqro-word .latin{font-size:12.5px;font-weight:800;color:var(--mint-shadow);line-height:1.35;text-align:center}
+  .iqro-word .check{font-size:11.5px;font-weight:800;color:var(--ink-muted)}
+  .iqro-word.done{background:#ECFDF5;border-color:var(--mint-primary);border-bottom-color:var(--mint-shadow)}
+  .iqro-word.done .check{color:#B45309}
+  .iqro-page-nav{justify-content:space-between;margin-top:12px}.iqro-page-nav .btn{flex:1}
+  .iqro-page-nav .btn:disabled{opacity:.45;cursor:default}
+  @media(max-width:400px){.iqro-row{grid-template-columns:repeat(auto-fit,minmax(104px,1fr))}.iqro-word .arabic{font-size:30px}.iqro-books{padding:13px}}
   /* Tracing */
   .trace-wrap{position:relative;background:#fff;border:3px dashed #DDD6FE;border-radius:24px;overflow:hidden;touch-action:none;box-shadow:var(--clay-shadow)}
   .trace-guide{position:absolute;inset:0;display:flex;align-items:flex-start;justify-content:center;padding-top:2px;font-size:178px;line-height:1.28;color:rgba(167,139,250,.18);pointer-events:none;user-select:none}
@@ -141,7 +168,7 @@
   .options{display:grid;grid-template-columns:1fr 1fr;gap:12px;max-width:380px;margin:0 auto}
   .opt{appearance:none;border:2px solid #F1E9D2;border-bottom:5px solid #E7DCC0;background:#fff;cursor:pointer;font:inherit;border-radius:20px;padding:10px 4px 8px;box-shadow:var(--clay-shadow);display:flex;flex-direction:column;align-items:center;gap:2px;transition:transform .1s;min-height:104px}
   .opt:active{transform:translateY(3px);border-bottom-width:2px}
-  .opt .glyph{font-size:52px;line-height:1.5}
+  .opt .glyph{font-size:52px;line-height:1.9;padding:.04em 0 .1em}
   .opt .name{font-size:13px;font-weight:800;color:var(--ink-muted)}
   .opt.correct{border-color:var(--mint-primary);border-bottom-color:var(--mint-shadow);background:#F0FDF9;animation:bounce-soft .5s}
   .opt.wrong{border-color:#FDBA74;border-bottom-color:#FB923C;background:#FFF7ED;animation:shake .35s}
@@ -154,7 +181,7 @@
   .surah .info{flex:1;min-width:0}
   .surah .info b{display:block;font-size:16px}
   .surah .info small{color:var(--ink-muted);font-weight:700;font-size:12.5px}
-  .surah .ar{font-size:28px;line-height:1.8;color:#334155}
+  .surah .ar{font-size:28px;line-height:1.95;padding:.06em 0 .12em;color:#334155}
   .play{appearance:none;cursor:pointer;width:48px;height:48px;flex:none;border-radius:50%;background:var(--peach-soft);color:#881337;font-size:19px;border:0;border-bottom:4px solid #FB7185}
   .play:active{transform:translateY(3px);border-bottom-width:1px}
 
@@ -516,7 +543,8 @@
       </div>
       <p class="voice-note">Gratis = suara bawaan HP (bisa terdengar robotik). Natural AI belum aktif di preview ini, jadi token tidak terpotong.</p>
     </div>
-    <p class="note">Ketuk kartu huruf juga memakai suara Gratis bawaan HP/browser. Kalau belum bunyi, naikkan volume dan coba lagi ya.</p>
+    <div class="iqro-books" id="iqroBooks" aria-label="Latihan Iqro 1 sampai 6 per baris"></div>
+    <p class="note">Audio Iqro memakai MP3 ustaz/qari lokal bila tersedia, lalu otomatis memakai suara Gratis bawaan HP/browser bila file belum ada. Ayat pendek Iqro 5–6 memakai murottal qari asli.</p>
   </section>
 
   <!-- TRACING -->
@@ -1055,6 +1083,7 @@ function makeVoicePair(freeLabel,freeClass,onFree,kind,token){
   return pair;
 }
 function speakArabic(text,repeat,onProgress){
+  if(typeof stopIqroAudio==="function") stopIqroAudio();
   if(typeof stopMurottal==="function") stopMurottal();
   var gen = ++arabicSpeechGen;
   resetRepeatButtons();
@@ -1083,6 +1112,7 @@ function speakArabic(text,repeat,onProgress){
   }
 }
 function speakSequence(texts){
+  if(typeof stopIqroAudio==="function") stopIqroAudio();
   if(typeof stopMurottal==="function") stopMurottal();
   arabicSpeechGen++;
   resetRepeatButtons();
@@ -1148,7 +1178,7 @@ function selectLetter(i,speak){
   document.getElementById("syllableVoiceLabel").textContent = "Bunyi “"+L.read+"”";
   setTraceLetter(i,false);
   if(speak){
-    speakArabic(L.f);
+    playIqroAudio(L.slug,L.f);
     recordActivity("iqro",L.nodeId,"Iqro 1 · "+L.nodeTitle,"Huruf "+L.name,i);
     if(!heard[i]){
       heard[i] = true; store.set("heard",heard);
@@ -1161,8 +1191,8 @@ function selectLetter(i,speak){
     }
   }
 }
-document.getElementById("speakSyllable").addEventListener("click",function(){ speakArabic(LETTERS[current].f); });
-document.getElementById("speakName").addEventListener("click",function(){ speakArabic(LETTERS[current].ar); });
+document.getElementById("speakSyllable").addEventListener("click",function(){ playIqroAudio(LETTERS[current].slug,LETTERS[current].f); });
+document.getElementById("speakName").addEventListener("click",function(){ playIqroAudio(LETTERS[current].slug+"-name",LETTERS[current].ar); });
 document.getElementById("toTrace").addEventListener("click",function(){
   document.getElementById("tulis").scrollIntoView({behavior:"smooth"});
 });
@@ -1252,7 +1282,7 @@ COLORS.forEach(function(col,i){
 document.getElementById("clearTrace").addEventListener("click",clearCanvas);
 document.getElementById("doneTrace").addEventListener("click",function(){
   if(!hasDrawn){ toast("Jiplak dulu hurufnya ya ✏️"); return; }
-  speakArabic(LETTERS[traceIdx].f);
+  playIqroAudio(LETTERS[traceIdx].slug,LETTERS[traceIdx].f);
   recordActivity("iqro","trace","Latihan Menulis","Huruf "+LETTERS[traceIdx].name+" selesai ditulis ⭐",traceIdx);
   addStars(2);
   clearCanvas();
@@ -1292,7 +1322,7 @@ function newQuestion(speak){
   document.getElementById("gameFeedback").textContent = "";
   document.getElementById("gameNext").hidden = true;
   document.getElementById("gameRound").textContent = gameRound;
-  if(speak) setTimeout(function(){ speakArabic(LETTERS[gameAnswer].f); }, 350);
+  if(speak) setTimeout(function(){ playIqroAudio(LETTERS[gameAnswer].slug,LETTERS[gameAnswer].f); }, 350);
 }
 function answerGame(i,btn){
   if(gameLocked) return;
@@ -1303,7 +1333,7 @@ function answerGame(i,btn){
     document.getElementById("gameRight").textContent = gameRight;
     document.getElementById("gameFeedback").textContent = PRAISE[Math.floor(Math.random()*PRAISE.length)];
     document.getElementById("gameNext").hidden = false;
-    speakArabic(LETTERS[gameAnswer].f);
+    playIqroAudio(LETTERS[gameAnswer].slug,LETTERS[gameAnswer].f);
     beep();
     addStars(3);
     if(gameRight>=3) markNodeDone(gameNodeId,0);
@@ -1311,14 +1341,347 @@ function answerGame(i,btn){
     btn.classList.add("wrong");
     document.getElementById("gameFeedback").textContent = "Yuk coba lagi pelan-pelan! 🔊";
     setTimeout(function(){ btn.classList.remove("wrong"); }, 450);
-    speakArabic(LETTERS[gameAnswer].f);
+    playIqroAudio(LETTERS[gameAnswer].slug,LETTERS[gameAnswer].f);
   }
 }
-document.getElementById("gamePlay").addEventListener("click",function(){ speakArabic(LETTERS[gameAnswer].f); });
+document.getElementById("gamePlay").addEventListener("click",function(){ playIqroAudio(LETTERS[gameAnswer].slug,LETTERS[gameAnswer].f); });
 document.getElementById("gameNext").addEventListener("click",function(){
   gameRound++;
   newQuestion(true);
 });
+
+
+/* ---------- Iqro 1–6: latihan per baris ---------- */
+var LETTER_SLUGS = ["alif","ba","ta","tsa","jim","ha","kha","dal","dzal","ra","zay","sin","syin","shod","dhod","tho","zho","ain","ghoin","fa","qof","kaf","lam","mim","nun","wawu","ha-besar","ya"];
+LETTERS.forEach(function(L,i){ L.slug = LETTER_SLUGS[i] || ""; });
+function iqroWord(ar,latin,slug){ return {ar:ar,latin:latin||"",slug:slug||""}; }
+function iqroVerse(ar,latin,surah,ayat){ return {ar:ar,latin:latin||"",slug:"",surah:surah,ayat:ayat}; }
+function letterRow(start,count){
+  var row = [];
+  for(var i=start;i<Math.min(start+count,LETTERS.length);i++)
+    row.push(iqroWord(LETTERS[i].f,LETTERS[i].read,LETTERS[i].slug));
+  return row;
+}
+var IQRO_BOOKS = [
+ {jilid:1,title:"Huruf Hijaiyah Fathah",desc:"28 huruf berharakat fathah, lalu kombinasi huruf terpisah.",pages:[
+   {title:"Huruf 1–14",note:"Baca dari kanan ke kiri. Ketuk kotak untuk dengar bunyinya.",rows:[letterRow(0,4),letterRow(4,4),letterRow(8,3),letterRow(11,3)]},
+   {title:"Huruf 15–28",note:"Pelan-pelan saja, yang penting bunyinya jelas.",rows:[letterRow(14,4),letterRow(18,4),letterRow(22,3),letterRow(25,3)]},
+   {title:"Tahap 1 · Dua Huruf Terpisah",note:"Baca dua bunyi berurutan tanpa disambung.",rows:[
+     [iqroWord("بَ تَ","Ba Ta"),iqroWord("ثَ جَ","Tsa Ja"),iqroWord("حَ خَ","Ha' Kha"),iqroWord("دَ ذَ","Da Dza")],
+     [iqroWord("رَ زَ","Ra Za"),iqroWord("سَ شَ","Sa Sya"),iqroWord("صَ ضَ","Sho Dho"),iqroWord("طَ ظَ","Tho Zho")],
+     [iqroWord("عَ غَ","'A Gho"),iqroWord("فَ قَ","Fa Qo"),iqroWord("كَ لَ","Ka La"),iqroWord("مَ نَ","Ma Na")]]},
+   {title:"Tahap 2 · Tiga Huruf Terpisah",note:"Tiga bunyi berurutan, tetap terpisah dan jelas.",rows:[
+     [iqroWord("بَ تَ ثَ","Ba Ta Tsa"),iqroWord("جَ حَ خَ","Ja Ha' Kha"),iqroWord("دَ ذَ رَ","Da Dza Ra")],
+     [iqroWord("زَ سَ شَ","Za Sa Sya"),iqroWord("صَ ضَ طَ","Sho Dho Tho"),iqroWord("ظَ عَ غَ","Zho 'A Gho")],
+     [iqroWord("فَ قَ كَ","Fa Qo Ka"),iqroWord("لَ مَ نَ","La Ma Na"),iqroWord("وَ هَ يَ","Wa Ha Ya")]]},
+   {title:"Tahap 3 · Campuran Acak",note:"Uji ingatan: baca tanpa urutan huruf.",rows:[
+     [iqroWord("مَ بَ سَ","Ma Ba Sa"),iqroWord("قَ لَ دَ","Qo La Da"),iqroWord("نَ رَ جَ","Na Ra Ja")],
+     [iqroWord("خَ تَ عَ","Kha Ta 'A"),iqroWord("فَ يَ كَ","Fa Ya Ka"),iqroWord("شَ حَ طَ","Sya Ha' Tho")],
+     [iqroWord("وَ زَ صَ","Wa Za Sho"),iqroWord("هَ غَ ثَ","Ha Gho Tsa"),iqroWord("ضَ ذَ ظَ","Dho Dza Zho")]]}
+ ]},
+ {jilid:2,title:"Huruf Sambung & Mad Asli",desc:"Bentuk huruf di awal, tengah, akhir dan bacaan panjang dua ketukan.",pages:[
+   {title:"Huruf Sambung di Awal",note:"Huruf di awal kata bentuknya menyambung ke huruf sesudahnya.",rows:[
+     [iqroWord("بَـ","Ba-"),iqroWord("تَـ","Ta-"),iqroWord("جَـ","Ja-"),iqroWord("سَـ","Sa-")],
+     [iqroWord("كَـ","Ka-"),iqroWord("لَـ","La-"),iqroWord("مَـ","Ma-"),iqroWord("نَـ","Na-")],
+     [iqroWord("بَتَ","Ba-ta"),iqroWord("جَلَ","Ja-la"),iqroWord("سَكَ","Sa-ka"),iqroWord("نَصَ","Na-sho")]]},
+   {title:"Huruf Sambung di Tengah",note:"Huruf tengah menyambung dari kanan dan ke kiri.",rows:[
+     [iqroWord("ـبَـ","-ba-"),iqroWord("ـتَـ","-ta-"),iqroWord("ـجَـ","-ja-"),iqroWord("ـسَـ","-sa-")],
+     [iqroWord("كَتَبَ","Ka-ta-ba"),iqroWord("جَلَسَ","Ja-la-sa"),iqroWord("نَصَرَ","Na-sho-ro"),iqroWord("فَتَحَ","Fa-ta-ha")],
+     [iqroWord("عَلَمَ","'A-la-ma"),iqroWord("حَسَنَ","Ha-sa-na"),iqroWord("سَلِمَ","Sa-li-ma"),iqroWord("قَرَأَ","Qo-ro-a")]]},
+   {title:"Huruf Sambung di Akhir",note:"Huruf akhir menyambung dari huruf sebelumnya.",rows:[
+     [iqroWord("ـبَ","-ba"),iqroWord("ـتَ","-ta"),iqroWord("ـمَ","-ma"),iqroWord("ـنَ","-na")],
+     [iqroWord("كَتَبَ","Ka-ta-ba"),iqroWord("ذَهَبَ","Dza-ha-ba"),iqroWord("رَجَعَ","Ro-ja-'a"),iqroWord("سَمِعَ","Sa-mi-'a")],
+     [iqroWord("خَلَقَ","Kho-la-qo"),iqroWord("عَبَدَ","'A-ba-da"),iqroWord("حَمِدَ","Ha-mi-da"),iqroWord("شَهِدَ","Sya-hi-da")]]},
+   {title:"Mad Asli Fathah + Alif",note:"Fathah bertemu alif dibaca panjang dua ketukan.",rows:[
+     [iqroWord("بَا","Baa"),iqroWord("تَا","Taa"),iqroWord("جَا","Jaa"),iqroWord("سَا","Saa")],
+     [iqroWord("قَالَ","Qoo-la"),iqroWord("كَانَ","Kaa-na"),iqroWord("بَابَ","Baa-ba"),iqroWord("نَامَ","Naa-ma")],
+     [iqroWord("سَارَ","Saa-ro"),iqroWord("قَامَ","Qoo-ma"),iqroWord("مَاتَ","Maa-ta"),iqroWord("تَابَ","Taa-ba")]]}
+ ]},
+ {jilid:3,title:"Kasrah, Dhammah & Mad",desc:"Bunyi i dan u, campuran a-i-u, serta mad kasrah dan dhammah.",pages:[
+   {title:"Kasrah · Bunyi I",note:"Garis miring di bawah huruf dibaca i pendek.",rows:[
+     [iqroWord("بِ","Bi"),iqroWord("تِ","Ti"),iqroWord("جِ","Ji"),iqroWord("سِ","Si")],
+     [iqroWord("كِتَابَ","Ki-taa-ba"),iqroWord("سَلِمَ","Sa-li-ma"),iqroWord("حَسِبَ","Ha-si-ba"),iqroWord("عَلِمَ","'A-li-ma")],
+     [iqroWord("بِسْمِ","Bis-mi"),iqroWord("مِنْ","Min"),iqroWord("فِي","Fii"),iqroWord("إِلَى","I-laa")]]},
+   {title:"Dhammah · Bunyi U",note:"Tanda seperti wawu kecil di atas huruf dibaca u pendek.",rows:[
+     [iqroWord("بُ","Bu"),iqroWord("تُ","Tu"),iqroWord("جُ","Ju"),iqroWord("سُ","Su")],
+     [iqroWord("كُتُبَ","Ku-tu-ba"),iqroWord("رُسُلَ","Ru-su-la"),iqroWord("حُسِنَ","Hu-si-na"),iqroWord("عُلِمَ","'U-li-ma")],
+     [iqroWord("هُوَ","Hu-wa"),iqroWord("لَهُ","La-hu"),iqroWord("بِهِ","Bi-hi"),iqroWord("مَعَهُ","Ma-'a-hu")]]},
+   {title:"Campuran A–I–U",note:"Perhatikan tanda harakatnya sebelum membaca.",rows:[
+     [iqroWord("بَ بِ بُ","Ba Bi Bu"),iqroWord("تَ تِ تُ","Ta Ti Tu"),iqroWord("مَ مِ مُ","Ma Mi Mu")],
+     [iqroWord("كَتَبَ","Ka-ta-ba"),iqroWord("كُتِبَ","Ku-ti-ba"),iqroWord("عَلِمَ","'A-li-ma"),iqroWord("عُلِمَ","'U-li-ma")],
+     [iqroWord("سَمِعَ","Sa-mi-'a"),iqroWord("حُشِرَ","Hu-syi-ro"),iqroWord("نُصِرَ","Nu-shi-ro"),iqroWord("فُتِحَ","Fu-ti-ha")]]},
+   {title:"Mad Kasrah & Dhammah",note:"Kasrah + ya dan dhammah + wawu dibaca panjang dua ketukan.",rows:[
+     [iqroWord("بِي","Bii"),iqroWord("تِي","Tii"),iqroWord("بُو","Buu"),iqroWord("تُو","Tuu")],
+     [iqroWord("كَرِيْمُ","Ka-rii-mu"),iqroWord("عَلِيْمُ","'A-lii-mu"),iqroWord("رَحِيْمُ","Ro-hii-mu"),iqroWord("سَمِيْعُ","Sa-mii-'u")],
+     [iqroWord("يَقُوْلُ","Ya-quu-lu"),iqroWord("نُوْرُ","Nuu-ru"),iqroWord("قُلُوْبُ","Qu-luu-bu"),iqroWord("رَسُوْلُ","Ro-suu-lu")]]}
+ ]},
+ {jilid:4,title:"Tanwin, Sukun & Qalqalah",desc:"Bunyi an-in-un, huruf mati, dan pantulan qalqalah.",pages:[
+   {title:"Tanwin · An, In, Un",note:"Harakat ganda di akhir kata menghasilkan bunyi n.",rows:[
+     [iqroWord("بً بٍ بٌ","Ban Bin Bun"),iqroWord("تً تٍ تُ","Tan Tin Tun"),iqroWord("مً مٍ مُ","Man Min Mun")],
+     [iqroWord("كِتَابٌ","Ki-taa-bun"),iqroWord("عَلِيمٌ","'A-lii-mun"),iqroWord("رَحِيمٌ","Ro-hii-mun"),iqroWord("سَلَامٌ","Sa-laa-mun")],
+     [iqroWord("نُورٌ","Nuu-run"),iqroWord("هُدًى","Hu-dan"),iqroWord("قَلْبٍ","Qol-bin"),iqroWord("رَجُلٍ","Ro-ju-lin")]]},
+   {title:"Sukun · Huruf Mati",note:"Tanda lingkaran kecil berarti huruf dibaca mati.",rows:[
+     [iqroWord("بْ","B (mati)"),iqroWord("مْ","M (mati)"),iqroWord("نْ","N (mati)"),iqroWord("لْ","L (mati)")],
+     [iqroWord("مِنْ","Min"),iqroWord("عَنْ","'An"),iqroWord("لَمْ","Lam"),iqroWord("قُلْ","Qul")],
+     [iqroWord("بِسْمِ","Bis-mi"),iqroWord("الْحَمْدُ","Al-ham-du"),iqroWord("يَعْلَمُ","Ya'-la-mu"),iqroWord("يَنْصُرُ","Yan-shu-ru")]]},
+   {title:"Qalqalah · Bunyi Memantul",note:"Huruf ق ط ب ج د memantul bila sukun atau berhenti.",rows:[
+     [iqroWord("قْ","Q (pantul)"),iqroWord("طْ","Th (pantul)"),iqroWord("بْ","B (pantul)"),iqroWord("جْ","J (pantul)"),iqroWord("دْ","D (pantul)")],
+     [iqroWord("أَحَدْ","A-had"),iqroWord("يَلِدْ","Ya-lid"),iqroWord("قَدْ","Qod"),iqroWord("لَقَدْ","La-qod")],
+     [iqroWord("يَقْطَعُ","Yaq-tho-'u"),iqroWord("يَجْعَلُ","Yaj-'a-lu"),iqroWord("يَبْعَثُ","Yab-'a-tsu"),iqroWord("يَدْخُلُ","Yad-khu-lu")]]},
+   {title:"Latihan Tanwin & Sukun",note:"Gabungan kata bertanwin dan bersukun.",rows:[
+     [iqroWord("كِتَابًا","Ki-taa-ban"),iqroWord("نُورًا","Nuu-ran"),iqroWord("سَلَامًا","Sa-laa-man"),iqroWord("هُدًى","Hu-dan")],
+     [iqroWord("مِنْ قَبْلُ","Min qob-lu"),iqroWord("عَنْ سَبِيلٍ","'An sa-bii-lin"),iqroWord("لَمْ يَلِدْ","Lam ya-lid"),iqroWord("قُلْ هُوَ","Qul hu-wa")],
+     [iqroVerse("قُلْ هُوَ اللّٰهُ أَحَدٌ","Qul huwallaahu ahad",112,1),iqroVerse("اللّٰهُ الصَّمَدُ","Allaahush-shomad",112,2),iqroVerse("لَمْ يَلِدْ وَلَمْ يُولَدْ","Lam yalid wa lam yuulad",112,3)]]}
+ ]},
+ {jilid:5,title:"Waqaf, Tasydid & Tajwid Dasar",desc:"Berhenti, dengung, idzhar, idgham, dan mim mati.",pages:[
+   {title:"Tanda Waqaf · Berhenti",note:"Tanda waqaf membantu tahu tempat berhenti saat membaca.",rows:[
+     [iqroWord("ۖ","Waqaf (jeda)"),iqroWord("ۗ","Waqaf (berhenti)"),iqroWord("ۘ","Waqaf lazim"),iqroWord("ۙ","Jangan berhenti")],
+     [iqroVerse("الْحَمْدُ لِلّٰهِ رَبِّ الْعَالَمِينَ","Alhamdu lillaahi robbil 'aalamiin",1,2),iqroVerse("الرَّحْمٰنِ الرَّحِيمِ","Ar-rohmaanir-rohiim",1,3)],
+     [iqroVerse("مَالِكِ يَوْمِ الدِّينِ","Maaliki yaumid-diin",1,4),iqroVerse("إِيَّاكَ نَعْبُدُ وَإِيَّاكَ نَسْتَعِينُ","Iyyaaka na'budu wa iyyaaka nasta'iin",1,5)]]},
+   {title:"Tasydid",note:"Tanda seperti w kecil berarti huruf ditekan/digandakan.",rows:[
+     [iqroWord("بَّ","Bba"),iqroWord("تَّ","Tta"),iqroWord("مَّ","Mma"),iqroWord("نَّ","Nna")],
+     [iqroWord("رَبِّ","Rob-bi"),iqroWord("إِنَّ","In-na"),iqroWord("ثُمَّ","Tsum-ma"),iqroWord("حَقَّ","Haq-qo")],
+     [iqroWord("مُحَمَّدٌ","Mu-ham-ma-dun"),iqroWord("يُصَلِّي","Yu-shol-lii"),iqroWord("عَلَّمَ","'Al-la-ma"),iqroWord("سَلَّمَ","Sal-la-ma")]]},
+   {title:"Ghunnah · Dengung",note:"Nun dan mim bertasydid didengungkan dua ketukan.",rows:[
+     [iqroWord("إِنَّ","In-na"),iqroWord("أَنَّ","An-na"),iqroWord("ثُمَّ","Tsum-ma"),iqroWord("عَمَّ","'Am-ma")],
+     [iqroVerse("مِنَ الْجِنَّةِ وَالنَّاسِ","Minal jinnati wan-naas",114,6),iqroVerse("عَمَّ يَتَسَاءَلُونَ","'Amma yatasaa-aluun",78,1)],
+     [iqroWord("النَّاسِ","An-naa-si"),iqroWord("الْجَنَّةِ","Al-jan-na-ti"),iqroWord("أُمَّةٌ","Um-ma-tun"),iqroWord("سُنَّةٌ","Sun-na-tun")]]},
+   {title:"Idzhar, Idgham & Mim Mati",note:"Idzhar jelas, idgham lebur, mim mati dibaca jelas/dengung sesuai huruf berikutnya.",rows:[
+     [iqroWord("مِنْ هَادٍ","Min haa-din (idzhar)"),iqroWord("مِنْ عِلْمٍ","Min 'il-min (idzhar)"),iqroWord("مَنْ يَعْمَلْ","May ya'-mal (idgham)")],
+     [iqroWord("مِنْ رَبِّهِمْ","Mir-rob-bi-him (idgham)"),iqroWord("لَهُمْ فِيهَا","La-hum fii-haa (mim mati)"),iqroWord("هُمْ بِهِ","Hum bi-hi (ikhfa syafawi)")],
+     [iqroVerse("مِنْ شَرِّ مَا خَلَقَ","Min syarri maa kholaq",113,2),iqroVerse("مِنْ شَرِّ الْوَسْوَاسِ الْخَنَّاسِ","Min syarril waswaasil khonnaas",114,4)]]}
+ ]},
+ {jilid:6,title:"Iqlab, Ikhfa & Ayat Pendek",desc:"Hukum nun mati lanjutan, waqaf lanjutan, dan membaca potongan ayat.",pages:[
+   {title:"Iqlab",note:"Nun mati/tanwin bertemu ba berubah menjadi bunyi mim samar.",rows:[
+     [iqroWord("مِنْ بَعْدِ","Mim-ba'-di"),iqroWord("سَمِيعٌ بَصِيرٌ","Sa-mii-um-ba-shii-run"),iqroWord("عَلِيمٌ بِذَاتِ","'A-lii-mum-bi-dzaa-ti")],
+     [iqroVerse("مِنْ بَعْدِ مَا جَاءَهُمُ الْعِلْمُ","Mim-ba'di maa jaa-ahumul 'ilmu",2,145),iqroWord("أَنْبِئْهُمْ","Am-bi'-hum")],
+     [iqroWord("مِنْ بَيْنِ","Mim-bai-ni"),iqroWord("خَبِيرٌ بَصِيرٌ","Kho-bii-rum-ba-shii-run"),iqroWord("لَطِيفٌ بِعِبَادِهِ","La-thii-fum-bi-'i-baa-di-hi")]]},
+   {title:"Ikhfa",note:"Nun mati/tanwin dibaca samar disertai dengung.",rows:[
+     [iqroWord("مِنْ قَبْلُ","Ming-qob-lu"),iqroWord("مِنْ شَرِّ","Min-syar-ri"),iqroWord("عَنْ صَلَاتِهِمْ","'Ang-sho-laa-ti-him")],
+     [iqroVerse("مِنْ شَرِّ الْوَسْوَاسِ الْخَنَّاسِ","Min syarril waswaasil khonnaas",114,4),iqroVerse("الَّذِي يُوَسْوِسُ فِي صُدُورِ النَّاسِ","Alladzii yuwaswisu fii shuduurin-naas",114,5)],
+     [iqroWord("أَنْفُسَكُمْ","Ang-fu-sa-kum"),iqroWord("مِنْ دُونِ","Min-duu-ni"),iqroWord("كُنْتُمْ","Kung-tum"),iqroWord("عِنْدَ","'Ing-da")]]},
+   {title:"Waqaf Lanjutan",note:"Kenali tanda berhenti agar napas dan makna tetap terjaga.",rows:[
+     [iqroWord("ۚ","Boleh berhenti"),iqroWord("ۖ","Berhenti lebih utama"),iqroWord("ۗ","Terus lebih utama"),iqroWord("∴ ∴","Berhenti di salah satu")],
+     [iqroVerse("إِنَّا أَعْطَيْنَاكَ الْكَوْثَرَ","Innaa a'thoinaakal kautsar",108,1),iqroVerse("فَصَلِّ لِرَبِّكَ وَانْحَرْ","Fasholli li-rob-bika wan-har",108,2)],
+     [iqroVerse("إِنَّ شَانِئَكَ هُوَ الْأَبْتَرُ","Inna syaani-aka huwal abtar",108,3),iqroVerse("إِذَا جَاءَ نَصْرُ اللّٰهِ وَالْفَتْحُ","Idzaa jaa-a nashrullaahi wal-fath",110,1)]]},
+   {title:"Potongan Ayat Pendek 1",note:"Ketuk ayat untuk dengar murottal qari asli, lalu tirukan.",rows:[
+     [iqroVerse("قُلْ هُوَ اللّٰهُ أَحَدٌ","Qul huwallaahu ahad",112,1),iqroVerse("اللّٰهُ الصَّمَدُ","Allaahush-shomad",112,2)],
+     [iqroVerse("لَمْ يَلِدْ وَلَمْ يُولَدْ","Lam yalid wa lam yuulad",112,3),iqroVerse("وَلَمْ يَكُنْ لَهُ كُفُوًا أَحَدٌ","Wa lam yakul lahuu kufuwan ahad",112,4)],
+     [iqroVerse("إِنَّا أَعْطَيْنَاكَ الْكَوْثَرَ","Innaa a'thoinaakal kautsar",108,1),iqroVerse("فَصَلِّ لِرَبِّكَ وَانْحَرْ","Fasholli li-rob-bika wan-har",108,2)]]},
+   {title:"Potongan Ayat Pendek 2",note:"Baca perlahan, perhatikan panjang pendek dan tempat berhenti.",rows:[
+     [iqroVerse("وَالْعَصْرِ","Wal-'ashr",103,1),iqroVerse("إِنَّ الْإِنْسَانَ لَفِي خُسْرٍ","Innal insaana lafii khusr",103,2)],
+     [iqroVerse("إِلَّا الَّذِينَ آمَنُوا وَعَمِلُوا الصَّالِحَاتِ","Illalladziina aamanuu wa 'amilush-shoolihaat",103,3),iqroVerse("قُلْ أَعُوذُ بِرَبِّ النَّاسِ","Qul a'uudzu bi-robbin-naas",114,1)],
+     [iqroVerse("مَلِكِ النَّاسِ","Malikin-naas",114,2),iqroVerse("إِلٰهِ النَّاسِ","Ilaahin-naas",114,3)]]}
+ ]}
+];
+/*PURE-IQRO-START*/
+function iqroAudioUrl(slug){
+  slug = String(slug||"").toLowerCase().replace(/[^a-z0-9-]/g,"");
+  return slug ? "/audio/hijaiyah/"+slug+".mp3" : "";
+}
+function iqroStepIndex(page,row){ return Math.max(0,Number(page)||0)*100 + Math.max(0,Number(row)||0); }
+function iqroStepParts(step){
+  step = Math.max(0,Number(step)||0);
+  return {page:Math.floor(step/100),row:step%100};
+}
+function iqroBookStats(book,done){
+  var total = 0, finished = 0;
+  (book.pages||[]).forEach(function(page,pi){
+    (page.rows||[]).forEach(function(row,ri){
+      row.forEach(function(_,ci){
+        total++;
+        if(done && done[book.jilid+"-"+pi+"-"+ri+"-"+ci]) finished++;
+      });
+    });
+  });
+  return {done:finished,total:total,pct:total ? Math.round(finished/total*100) : 0};
+}
+/*PURE-IQRO-END*/
+var iqroDone = store.get("iqroLineDone",{});
+var iqroPageDone = store.get("iqroPageDone",{});
+var iqroParentMode = !!store.get("iqroParentMode",false);
+var iqroState = {jilid:1,page:0,row:0};
+var iqroAudio = null;
+var iqroAudioMissing = {};
+var iqroAudioGen = 0;
+function stopIqroAudio(){
+  iqroAudioGen++;
+  if(iqroAudio){ iqroAudio.pause(); iqroAudio.removeAttribute("src"); iqroAudio.load(); }
+}
+function playIqroAudio(slug,fallbackArabicText){
+  var url = iqroAudioUrl(slug);
+  var gen = ++iqroAudioGen;
+  if(typeof stopMurottal==="function") stopMurottal();
+  if(typeof stopSirahAudio==="function") stopSirahAudio();
+  if(!url || iqroAudioMissing[url]){
+    speakArabic(fallbackArabicText);
+    return Promise.resolve("tts");
+  }
+  return fetch(url,{method:"HEAD",cache:"force-cache"}).then(function(r){
+    if(gen!==iqroAudioGen) return "cancelled";
+    if(!r.ok) throw new Error("mp3 tidak ada");
+    if("speechSynthesis" in window) speechSynthesis.cancel();
+    if(!iqroAudio) iqroAudio = new Audio();
+    iqroAudio.src = url;
+    return iqroAudio.play().then(function(){ return "mp3"; });
+  }).catch(function(){
+    if(gen!==iqroAudioGen) return "cancelled";
+    iqroAudioMissing[url] = true;
+    speakArabic(fallbackArabicText);
+    return "tts";
+  });
+}
+function playIqroVerse(item){
+  var cached = store.get("equran_"+item.surah,null);
+  function playFrom(data){
+    var verse = data && data.verses && data.verses[item.ayat-1];
+    var code = (typeof qariCode!=="undefined" && qariCode) ? qariCode : "05";
+    var url = verse && verse.audio && (verse.audio[code] || verse.audio["05"]);
+    if(!url) return false;
+    stopIqroAudio();
+    if(typeof stopMurottal==="function") stopMurottal();
+    if("speechSynthesis" in window) speechSynthesis.cancel();
+    if(!iqroAudio) iqroAudio = new Audio();
+    iqroAudio.src = url;
+    var pr = iqroAudio.play();
+    if(pr && pr.catch) pr.catch(function(){ speakArabic(item.ar); });
+    return true;
+  }
+  if(cached && playFrom(cached)) return Promise.resolve("murottal");
+  return fetch("https://equran.id/api/v2/surat/"+item.surah,{headers:{"Accept":"application/json"}})
+    .then(function(r){ if(!r.ok) throw new Error("EQuran"); return r.json(); })
+    .then(function(j){
+      var data = normalizeEquran(j && j.data);
+      if(data) store.set("equran_"+item.surah,data);
+      if(!playFrom(data)) speakArabic(item.ar);
+      return "murottal";
+    }).catch(function(){ speakArabic(item.ar); return "tts"; });
+}
+function iqroUnlocked(jilid){
+  if(jilid<=1 || iqroParentMode) return true;
+  return iqroBookStats(IQRO_BOOKS[jilid-2],iqroDone).pct >= 60;
+}
+function renderIqroBooks(){
+  var box = document.getElementById("iqroBooks");
+  if(!box) return;
+  var book = IQRO_BOOKS[iqroState.jilid-1];
+  iqroState.page = Math.max(0,Math.min(iqroState.page,book.pages.length-1));
+  var page = book.pages[iqroState.page];
+  var stats = iqroBookStats(book,iqroDone);
+  box.innerHTML = "";
+  var head = document.createElement("div"); head.className = "iqro-books-head";
+  head.innerHTML = "<h3>📚 Latihan Iqro 1–6 per Baris</h3><p>Berurutan dari Jilid 1. Ketuk kotak kata untuk dengar dan tandai selesai.</p>";
+  box.appendChild(head);
+  var tabs = document.createElement("div"); tabs.className = "iqro-tabs"; tabs.setAttribute("role","tablist");
+  IQRO_BOOKS.forEach(function(b){
+    var btn = document.createElement("button"); btn.type = "button";
+    var unlocked = iqroUnlocked(b.jilid);
+    btn.className = "iqro-tab" + (b.jilid===iqroState.jilid ? " active" : "") + (unlocked ? "" : " locked");
+    btn.textContent = (unlocked ? "" : "🔒 ") + "Jilid " + b.jilid;
+    btn.setAttribute("aria-selected",b.jilid===iqroState.jilid ? "true" : "false");
+    btn.addEventListener("click",function(){
+      if(!iqroUnlocked(b.jilid)){
+        toast("Selesaikan minimal 60% Jilid "+(b.jilid-1)+" dulu, atau nyalakan Mode Orang Tua 🌙");
+        return;
+      }
+      openIqroBook(b.jilid,0,0,{record:true});
+    });
+    tabs.appendChild(btn);
+  });
+  box.appendChild(tabs);
+  var parentLabel = document.createElement("label"); parentLabel.className = "iqro-parent";
+  var parentCheck = document.createElement("input"); parentCheck.type = "checkbox"; parentCheck.checked = iqroParentMode;
+  parentCheck.addEventListener("change",function(){
+    iqroParentMode = parentCheck.checked;
+    store.set("iqroParentMode",iqroParentMode);
+    renderIqroBooks();
+    toast(iqroParentMode ? "Mode Orang Tua aktif: semua jilid terbuka 👨‍👩‍👧" : "Mode berurutan aktif 🌱");
+  });
+  parentLabel.appendChild(parentCheck);
+  parentLabel.appendChild(document.createTextNode(" Mode Orang Tua — buka semua jilid"));
+  box.appendChild(parentLabel);
+  var info = document.createElement("div"); info.className = "iqro-book-info";
+  info.innerHTML = "<b>Iqro "+book.jilid+" · "+escHtml(book.title)+"</b><span>"+escHtml(book.desc)+"</span>"
+    + '<div class="history-track"><div class="history-fill" style="width:'+stats.pct+'%"></div></div>'
+    + "<small>"+stats.done+"/"+stats.total+" kotak selesai · "+stats.pct+"%</small>";
+  box.appendChild(info);
+  var pageHead = document.createElement("div"); pageHead.className = "iqro-page-head";
+  pageHead.innerHTML = "<b>Halaman "+(iqroState.page+1)+"/"+book.pages.length+" · "+escHtml(page.title)+"</b><span>"+escHtml(page.note)+"</span>";
+  box.appendChild(pageHead);
+  page.rows.forEach(function(row,ri){
+    var rowBox = document.createElement("div");
+    rowBox.className = "iqro-line" + (ri===iqroState.row ? " current" : "");
+    rowBox.id = "iqro-line-"+ri;
+    var label = document.createElement("div"); label.className = "iqro-line-label";
+    label.textContent = "Baris "+(ri+1);
+    rowBox.appendChild(label);
+    var grid = document.createElement("div"); grid.className = "iqro-row";
+    row.forEach(function(item,ci){
+      var key = book.jilid+"-"+iqroState.page+"-"+ri+"-"+ci;
+      var btn = document.createElement("button"); btn.type = "button";
+      btn.className = "iqro-word" + (iqroDone[key] ? " done" : "");
+      btn.setAttribute("aria-label","Dengar bacaan "+(item.latin||item.ar));
+      btn.innerHTML = '<span class="arabic font-arabic" dir="rtl">'+escHtml(item.ar)+'</span>'
+        + (item.latin ? '<span class="latin">'+escHtml(item.latin)+'</span>' : '')
+        + '<span class="check">'+(iqroDone[key] ? "⭐ Selesai" : "🔊 Dengar")+'</span>';
+      btn.addEventListener("click",function(){
+        iqroState.row = ri;
+        if(item.surah) playIqroVerse(item);
+        else playIqroAudio(item.slug,item.ar);
+        var firstDone = !iqroDone[key];
+        iqroDone[key] = true;
+        store.set("iqroLineDone",iqroDone);
+        recordActivity("iqro","iqro-"+book.jilid,"Iqro "+book.jilid+" · "+page.title,
+          "Halaman "+(iqroState.page+1)+" · Baris "+(ri+1),iqroStepIndex(iqroState.page,ri));
+        renderIqroBooks();
+        renderLearningHistory();
+        var pageKey = book.jilid+"-"+iqroState.page;
+        var pageTotal = page.rows.reduce(function(n,r){ return n+r.length; },0);
+        var pageFinished = 0;
+        page.rows.forEach(function(r,r2){ r.forEach(function(_,c2){
+          if(iqroDone[book.jilid+"-"+iqroState.page+"-"+r2+"-"+c2]) pageFinished++;
+        }); });
+        if(firstDone && pageFinished===pageTotal && !iqroPageDone[pageKey]){
+          iqroPageDone[pageKey] = true;
+          store.set("iqroPageDone",iqroPageDone);
+          addStars(2);
+          toast("🎉 Halaman Iqro "+book.jilid+" selesai! MasyaAllah");
+        }
+      });
+      grid.appendChild(btn);
+    });
+    rowBox.appendChild(grid);
+    box.appendChild(rowBox);
+  });
+  var nav = document.createElement("div"); nav.className = "row iqro-page-nav";
+  var prev = document.createElement("button"); prev.type = "button"; prev.className = "btn ghost small";
+  prev.textContent = "⬅ Halaman Sebelumnya"; prev.disabled = iqroState.page===0;
+  prev.addEventListener("click",function(){ openIqroBook(book.jilid,iqroState.page-1,0,{record:true}); });
+  var next = document.createElement("button"); next.type = "button"; next.className = "btn small";
+  next.textContent = iqroState.page>=book.pages.length-1 ? "Halaman Terakhir ✓" : "Halaman Berikutnya ➜";
+  next.disabled = iqroState.page>=book.pages.length-1;
+  next.addEventListener("click",function(){ openIqroBook(book.jilid,iqroState.page+1,0,{record:true}); });
+  nav.appendChild(prev); nav.appendChild(next); box.appendChild(nav);
+}
+function openIqroBook(jilid,page,row,opts){
+  opts = opts || {};
+  jilid = Math.max(1,Math.min(6,Number(jilid)||1));
+  var book = IQRO_BOOKS[jilid-1];
+  iqroState.jilid = jilid;
+  iqroState.page = Math.max(0,Math.min(Number(page)||0,book.pages.length-1));
+  iqroState.row = Math.max(0,Math.min(Number(row)||0,book.pages[iqroState.page].rows.length-1));
+  renderIqroBooks();
+  if(opts.record){
+    recordActivity("iqro","iqro-"+jilid,"Iqro "+jilid+" · "+book.pages[iqroState.page].title,
+      "Halaman "+(iqroState.page+1)+" · Baris "+(iqroState.row+1),
+      iqroStepIndex(iqroState.page,iqroState.row));
+  }
+  if(opts.scroll){
+    var target = document.getElementById("iqro-line-"+iqroState.row) || document.getElementById("iqroBooks");
+    if(target) target.scrollIntoView({behavior:"smooth",block:"center"});
+  }
+}
+
 
 /* ---------- Lanjutkan Belajar & Riwayat Belajar ----------
    Dicatat tiap anak membuka/menyelesaikan Iqro, Juz Amma, atau Sirah.
@@ -1437,6 +1800,11 @@ function continueLastActivity(){
     openSirah(a.id,Number(a.stepIndex)||0);
     return;
   }
+  if(/^iqro-[1-6]$/.test(String(a.id))){
+    var parts = iqroStepParts(a.stepIndex);
+    openIqroBook(Number(String(a.id).slice(5)),parts.page,parts.row,{record:false,scroll:true});
+    return;
+  }
   if(a.id==="trace"){
     setTraceLetter(Math.min(Number(a.stepIndex)||0,LETTERS.length-1),false);
     scrollToId("tulis");
@@ -1453,9 +1821,11 @@ function continueLastActivity(){
 }
 document.getElementById("continueCard").addEventListener("click",continueLastActivity);
 function historyProgress(){
-  var iqroNodes = [], iqroDone = 0;
-  CURRICULUM.worlds.slice(0,3).forEach(function(w){
-    w.nodes.forEach(function(n){ iqroNodes.push(n); if(nodeDone[n.id]) iqroDone++; });
+  var iqroNodes = [], iqroFinished = 0;
+  IQRO_BOOKS.forEach(function(book){
+    var st = iqroBookStats(book,iqroDone);
+    iqroFinished += st.done;
+    for(var i=0;i<st.total;i++) iqroNodes.push(i);
   });
   var juzSet = {};
   Object.keys(surahDone||{}).forEach(function(k){ if(surahDone[k]) juzSet[k] = true; });
@@ -1467,7 +1837,7 @@ function historyProgress(){
   var sirahTotal = (typeof allSirahStories==="function") ? allSirahStories().length : 3;
   return {
     iqroPct: iqroNodes.length ? Math.round(iqroDone/iqroNodes.length*100) : 0,
-    iqroDone:iqroDone, iqroTotal:iqroNodes.length,
+    iqroDone:iqroFinished, iqroTotal:iqroNodes.length,
     juzDone:Object.keys(juzSet).length, juzTotal:38,
     sirahDone:sirahCount, sirahTotal:sirahTotal
   };
@@ -1938,7 +2308,8 @@ function openNode(world,node){
   }
   if(node.type==="mini_game" && node.game_type==="tajwid_quiz"){ openQuiz(world,node); scrollToId("kuis"); return; }
   if(node.type==="surah_hafalan"){ openSurah(node.surah_id,true); return; }
-  openMateri(world,node); scrollToId("materi");
+  openMateri(world,node);
+  if(!node.lessons) scrollToId("materi");
 }
 function materiShell(world,node,sub){
   document.getElementById("materiTitle").textContent = node.title;
@@ -1953,22 +2324,14 @@ function doneButton(node,label,award){
   b.addEventListener("click",function(){ markNodeDone(node.id,award===undefined?3:award); });
   row.appendChild(b); return row;
 }
+var NODE_TO_IQRO = {"w2-n1":[3,0],"w2-n2":[2,1],"w2-n3":[2,3],"w3-n1":[4,0],"w3-n2":[4,2],"w3-n3":[5,2]};
 function openMateri(world,node){
   var box = materiShell(world,node);
   if(node.lessons){
-    recordActivity("iqro",node.id,node.title,world.subtitle,0);
-    var grid = document.createElement("div"); grid.className="lesson-grid";
-    node.lessons.forEach(function(lesson){
-      var card = document.createElement("div"); card.className="lesson-card";
-      var ar = document.createElement("div"); ar.className="arabic"; ar.setAttribute("dir","rtl"); ar.textContent=lesson.arabic;
-      var latin = document.createElement("div"); latin.className="latin"; latin.textContent=lesson.latin;
-      var p = document.createElement("p"); p.textContent=lesson.explanation;
-      var listen = makeVoicePair("Dengar","sky",function(){ speakArabic(lesson.arabic.replace("→"," ")); },"pelafalan huruf/kata",1);
-      card.appendChild(ar); card.appendChild(latin); card.appendChild(p); card.appendChild(listen);
-      grid.appendChild(card);
-    });
-    box.appendChild(grid);
-    box.appendChild(doneButton(node,"Selesai Belajar ⭐",3));
+    var target = NODE_TO_IQRO[node.id] || [1,0];
+    box.innerHTML = '<div class="lesson-card"><div class="latin">📚 '+escHtml(node.title)+'</div>'
+      + '<p>Materinya sekarang ada di latihan Iqro per baris. Ketuk kotak kata untuk dengar dan tandai selesai.</p></div>';
+    openIqroBook(target[0],target[1],0,{record:true,scroll:true});
     return;
   }
   if(node.type==="ai_checkpoint"){
@@ -3248,7 +3611,8 @@ renderStars();
 renderMap();
 renderLetterGrid();
 selectLetter(1,false);
-openMateri(CURRICULUM.worlds[1],CURRICULUM.worlds[1].nodes[0]);
+renderIqroBooks();
+document.getElementById("materiContent").innerHTML = '<div class="lesson-card"><div class="latin">🌈 Pilih node di Peta</div><p>Materi harakat dan tajwid dibuka sebagai latihan Iqro 1–6 per baris di bagian Iqro.</p></div>';
 openQuiz(CURRICULUM.worlds[1],CURRICULUM.worlds[1].nodes[3]);
 openSurah("al-fatihah",false,{record:false});
 fitCanvas();
