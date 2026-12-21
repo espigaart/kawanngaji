@@ -41,9 +41,10 @@ async function ensureWallet(userId) {
       method: "POST",
       body: JSON.stringify({
         user_id: userId,
-        delta: 5,
+        amount: 5,
         tx_type: "welcome_bonus",
         description: "Bonus 5 kredit AI untuk pengguna baru KawanNgaji",
+        balance_after: 5,
       }),
     }).catch(() => {});
     return created && created[0] ? created[0].balance : 5;
@@ -66,17 +67,20 @@ module.exports = async (req, res) => {
     let purchases = [];
     try {
       const rows = await service(
-        `/rest/v1/ngaji_token_transactions?select=delta,description,external_ref,created_at&user_id=eq.${encodeURIComponent(user.id)}&tx_type=eq.saweria_topup&order=created_at.desc`
+        `/rest/v1/ngaji_token_transactions?select=amount,description,created_at&user_id=eq.${encodeURIComponent(user.id)}&tx_type=eq.saweria_topup&order=created_at.desc`
       );
       const price = { 15: 10000, 45: 25000, 100: 50000 };
-      purchases = (rows || []).map((t) => ({
-        package_name: "Top-up Kredit AI Saweria",
-        tokens: Number(t.delta || 0),
-        amount_idr: price[Number(t.delta)] || null,
-        ref: t.external_ref ? String(t.external_ref).slice(-8) : "",
-        created_at: t.created_at || null,
-        status: "Berhasil",
-      }));
+      purchases = (rows || []).map((t) => {
+        const ref = ((String(t.description || "").match(/\[ref:([^\]]+)\]/) || [null, ""])[1] || "");
+        return {
+          package_name: "Top-up Kredit AI Saweria",
+          tokens: Number(t.amount || 0),
+          amount_idr: price[Number(t.amount)] || null,
+          ref: ref ? ref.slice(-8) : "",
+          created_at: t.created_at || null,
+          status: "Berhasil",
+        };
+      });
     } catch (e) { purchases = []; }
     return json(res, 200, { balance, topup_code: topupCode(user.id), purchases });
   } catch (e) {
