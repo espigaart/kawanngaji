@@ -26,6 +26,35 @@ async function findWalletByCode(code) {
 
 const log = (status, extra) => console.log("[saweria-webhook]", JSON.stringify({ status, ...extra }));
 
+// P0 jualan: pembayaran valid yang tokennya tidak masuk dicatat ke
+// ngaji_topup_unmatched agar admin bisa kredit manual/refund dari web,
+// bukan hilang jadi "ignored" tanpa jejak. Donasi murni (tanpa kode dan
+// nominal bukan paket) tidak dicatat. Tabel belum dibuat -> hanya log,
+// webhook tetap 200 agar Saweria tidak kirim ulang tanpa henti.
+async function recordUnmatched(b, amount, tokens, code, reason) {
+  const txId = String(b.id || b.transaction_id || "") ||
+    "sha256:" + crypto.createHash("sha256")
+      .update([b.version, b.id, b.amount_raw, b.donator_name, b.donator_email]
+        .map(v => String(v == null ? "" : v)).join("") + "|" + String(b.message || ""))
+      .digest("hex").slice(0, 32);
+  try {
+    await service("/rest/v1/ngaji_topup_unmatched", {
+      method: "POST", headers: { Prefer: "resolution=ignore-duplicates,return=minimal" },
+      body: JSON.stringify({
+        saweria_ref: txId, amount_raw: amount, tokens: tokens || 0,
+        code: code || null, message: String(b.message || "").slice(0, 300) || null,
+        donator_name: String(b.donator_name || "").slice(0, 120) || null,
+        donator_email: String(b.donator_email || "").slice(0, 254) || null,
+        reason,
+      }),
+    });
+    log("unmatched_recorded", { amount, code: code || null, reason });
+  } catch (e) {
+    log("unmatched_record_failed", { amount, code: code || null, reason,
+      error: String(e.message || e).slice(0, 200) });
+  }
+}
+
 async function handler(req, res) {
   if (req.method !== "POST") return json(res, 405, { error: "POST saja." });
   const key = env("SAWERIA_STREAM_KEY");
@@ -46,9 +75,20 @@ async function handler(req, res) {
     const amount = Number(b.amount_raw || b.amount || 0);
     const tokens = PACKS[amount] || 0;
     const code = ((String(b.message || "").match(/NGAJI-[A-Z0-9]{6}/i) || [null])[0] || "").toUpperCase();
-    if (!tokens || !code) { log("ignored", { amount, code: code || null }); return json(res, 200, { ok: true, ignored: true }); }
+    if (!tokens || !code) {
+      // Nyangkut yang wajib ditindaklanjuti: nominal paket tapi kode
+      // kosong/salah, atau ada kode tapi nominal bukan paket.
+      if (tokens && !code) await recordUnmatched(b, amount, tokens, code, "kode_kosong");
+      else if (code && !tokens) await recordUnmatched(b, amount, 0, code, "nominal_bukan_paket");
+      log("ignored", { amount, code: code || null });
+      return json(res, 200, { ok: true, ignored: true });
+    }
     const wallet = await findWalletByCode(code);
-    if (!wallet) { log("unmatched", { amount, code }); return json(res, 200, { ok: true, unmatched: true }); }
+    if (!wallet) {
+      await recordUnmatched(b, amount, tokens, code, "kode_tidak_cocok");
+      log("unmatched", { amount, code });
+      return json(res, 200, { ok: true, unmatched: true });
+    }
     // Ref idempoten: id transaksi Saweria; bila payload tidak membawanya,
     // pakai hash msg+message agar kiriman ulang payload sama tetap duplicate.
     const txId = String(b.id || b.transaction_id || "") ||
