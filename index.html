@@ -256,11 +256,12 @@
   .history-item small{color:var(--ink-muted);font-weight:800}
   @media(max-width:400px){.world .tag{display:none}.node{width:158px}.node b{max-width:158px}.verse .arabic{font-size:30px}.lesson-card .arabic{font-size:40px}}
   footer{text-align:center;color:var(--ink-muted);font-size:13px;font-weight:700;padding:8px 16px 20px}
-  /* Bottom nav 5 tab */
+  /* Bottom nav 6 tab */
   nav{position:fixed;left:0;right:0;margin:0 auto;width:100%;max-width:448px;bottom:0;z-index:40;background:rgba(255,255,255,.97);backdrop-filter:blur(8px);border-top:2px solid #F1E9D2;border-radius:24px 24px 0 0;box-shadow:0 -8px 24px -8px rgba(148,163,184,.35);padding-bottom:env(safe-area-inset-bottom);transition:transform .25s}
-  .nav-in{display:grid;grid-template-columns:repeat(5,1fr)}
-  nav a,nav button{text-decoration:none;color:var(--ink-muted);text-align:center;padding:9px 1px 7px;font-size:11px;font-weight:800;display:flex;flex-direction:column;gap:1px;background:none;border:0;cursor:pointer;font-family:"Nunito",sans-serif;min-height:60px;justify-content:center}
+  .nav-in{display:grid;grid-template-columns:repeat(6,minmax(0,1fr))}
+  nav a,nav button{text-decoration:none;color:var(--ink-muted);text-align:center;padding:9px 1px 7px;font-size:11px;font-weight:800;display:flex;flex-direction:column;gap:1px;background:none;border:0;cursor:pointer;font-family:"Nunito",sans-serif;min-height:60px;justify-content:center;min-width:0;white-space:nowrap}
   nav .n-ico{font-size:22px;line-height:1.1}
+  @media(max-width:400px){nav a,nav button{font-size:10.5px}nav .n-ico{font-size:20px}}
   nav a:active,nav button:active{color:var(--mint-shadow)}
   /* Focus bar halaman belajar/game */
   .focus-bar{position:fixed;left:50%;transform:translateX(-50%) translateY(-16px);opacity:0;visibility:hidden;pointer-events:none;width:calc(100% - 24px);max-width:424px;top:calc(128px + env(safe-area-inset-top));z-index:18;background:rgba(255,255,255,.97);border:2px solid #F1F5F9;border-bottom:4px solid #E2E8F0;border-radius:20px;box-shadow:var(--clay-shadow);padding:10px 12px;display:flex;align-items:center;gap:12px;transition:transform .25s,opacity .25s,visibility .25s}
@@ -931,6 +932,7 @@
     <a href="#sirah"><span class="n-ico"><svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9z"/></svg></span>Sirah</a>
     <button type="button" id="navReward"><span class="n-ico">🏆</span>Hadiah</button>
     <button type="button" id="navCredit"><span class="n-ico">✨</span>Kredit</button>
+    <button type="button" data-feedback-open aria-label="Kritik, Saran dan Laporan Bug"><span class="n-ico">💬</span>Masukan</button>
   </div>
 </nav>
 <button class="back-top" type="button" id="backTop" aria-label="Kembali ke atas" title="Kembali ke atas"></button>
