@@ -3179,7 +3179,7 @@ async function callAi(endpoint,body){
   if(!r.ok){
     if(r.status===401){ localStorage.removeItem("kawanngaji_session"); if(window.openAuthModal) window.openAuthModal(); }
     if(r.status===402 && typeof openCreditModal==="function") openCreditModal();
-    throw aiMakeError(r.status,(data.error||("Fitur AI gagal ("+r.status+"), Kredit AI tidak berkurang."))+(data.detail?" ("+String(data.detail).slice(0,160)+")":""));
+    throw aiMakeError(r.status,data.error||"Fitur AI sedang gangguan, kredit AI tidak berkurang. Coba lagi sebentar ya.");
   }
   return data.result;
 }
