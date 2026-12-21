@@ -312,6 +312,12 @@
   .profile-code code{flex:1;display:flex;align-items:center;justify-content:center;background:#FFFBEB;border:2px dashed var(--honey-gold);border-radius:14px;font-size:16px;font-weight:800;letter-spacing:1px;padding:10px 6px}
   .profile-sec{font-family:"Fredoka",sans-serif;font-size:16px;margin:18px 0 8px}
   .profile-note{font-size:13px;color:var(--ink-muted);font-weight:700;line-height:1.55;margin:0 0 10px}
+  .auth-field select,.auth-field textarea{display:block;width:100%;box-sizing:border-box;margin-top:5px;border-radius:16px;border:2px solid #E2E8F0;border-bottom:4px solid #CBD5E1;padding:12px 14px;font:inherit;font-size:16px;color:var(--ink-dark);background:#fff}
+  .auth-field select{min-height:52px}
+  .auth-field textarea{min-height:120px;resize:vertical;line-height:1.55}
+  .feedback-count{text-align:right;font-size:12px;font-weight:800;color:var(--ink-muted);margin:-6px 0 10px}
+  .feedback-open{width:100%;margin-top:14px}
+  footer .feedback-open{width:auto;margin-top:10px}
 
   /* ---------- Sirah Nabi Tahap 6 ---------- */
   body.sirah-reading nav{transform:translateY(110%)}
@@ -803,7 +809,8 @@
   <footer>
     KawanNgaji · teman belajar ngaji anak usia 4–10 tahun 🌙<br>
     Gratis, tanpa iklan, didampingi orang tua.<br>
-    <button class="btn gold footer-credit" type="button" id="footerCredit">✨ Kredit AI &amp; Donasi Saweria</button>
+    <button class="btn gold footer-credit" type="button" id="footerCredit">✨ Kredit AI &amp; Donasi Saweria</button><br>
+    <button class="btn ghost feedback-open" type="button" data-feedback-open>💬 Kritik, Saran &amp; Laporan Bug</button>
   </footer>
 </main>
 
@@ -873,7 +880,41 @@
         <button class="btn ghost" type="button" id="authLogout">Keluar</button>
       </div>
     </div>
+    <button class="btn ghost feedback-open" type="button" data-feedback-open>💬 Kritik, Saran &amp; Laporan Bug</button>
     <p class="auth-msg" id="authMsg" role="status"></p>
+  </div>
+</div>
+
+<!-- KRITIK, SARAN & LAPORAN BUG -->
+<div class="auth-backdrop" id="feedbackBackdrop" role="dialog" aria-modal="true" aria-labelledby="feedbackTitle" style="z-index:80">
+  <div class="auth-sheet">
+    <div class="auth-sheet-head">
+      <div>
+        <h2 id="feedbackTitle">💬 Kritik, Saran &amp; Laporan Bug</h2>
+        <p>Ceritakan yang kurang enak atau yang Ayah/Bunda harapkan. Masukanmu membantu KawanNgaji jadi lebih baik 🌙</p>
+      </div>
+      <button class="auth-close" type="button" id="feedbackClose" aria-label="Tutup"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button>
+    </div>
+    <label class="auth-field">Kategori
+      <select id="feedbackCategory">
+        <option value="saran">💡 Saran</option>
+        <option value="kritik">💬 Kritik</option>
+        <option value="laporan_bug">🐞 Laporan Bug</option>
+        <option value="lainnya">🌙 Lainnya</option>
+      </select>
+    </label>
+    <label class="auth-field">Pesan
+      <textarea id="feedbackMessage" maxlength="1000" placeholder="Contoh: tombol suara di Iqro 2 tidak bunyi di HP saya…"></textarea>
+    </label>
+    <p class="feedback-count"><span id="feedbackCount">0</span>/1000</p>
+    <label class="auth-field">Email (opsional, bila ingin dibalas)
+      <input id="feedbackEmail" type="email" autocomplete="email" inputmode="email" placeholder="email@contoh.com">
+    </label>
+    <input id="feedbackWebsite" type="text" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
+    <div class="auth-actions">
+      <button class="btn ai" type="button" id="feedbackSend">Kirim Masukan</button>
+    </div>
+    <p class="auth-msg" id="feedbackMsg" role="status"></p>
   </div>
 </div>
 
@@ -4505,6 +4546,100 @@ function maybeAutoDonatePopup(){
   document.getElementById("installClose").addEventListener("click",function(){
     try{ localStorage.setItem("kawanngaji_install_dismissed",String(Date.now())); }catch(e){}
     hide();
+  });
+})();
+</script>
+<script>
+/* ---------- Kritik, Saran & Laporan Bug ----------
+   Tamu boleh kirim; bila login, email terisi otomatis dan token sesi
+   dikirim agar server mencatat user_id. Gagal = pesan jujur + bisa
+   coba lagi, isi form tidak hilang. */
+(function(){
+  var backdrop = document.getElementById("feedbackBackdrop");
+  if(!backdrop) return;
+  var msg = document.getElementById("feedbackMsg");
+  var messageEl = document.getElementById("feedbackMessage");
+  var emailEl = document.getElementById("feedbackEmail");
+  var sendBtn = document.getElementById("feedbackSend");
+  function setMsg(t, ok){ msg.textContent = t || ""; msg.style.color = ok ? "#0F766E" : ""; }
+  function sessionEmail(){
+    try{
+      var s = JSON.parse(localStorage.getItem("kawanngaji_session") || "null");
+      return (s && s.user && s.user.email) || "";
+    }catch(e){ return ""; }
+  }
+  function open(){
+    if(!emailEl.value) emailEl.value = sessionEmail();
+    setMsg("");
+    backdrop.classList.add("open");
+    setTimeout(function(){ messageEl.focus(); }, 60);
+  }
+  function close(){ backdrop.classList.remove("open"); }
+  document.querySelectorAll("[data-feedback-open]").forEach(function(btn){
+    btn.addEventListener("click", open);
+  });
+  document.getElementById("feedbackClose").addEventListener("click", close);
+  backdrop.addEventListener("click", function(e){ if(e.target === backdrop) close(); });
+  document.addEventListener("keydown", function(e){
+    if(e.key === "Escape" && backdrop.classList.contains("open")) close();
+  });
+  messageEl.addEventListener("input", function(){
+    document.getElementById("feedbackCount").textContent = messageEl.value.length;
+  });
+  sendBtn.addEventListener("click", function(){
+    var message = messageEl.value.trim();
+    var email = emailEl.value.trim();
+    if(!message){ setMsg("Isi pesannya dulu ya, jangan kosong."); messageEl.focus(); return; }
+    if(message.length > 1000){ setMsg("Pesan maksimal 1000 karakter ya."); return; }
+    if(email && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)){
+      setMsg("Emailnya sepertinya belum benar, periksa lagi ya (atau kosongkan saja).");
+      emailEl.focus(); return;
+    }
+    sendBtn.disabled = true;
+    var orig = sendBtn.textContent;
+    sendBtn.textContent = "Mengirim…";
+    setMsg("");
+    var tokenPromise = window.refreshNgajiSession
+      ? window.refreshNgajiSession().catch(function(){ return null; })
+      : Promise.resolve(null);
+    tokenPromise.then(function(s){
+      var token = (s && s.access_token) || "";
+      if(!token){
+        try{
+          var raw = JSON.parse(localStorage.getItem("kawanngaji_session") || "null");
+          token = (raw && raw.access_token) || "";
+        }catch(e){}
+      }
+      var headers = { "Content-Type": "application/json", "Accept": "application/json" };
+      if(token) headers.Authorization = "Bearer " + token;
+      return fetch("/api/feedback", {
+        method: "POST",
+        headers: headers,
+        body: JSON.stringify({
+          category: document.getElementById("feedbackCategory").value,
+          message: message,
+          email: email,
+          page_url: location.href,
+          website: document.getElementById("feedbackWebsite").value
+        })
+      });
+    }).then(function(r){
+      return r.json().catch(function(){ return {}; }).then(function(j){
+        if(!r.ok) throw new Error(j.error || "Masukan belum terkirim, coba lagi sebentar lagi ya.");
+        return j;
+      });
+    }).then(function(j){
+      messageEl.value = "";
+      document.getElementById("feedbackCount").textContent = "0";
+      setMsg(j.message || "Terima kasih! Masukannya sudah kami terima 🌙", true);
+      if(typeof toast === "function") toast("Masukan terkirim, terima kasih! 🌙");
+      setTimeout(close, 1600);
+    }).catch(function(e){
+      setMsg((e && e.message) || "Masukan belum terkirim, coba lagi sebentar lagi ya.");
+    }).then(function(){
+      sendBtn.disabled = false;
+      sendBtn.textContent = orig;
+    });
   });
 })();
 </script>
