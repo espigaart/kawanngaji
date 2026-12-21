@@ -78,38 +78,126 @@ function cleanHistory(v) {
   });
   return Object.values(byKey).sort((a, b) => b.updatedAt - a.updatedAt).slice(0, 20);
 }
+// Progres visual anak (bintang/streak/kotak Iqro/surat/Sirah) di kolom
+// child_profiles.progress jsonb. Kolom mungkin belum dibuat: semua jalur
+// di bawah jatuh kembali ke perilaku lama (riwayat saja) tanpa error.
+// SQL yang dibutuhkan:
+//   ALTER TABLE public.child_profiles
+//     ADD COLUMN IF NOT EXISTS progress JSONB NOT NULL DEFAULT '{}'::jsonb;
+const PROGRESS_MAPS = ["heard","nodeDone","iqroDone","iqroPageDone","surahDone","puzzleDone","sirahDone"];
+function cleanProgress(v) {
+  if (!v || typeof v !== "object" || Array.isArray(v)) return null;
+  const num = (x) => Math.max(0, Math.min(1000000, Math.floor(Number(x) || 0)));
+  const out = {
+    stars: num(v.stars), coins: num(v.coins),
+    streak: Math.max(1, num(v.streak) || 1), lastVisit: num(v.lastVisit),
+    updatedAt: num(v.updatedAt),
+  };
+  PROGRESS_MAPS.forEach((k) => {
+    out[k] = {};
+    const m = v[k];
+    if (m && typeof m === "object" && !Array.isArray(m)) {
+      Object.keys(m).slice(0, 2000).forEach((key) => {
+        if (m[key]) out[k][String(key).slice(0, 80)] = true;
+      });
+    }
+  });
+  return out;
+}
+function mergeProgress(a, b) {
+  a = cleanProgress(a) || cleanProgress({});
+  b = cleanProgress(b) || cleanProgress({});
+  const out = {
+    stars: Math.max(a.stars, b.stars), coins: Math.max(a.coins, b.coins),
+    streak: a.lastVisit === b.lastVisit ? Math.max(a.streak, b.streak)
+      : (a.lastVisit > b.lastVisit ? a.streak : b.streak),
+    lastVisit: Math.max(a.lastVisit, b.lastVisit),
+    updatedAt: Math.max(a.updatedAt, b.updatedAt),
+  };
+  PROGRESS_MAPS.forEach((k) => { out[k] = Object.assign({}, a[k], b[k]); });
+  return out;
+}
 async function getHistory(userId) {
   try {
     const rows = await service(
-      `/rest/v1/child_profiles?select=last_activity,learning_history&${eq("user_id", userId)}`
+      `/rest/v1/child_profiles?select=last_activity,learning_history,progress&${eq("user_id", userId)}`
     );
     if (!rows || !rows[0]) return null;
     return {
       last_activity: cleanActivity(rows[0].last_activity),
       learning_history: cleanHistory(rows[0].learning_history),
+      progress: cleanProgress(rows[0].progress),
     };
-  } catch (e) { return null; }
+  } catch (e) {
+    // Kolom progress belum ada / tabel belum ada: coba riwayat saja.
+    try {
+      const rows = await service(
+        `/rest/v1/child_profiles?select=last_activity,learning_history&${eq("user_id", userId)}`
+      );
+      if (!rows || !rows[0]) return null;
+      return {
+        last_activity: cleanActivity(rows[0].last_activity),
+        learning_history: cleanHistory(rows[0].learning_history),
+        progress: null,
+      };
+    } catch (e2) { return null; }
+  }
 }
 async function syncHistory(userId, body) {
   const last = cleanActivity(body.last_activity);
   const history = cleanHistory(body.learning_history);
+  const incoming = cleanProgress(body.progress);
+  // Merge dengan yang sudah di server: yang lebih maju menang, progres
+  // dari HP lain tidak tertimpa kiriman yang lebih kecil.
+  const existing = await getHistory(userId);
+  const mergedHistory = cleanHistory(
+    (existing ? existing.learning_history : []).concat(history)
+  );
+  const lastOut = existing && existing.last_activity &&
+    (!last || existing.last_activity.updatedAt > last.updatedAt)
+    ? existing.last_activity : last;
+  const progress = incoming
+    ? mergeProgress(existing ? existing.progress : null, incoming) : null;
+  const payload = { user_id: userId, last_activity: lastOut, learning_history: mergedHistory };
+  if (progress) payload.progress = progress;
   try {
     const rows = await service("/rest/v1/child_profiles?on_conflict=user_id", {
       method: "POST",
       headers: { Prefer: "resolution=merge-duplicates,return=representation" },
-      body: JSON.stringify({ user_id: userId, last_activity: last, learning_history: history }),
+      body: JSON.stringify(payload),
     });
     const row = (rows && rows[0]) || {};
     return {
       synced: true,
       history: {
-        last_activity: cleanActivity(row.last_activity) || last,
+        last_activity: cleanActivity(row.last_activity) || lastOut,
         learning_history: cleanHistory(row.learning_history).length
-          ? cleanHistory(row.learning_history) : history,
+          ? cleanHistory(row.learning_history) : mergedHistory,
       },
+      progress: cleanProgress(row.progress) || progress,
     };
   } catch (e) {
-    return { synced: false, history: null };
+    if (!progress) return { synced: false, history: null, progress: null };
+    // Kolom progress belum dibuat: simpan riwayat saja, jangan gagal total.
+    try {
+      const rows = await service("/rest/v1/child_profiles?on_conflict=user_id", {
+        method: "POST",
+        headers: { Prefer: "resolution=merge-duplicates,return=representation" },
+        body: JSON.stringify({ user_id: userId, last_activity: lastOut, learning_history: mergedHistory }),
+      });
+      const row = (rows && rows[0]) || {};
+      return {
+        synced: true,
+        history: {
+          last_activity: cleanActivity(row.last_activity) || lastOut,
+          learning_history: cleanHistory(row.learning_history).length
+            ? cleanHistory(row.learning_history) : mergedHistory,
+        },
+        progress: null,
+      };
+    } catch (e2) {
+      return { synced: false, history: null, progress: null };
+    }
   }
 }
 
@@ -151,12 +239,16 @@ module.exports = async (req, res) => {
     if (body.action === "update") profile = await updateProfile(user.id, body);
     let history = null;
     let historySynced = null;
+    let progress = null;
     if (body.action === "history" || body.action === "sync") {
       const out = await syncHistory(user.id, body);
       history = out.history;
       historySynced = out.synced;
+      progress = out.progress || null;
     } else {
-      history = await getHistory(user.id);
+      const got = await getHistory(user.id);
+      history = got;
+      progress = got ? got.progress : null;
     }
     const balance = await ensureWallet(user.id);
     // Riwayat pembelian (top-up Saweria saja, bukan bonus/pemakaian).
@@ -190,6 +282,7 @@ module.exports = async (req, res) => {
       },
       history,
       history_synced: historySynced,
+      progress,
     });
   } catch (e) {
     return json(res, 502, { error: "Profil belum bisa dimuat, coba lagi ya.", detail: String(e.message || e) });
