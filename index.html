@@ -263,6 +263,18 @@
   nav .n-ico{font-size:22px;line-height:1.1}
   @media(max-width:400px){nav a,nav button{font-size:10.5px}nav .n-ico{font-size:20px}}
   nav a:active,nav button:active{color:var(--mint-shadow)}
+  nav a.nav-active,nav button.nav-active{color:var(--mint-shadow)}
+  nav a.nav-active .n-ico,nav button.nav-active .n-ico{transform:scale(1.15)}
+  .privacy-body{font-weight:700;line-height:1.65;color:var(--ink-dark);font-size:14.5px}
+  .privacy-body h3{margin:16px 0 4px;font-size:16px}
+  .privacy-body p{margin:4px 0}
+  .consent-box{background:#FFFBEB;border:2px solid #FDE68A;border-bottom:4px solid var(--honey-gold);border-radius:18px;padding:13px 15px;margin:0 0 12px;font-weight:700;line-height:1.6;font-size:14px}
+  .consent-box label{display:flex;gap:10px;align-items:flex-start;cursor:pointer}
+  .consent-box input{width:22px;height:22px;flex:none;margin-top:2px}
+  .admin-tabs{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:6px;background:#fff;border:2px solid #F1E9D2;border-radius:16px;margin:12px 0}
+  .admin-tabs button{padding:9px;border:0;border-radius:12px;background:transparent;color:#64748B;font-weight:800;font-family:Nunito,sans-serif;cursor:pointer}
+  .admin-tabs button.active{background:#0D9488;color:#fff}
+  .topup-email{width:100%;box-sizing:border-box;padding:10px 12px;border:2px solid #F1E9D2;border-radius:12px;font-family:Nunito,sans-serif;font-weight:700;margin:8px 0}
   /* Focus bar halaman belajar/game */
   .focus-bar{position:fixed;left:50%;transform:translateX(-50%) translateY(-16px);opacity:0;visibility:hidden;pointer-events:none;width:calc(100% - 24px);max-width:424px;top:calc(128px + env(safe-area-inset-top));z-index:18;background:rgba(255,255,255,.97);border:2px solid #F1F5F9;border-bottom:4px solid #E2E8F0;border-radius:20px;box-shadow:var(--clay-shadow);padding:10px 12px;display:flex;align-items:center;gap:12px;transition:transform .25s,opacity .25s,visibility .25s}
   body.focus-mode .focus-bar{transform:translateX(-50%) translateY(0);opacity:1;visibility:visible;pointer-events:auto}
@@ -854,6 +866,10 @@
             <div class="setoran-wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
           </div>
         </div>
+        <div class="consent-box" id="setoranConsent" hidden>
+          <label><input type="checkbox" id="setoranConsentCheck">
+          <span>Saya orang tua/wali dan setuju rekaman suara anak dikirim ke AI (Google Gemini) hanya untuk dinilai bacaannya. Rekaman tidak disimpan KawanNgaji. <button type="button" data-privacy-open style="background:none;border:0;color:#0D9488;font-weight:800;cursor:pointer;padding:0;font-family:inherit">Baca privasi</button></span></label>
+        </div>
         <button class="btn ai" type="button" id="recordBtn" style="width:100%"><span class="ai7-rec-dot" id="recDot"></span><span id="recordLabel">Mulai Rekam Setoran</span></button>
         <p class="ai7-status" id="recordStatus" role="status">Mikrofon hanya dipakai saat tombol rekam ditekan.</p>
         <audio class="ai7-audio" id="recordAudio" controls hidden></audio>
@@ -906,7 +922,8 @@
     KawanNgaji · teman belajar ngaji anak usia 4–10 tahun 🌙<br>
     Gratis, tanpa iklan, didampingi orang tua.<br>
     <button class="btn gold footer-credit" type="button" id="footerCredit">✨ Kredit AI &amp; Donasi Saweria</button><br>
-    <button class="btn ghost feedback-open" type="button" data-feedback-open>💬 Kritik, Saran &amp; Laporan Bug</button>
+    <button class="btn ghost feedback-open" type="button" data-feedback-open>💬 Kritik, Saran &amp; Laporan Bug</button><br>
+    <button class="btn ghost feedback-open" type="button" data-privacy-open>🔒 Privasi, Syarat &amp; Refund</button>
   </footer>
 </main>
 
@@ -937,7 +954,9 @@
       </label>
       <div class="auth-actions">
         <button class="btn ai" type="button" id="authSubmit">Masuk</button>
+        <button class="btn ghost" type="button" id="authForgot">Lupa kata sandi? Kirim email reset</button>
       </div>
+      <p style="text-align:center;margin:10px 0 0"><button type="button" data-privacy-open style="background:none;border:0;color:#0D9488;font-weight:800;cursor:pointer;font-family:inherit">🔒 Privasi, Syarat &amp; Refund</button></p>
     </div>
     <div id="profileWrap" hidden>
       <div class="profile-head">
@@ -979,6 +998,32 @@
     </div>
     <button class="btn ghost feedback-open" type="button" data-feedback-open>💬 Kritik, Saran &amp; Laporan Bug</button>
     <p class="auth-msg" id="authMsg" role="status"></p>
+  </div>
+</div>
+
+<!-- PRIVASI, SYARAT & REFUND -->
+<div class="auth-backdrop" id="privacyBackdrop" role="dialog" aria-modal="true" aria-labelledby="privacyTitle" style="z-index:82">
+  <div class="auth-sheet">
+    <div class="auth-sheet-head">
+      <div><h2 id="privacyTitle">🔒 Privasi, Syarat &amp; Refund</h2>
+      <p>Bahasa sederhana untuk Ayah/Bunda.</p></div>
+      <button class="auth-close" type="button" id="privacyClose" aria-label="Tutup"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button>
+    </div>
+    <div class="privacy-body">
+      <h3>🎙️ Suara anak &amp; AI</h3>
+      <p>Setoran suara hanya berjalan bila Ayah/Bunda menyetujui. Rekaman dikirim ke AI Google Gemini hanya untuk menilai bacaan, lalu hasil bintang/tips ditampilkan. KawanNgaji tidak menyimpan rekaman suara anak di server kami. Pertanyaan Tanya Ustaz dan progres belajar juga dikirim ke AI hanya saat Ayah/Bunda memakai fitur AI.</p>
+      <h3>👨‍👩‍👧 Data akun</h3>
+      <p>Email akun orang tua, nama orang tua/anak, progres belajar, saldo dan riwayat token disimpan agar bisa dipakai lagi di HP lain. Kami tidak menjual data dan tidak memasang iklan.</p>
+      <h3>✨ Token Kredit AI</h3>
+      <p>Token tidak hangus dan tidak kedaluwarsa. Token hanya terpotong bila fitur AI berhasil memberi hasil; bila AI gagal, token tidak terpotong atau dikembalikan otomatis.</p>
+      <h3>💛 Top-up &amp; refund</h3>
+      <p>Top-up lewat Saweria: tulis Kode Top-up Unik akun Ayah/Bunda di pesan pembayaran agar token masuk otomatis. Bila sudah bayar tetapi token belum masuk lebih dari 15 menit, kirim lewat menu 💬 Masukan dengan email akun dan bukti pembayaran — kami kreditkan manual, atau uang dikembalikan (refund) bila token tidak bisa masuk. Donasi sukarela tanpa kode tidak menambah token dan tidak bisa di-refund.</p>
+      <h3>📚 Isi belajar</h3>
+      <p>Materi Iqro, tajwid, Juz Amma, dan Sirah untuk pendampingan orang tua. Jawaban AI bisa keliru, jadi tetap dampingi anak dan jadikan guru ngaji sebagai rujukan utama.</p>
+      <h3>💬 Kontak bantuan</h3>
+      <p>Menu 💬 Masukan di bawah (Kritik, Saran &amp; Laporan Bug) adalah jalur bantuan resmi. Sertakan email akun agar kami bisa membalas dan memeriksa token Ayah/Bunda.</p>
+    </div>
+    <div class="auth-actions"><button class="btn ai" type="button" id="privacyOk">Mengerti</button></div>
   </div>
 </div>
 
@@ -1025,8 +1070,19 @@
       </div>
       <button class="auth-close" type="button" id="adminFeedbackClose" aria-label="Tutup"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button>
     </div>
+    <div class="admin-tabs" role="tablist">
+      <button type="button" id="adminTabFeedback" class="active">📥 Masukan</button>
+      <button type="button" id="adminTabTopup">⚠️ Top-up Nyangkut</button>
+    </div>
+    <div id="adminFeedbackPane">
     <p class="admin-fb-summary" id="adminFeedbackSummary">Memuat…</p>
     <div id="adminFeedbackList"></div>
+    </div>
+    <div id="adminTopupPane" hidden>
+      <p class="admin-fb-summary" id="adminTopupSummary">Memuat…</p>
+      <p class="profile-note">SOP: pembeli bayar tapi token tidak masuk → isi email akun pembeli (atau kosongkan untuk pakai kode di pesannya) → Kredit Manual. Pembeli tidak ketemu → Tandai Refund, kembalikan uang via Saweria.</p>
+      <div id="adminTopupList"></div>
+    </div>
     <div class="auth-actions">
       <button class="btn ghost" type="button" id="adminFeedbackRefresh">🔄 Muat Ulang</button>
     </div>
@@ -1075,6 +1131,8 @@
     <label class="ai7-field">Pertanyaan Ayah/Bunda
       <textarea id="ustazQuestion" maxlength="300" placeholder="Contoh: Anak saya susah bedakan ح dan ه, gimana latihnya?"></textarea>
     </label>
+    <p class="ai7-note" id="ustazGuestNote" hidden>🔒 Masuk akun orang tua dulu untuk bertanya ke Ustaz AI.</p>
+    <button class="btn ai" type="button" id="ustazLogin" style="width:100%" hidden>👨‍👩‍👧 Masuk Akun Orang Tua</button>
     <button class="btn ai" type="button" id="ustazSend" style="width:100%">✨ Kirim ke Ustaz AI (1 Token)</button>
     <div class="ustaz-answer" id="ustazAnswer" role="status"></div>
     <div class="ai7-actions">
@@ -1132,8 +1190,8 @@
       <a class="btn gold" id="saweriaPay" href="https://saweria.co/EspigArtStudio" target="_blank" rel="noopener">💛 Bayar / Top-up di Saweria</a>
       <button class="btn ghost" type="button" id="creditLogin">👨‍👩‍👧 Masuk Akun Orang Tua</button>
     </div>
+    <div class="ai7-note credit-note">Penting: tulis <b>Kode Top-up Unik</b> di kolom pesan Saweria saat membayar, supaya token masuk otomatis ke akun Ayah/Bunda. Donasi sukarela tanpa kode tidak menambah token. Token tidak hangus; bayar tapi token belum masuk &gt;15 menit? Hubungi kami lewat menu 💬 Masukan, kami kreditkan manual atau refund.</div>
     </div>
-    <div class="ai7-note credit-note">Penting: tulis <b>Kode Top-up Unik</b> di kolom pesan Saweria saat membayar, supaya token masuk otomatis ke akun Ayah/Bunda. Donasi sukarela tanpa kode tidak menambah token.</div>
   </div>
 </div>
 <div class="toast" id="toast"></div>
@@ -3373,6 +3431,7 @@ function aiIsFallback(e){ return e && (e.status===503 || e.status===404); }
     document.getElementById("authNameField").hidden = m!=="register";
     document.getElementById("authSubmit").textContent = m==="register" ? "Daftar" : "Masuk";
     document.getElementById("authPassword").autocomplete = m==="register" ? "new-password" : "current-password";
+    document.getElementById("authForgot").hidden = m!=="login";
   }
   /* Profil pengguna: nama dari ngaji_profiles (cache lokal per akun agar
      header langsung benar), avatar preset emoji tersimpan lokal per akun. */
@@ -3604,6 +3663,17 @@ function aiIsFallback(e){ return e && (e.status===503 || e.status===404); }
       body:{ email:email, redirect_to: location.origin+"/" } })
       .then(function(){
         setMsg("Email reset terkirim ke "+email+". Buka tautannya untuk membuat kata sandi baru; kata sandi lama tetap berlaku sampai diganti.");
+      }).catch(function(e){ setMsg(e.message); })
+      .then(function(){ btn.disabled = false; });
+  });
+  document.getElementById("authForgot").addEventListener("click", function(){
+    var email = document.getElementById("authEmail").value.trim();
+    if(!email){ setMsg("Isi email akun Ayah/Bunda dulu ya, lalu ketuk Lupa kata sandi."); return; }
+    var btn = this; btn.disabled = true; setMsg("Mengirim email reset…");
+    api("/auth/v1/recover", { method:"POST",
+      body:{ email:email, redirect_to: location.origin+"/" } })
+      .then(function(){
+        setMsg("Bila email itu terdaftar, tautan reset terkirim ke "+email+". Buka tautannya untuk membuat kata sandi baru; token Ayah/Bunda tetap aman di akun yang sama.");
       }).catch(function(e){ setMsg(e.message); })
       .then(function(){ btn.disabled = false; });
   });
@@ -4202,7 +4272,21 @@ function showUstazAnswer(text){
 (function initUstaz(){
   var modal = document.getElementById("ustazModal");
   document.getElementById("ustazClose").innerHTML = iconSvg("x");
-  document.getElementById("ustazFab").addEventListener("click", function(){ modal.classList.add("open"); });
+  function refreshUstazLock(){
+    var logged=false;
+    try{ var ss=JSON.parse(localStorage.getItem("kawanngaji_session")||"null");
+      logged=!!(ss&&ss.access_token&&ss.user); }catch(e){}
+    document.getElementById("ustazQuestion").disabled=!logged;
+    document.getElementById("ustazSend").hidden=!logged;
+    document.getElementById("ustazLogin").hidden=logged;
+    document.getElementById("ustazGuestNote").hidden=logged;
+    document.querySelectorAll("#ustazChips button").forEach(function(b){ b.disabled=!logged; });
+  }
+  document.getElementById("ustazLogin").addEventListener("click", function(){
+    modal.classList.remove("open");
+    if(window.openAuthModal) window.openAuthModal();
+  });
+  document.getElementById("ustazFab").addEventListener("click", function(){ refreshUstazLock(); modal.classList.add("open"); });
   document.getElementById("ustazClose").addEventListener("click", function(){ modal.classList.remove("open"); });
   modal.addEventListener("click", function(e){ if(e.target===modal) modal.classList.remove("open"); });
   var wrap = document.getElementById("ustazChips");
@@ -4424,6 +4508,20 @@ async function blobToWavBase64(blob){
 document.getElementById("recordBtn").addEventListener("click", function(){
   var status = document.getElementById("recordStatus");
   if(mediaRecorder && mediaRecorder.state==="recording"){ mediaRecorder.stop(); return; }
+  /* Persetujuan orang tua sebelum setoran pertama: suara anak ke AI. */
+  var consentBox = document.getElementById("setoranConsent");
+  var consentOk = false;
+  try{ consentOk = localStorage.getItem("kawanngaji_setoran_consent")==="1"; }catch(e){}
+  if(!consentOk){
+    consentBox.hidden = false;
+    if(!document.getElementById("setoranConsentCheck").checked){
+      status.textContent = "Ayah/Bunda, centang persetujuan di atas dulu ya sebelum rekaman pertama dikirim ke AI.";
+      consentBox.scrollIntoView({behavior:"smooth",block:"center"});
+      return;
+    }
+    try{ localStorage.setItem("kawanngaji_setoran_consent","1"); }catch(e){}
+    consentBox.hidden = true;
+  }
   if(!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia || typeof MediaRecorder==="undefined"){
     setSetoranBuddy("encourage");
     status.textContent = "Browser ini belum mendukung rekaman suara. Coba buka di Safari/Chrome terbaru ya. Kredit AI tidak berkurang.";
@@ -5034,10 +5132,93 @@ function maybeAutoDonatePopup(){
       adminMsg.textContent = (e && e.message) || "Daftar masukan belum bisa dimuat.";
     });
   }
+  var adminTab = "feedback";
+  function showAdminTab(name){
+    adminTab = name;
+    document.getElementById("adminTabFeedback").classList.toggle("active", name==="feedback");
+    document.getElementById("adminTabTopup").classList.toggle("active", name==="topup");
+    document.getElementById("adminFeedbackPane").hidden = name!=="feedback";
+    document.getElementById("adminTopupPane").hidden = name!=="topup";
+    if(name==="topup") loadTopupList(); else loadAdminList();
+  }
+  var REASON_LABEL = { kode_kosong:"Kode top-up kosong", kode_tidak_cocok:"Kode tidak cocok",
+    nominal_bukan_paket:"Nominal bukan paket" };
+  function loadTopupList(){
+    var sum = document.getElementById("adminTopupSummary");
+    var list = document.getElementById("adminTopupList");
+    sum.textContent = "Memuat top-up nyangkut…"; adminMsg.textContent = "";
+    return adminApi({ action:"topup_list" }).then(function(j){
+      var items = j.items || [];
+      sum.textContent = j.warning || (items.length
+        ? ("⚠️ " + (j.counts ? j.counts.baru : 0) + " belum ditangani · total " + items.length)
+        : "Tidak ada top-up nyangkut 🎉");
+      list.innerHTML = "";
+      items.forEach(function(it){
+        var card = document.createElement("div");
+        card.className = "admin-fb-item" + (it.status==="baru" ? " is-baru" : "");
+        var top = document.createElement("div"); top.className = "admin-fb-top";
+        var cat = document.createElement("span"); cat.className = "admin-fb-cat";
+        cat.textContent = "Rp" + Number(it.amount_raw||0).toLocaleString("id-ID") +
+          (it.tokens ? " · " + it.tokens + " token" : "");
+        var badge = document.createElement("span");
+        badge.className = "admin-fb-badge b-" + (it.status==="baru" ? "baru" : "selesai");
+        badge.textContent = it.status==="baru" ? "Nyangkut" : it.status;
+        top.appendChild(cat); top.appendChild(badge);
+        var msgEl = document.createElement("p"); msgEl.className = "admin-fb-msg";
+        msgEl.textContent = (REASON_LABEL[it.reason] || it.reason || "") +
+          " · pesan: " + (it.message || "(kosong)");
+        var meta = document.createElement("div"); meta.className = "admin-fb-meta";
+        meta.textContent = (it.donator_name || "-") + " · " + (it.donator_email || "tanpa email") +
+          " · kode " + (it.code || "-") + " · " + fmtWib(it.created_at);
+        card.appendChild(top); card.appendChild(msgEl); card.appendChild(meta);
+        if(it.status === "baru"){
+          var emailIn = document.createElement("input");
+          emailIn.type = "email"; emailIn.className = "topup-email";
+          emailIn.placeholder = "Email akun pembeli (kosongkan bila kode di pesan benar)";
+          emailIn.value = it.donator_email || "";
+          card.appendChild(emailIn);
+          var actions = document.createElement("div"); actions.className = "admin-fb-actions";
+          var credit = document.createElement("button");
+          credit.type = "button"; credit.className = "btn ai"; credit.textContent = "✅ Kredit Manual";
+          credit.addEventListener("click", function(){
+            credit.disabled = true; adminMsg.textContent = "";
+            adminApi({ action:"topup_resolve", id: it.id, mode:"credit",
+              email: emailIn.value.trim(), code: it.code || "" })
+              .then(function(r){
+                adminMsg.textContent = "Token masuk: +" + r.tokens + " (saldo pembeli " + r.balance + ") ✅";
+                return loadTopupList();
+              }).catch(function(e){
+                credit.disabled = false;
+                adminMsg.textContent = (e && e.message) || "Kredit manual gagal.";
+              });
+          });
+          var refund = document.createElement("button");
+          refund.type = "button"; refund.className = "btn ghost"; refund.textContent = "↩️ Tandai Refund";
+          refund.addEventListener("click", function(){
+            refund.disabled = true; adminMsg.textContent = "";
+            adminApi({ action:"topup_resolve", id: it.id, mode:"refund" })
+              .then(function(){ return loadTopupList(); })
+              .catch(function(e){
+                refund.disabled = false;
+                adminMsg.textContent = (e && e.message) || "Gagal menandai refund.";
+              });
+          });
+          actions.appendChild(credit); actions.appendChild(refund);
+          card.appendChild(actions);
+        }
+        list.appendChild(card);
+      });
+    }).catch(function(e){
+      sum.textContent = ""; list.innerHTML = "";
+      adminMsg.textContent = (e && e.message) || "Daftar top-up nyangkut belum bisa dimuat.";
+    });
+  }
   if(adminBtn && adminBackdrop){
+    document.getElementById("adminTabFeedback").addEventListener("click", function(){ showAdminTab("feedback"); });
+    document.getElementById("adminTabTopup").addEventListener("click", function(){ showAdminTab("topup"); });
     adminBtn.addEventListener("click", function(){
       adminBackdrop.classList.add("open");
-      loadAdminList();
+      showAdminTab(adminTab);
     });
     document.getElementById("adminFeedbackClose").addEventListener("click", function(){
       adminBackdrop.classList.remove("open");
@@ -5049,7 +5230,9 @@ function maybeAutoDonatePopup(){
       if(e.key === "Escape" && adminBackdrop.classList.contains("open"))
         adminBackdrop.classList.remove("open");
     });
-    document.getElementById("adminFeedbackRefresh").addEventListener("click", loadAdminList);
+    document.getElementById("adminFeedbackRefresh").addEventListener("click", function(){
+      if(adminTab==="topup") loadTopupList(); else loadAdminList();
+    });
   }
   sendBtn.addEventListener("click", function(){
     var message = messageEl.value.trim();
@@ -5096,6 +5279,48 @@ function maybeAutoDonatePopup(){
       sendBtn.textContent = orig;
     });
   });
+})();
+/* ---------- Privasi/Syarat/Refund + sorotan tab bawah ikut posisi ---------- */
+(function(){
+  var backdrop = document.getElementById("privacyBackdrop");
+  function openPrivacy(){ if(backdrop) backdrop.classList.add("open"); }
+  function closePrivacy(){ if(backdrop) backdrop.classList.remove("open"); }
+  document.querySelectorAll("[data-privacy-open]").forEach(function(b){
+    b.addEventListener("click", openPrivacy);
+  });
+  if(backdrop){
+    document.getElementById("privacyClose").addEventListener("click", closePrivacy);
+    document.getElementById("privacyOk").addEventListener("click", closePrivacy);
+    backdrop.addEventListener("click", function(e){ if(e.target===backdrop) closePrivacy(); });
+    document.addEventListener("keydown", function(e){
+      if(e.key==="Escape") closePrivacy();
+    });
+  }
+  /* Sorotan bottom nav mengikuti bagian yang sedang terlihat. */
+  var navMap = [["peta","#peta"],["hafalan","#hafalan"],["sirah","#sirah"],["ai7Section","#ai7Section"]];
+  var links = {};
+  document.querySelectorAll("nav .nav-in a").forEach(function(a){
+    links[a.getAttribute("href")] = a;
+  });
+  function setActive(id){
+    Object.keys(links).forEach(function(h){
+      links[h].classList.toggle("nav-active", h === "#" + id);
+    });
+  }
+  if("IntersectionObserver" in window){
+    var visible = {};
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){ visible[en.target.id] = en.isIntersecting; });
+      for(var i=navMap.length-1;i>=0;i--){
+        if(visible[navMap[i][0]]){ setActive(navMap[i][0]); return; }
+      }
+    }, { rootMargin:"-30% 0px -55% 0px" });
+    navMap.forEach(function(pair){
+      var el = document.getElementById(pair[0]);
+      if(el) io.observe(el);
+    });
+  }
+  setActive("peta");
 })();
 </script>
 </body>
