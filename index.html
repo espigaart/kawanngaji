@@ -1097,21 +1097,48 @@ function confetti(){
   setTimeout(function(){ box.innerHTML=""; }, 2200);
 }
 
-/* ---------- Suara Arab (Web Speech) ---------- */
+/* ---------- Suara belajar (Web Speech) ----------
+   PENTING: suara belajar (Sirah, Iqro, Arab, Ustaz) SELALU bunyi,
+   tidak terpengaruh toggle musik/SFX di header. Toggle itu hanya
+   mengatur BGM + efek; soundManager.duck() hanya menjeda BGM.
+   Nama indonesianVoice/arabicVoice adalah VARIABEL voice terpilih —
+   jangan buat fungsi dengan nama yang sama, keduanya saling menimpa
+   dan panggilan indonesianVoice() melempar TypeError (suara hilang). */
 var arabicVoice = null;
 var indonesianVoice = null;
+function pickVoiceFromList(voices){
+  var idExact = null, idAny = null, arExact = null, arAny = null;
+  (voices || []).forEach(function(v){
+    var lang = v && v.lang ? String(v.lang).toLowerCase().replace("_","-") : "";
+    if(lang === "id-id" && !idExact) idExact = v;
+    else if((lang.indexOf("id")===0 || lang.indexOf("in")===0) && !idAny) idAny = v;
+    if(lang === "ar-sa" && !arExact) arExact = v;
+    else if(lang.indexOf("ar")===0 && !arAny) arAny = v;
+  });
+  return { indonesian: idExact || idAny, arabic: arExact || arAny };
+}
 function pickVoice(){
   if(!("speechSynthesis" in window)) return;
-  var voices = speechSynthesis.getVoices();
-  for(var i=0;i<voices.length;i++){
-    var lang = voices[i].lang ? voices[i].lang.toLowerCase() : "";
-    if(!arabicVoice && lang.indexOf("ar")===0) arabicVoice = voices[i];
-    if(!indonesianVoice && (lang.indexOf("id")===0 || lang.indexOf("in")===0)) indonesianVoice = voices[i];
-  }
+  var picked = pickVoiceFromList(speechSynthesis.getVoices());
+  /* Selalu refresh: daftar voice sering baru terisi belakangan
+     (onvoiceschanged) atau berubah; pilihan lama bisa basi. */
+  indonesianVoice = picked.indonesian;
+  arabicVoice = picked.arabic;
+}
+function voiceForLang(lang){
+  pickVoice(); /* voice mungkin baru selesai dimuat browser */
+  return String(lang || "").toLowerCase().indexOf("id")===0 ? indonesianVoice : arabicVoice;
+}
+/* Pecah teks panjang per kalimat: utterance sangat panjang bisa
+   berhenti sendiri di sebagian browser (batas ±15 detik). */
+function splitSentences(text){
+  var parts = String(text || "").match(/[^.!?…]+[.!?…]+["'”’)]*\s*|[^.!?…]+$/g) || [];
+  return parts.map(function(s){ return s.trim(); }).filter(Boolean);
 }
 if("speechSynthesis" in window){
   pickVoice();
-  speechSynthesis.onvoiceschanged = pickVoice;
+  if(speechSynthesis.addEventListener) speechSynthesis.addEventListener("voiceschanged",pickVoice);
+  else speechSynthesis.onvoiceschanged = pickVoice;
 }
 var arabicSpeechGen = 0;
 function setRepeatButtonState(btn,active){
@@ -1161,35 +1188,52 @@ function speakTts(text,repeat,onProgress,lang,voice,rate){
     if(onProgress) onProgress(0,repeat || 1);
     return;
   }
-  speechSynthesis.cancel();
+  /* Voice selalu diambil segar; param voice lama hanya dipakai bila
+     benar-benar objek voice (bukan fungsi/sisa nama yang tertimpa). */
+  var chosenVoice = voiceForLang(lang) ||
+    (voice && typeof voice === "object" && voice.lang ? voice : null);
   var times = repeat || 1;
-  for(var i=0;i<times;i++){
-    (function(idx){
-    var u = new SpeechSynthesisUtterance(text);
-    u.lang = lang;
-    if(voice) u.voice = voice;
-    u.rate = rate;
-    u.pitch = 1.05;
-    u.onend = function(){ if(gen===arabicSpeechGen && idx===times-1){ soundManager.unduck("speech"); if(onProgress) onProgress(0,times); } };
-    u.onerror = function(){ if(gen===arabicSpeechGen){ soundManager.unduck("speech"); if(onProgress) onProgress(0,times); } };
-    if(onProgress) u.onstart = function(){ if(gen===arabicSpeechGen) onProgress(idx+1,times); };
-    speechSynthesis.speak(u);
-    })(i);
-  }
+  var wasSpeaking = speechSynthesis.speaking || speechSynthesis.pending;
+  speechSynthesis.cancel();
+  /* Cancel race: speak() persis setelah cancel() kadang dibuang
+     diam-diam oleh browser. Beri jeda sekejap bila tadi ada suara. */
+  setTimeout(function(){
+    if(gen !== arabicSpeechGen) return;
+    for(var i=0;i<times;i++){
+      (function(idx){
+      var u = new SpeechSynthesisUtterance(text);
+      u.lang = lang;
+      if(chosenVoice) u.voice = chosenVoice;
+      u.rate = rate;
+      u.pitch = 1.05;
+      u.onend = function(){ if(gen===arabicSpeechGen && idx===times-1){ soundManager.unduck("speech"); if(onProgress) onProgress(0,times); } };
+      u.onerror = function(e){
+        if(gen!==arabicSpeechGen) return;
+        if(e && (e.error==="canceled" || e.error==="interrupted")) return;
+        soundManager.unduck("speech"); if(onProgress) onProgress(0,times);
+      };
+      if(onProgress) u.onstart = function(){ if(gen===arabicSpeechGen) onProgress(idx+1,times); };
+      speechSynthesis.speak(u);
+      })(i);
+    }
+  }, wasSpeaking ? 70 : 0);
 }
 function speakArabic(text,repeat,onProgress){
   speakTts(text,repeat,onProgress,"ar-SA",arabicVoice,0.65);
 }
 /* Suku kata Iqro dibaca transliterasi Indonesia (شَ = "sya"):
    TTS Arab untuk huruf berharakat tunggal bunyinya tidak natural. */
-function speakIndonesian(text){
-  speakTts(text,1,null,"id-ID",indonesianVoice,0.8);
+function speakIndonesian(text,rate){
+  speakTts(text,1,null,"id-ID",indonesianVoice,rate || 0.8);
 }
-function speakSequence(texts){
+/* Teks Indonesia panjang (jawaban Ustaz) dibaca per kalimat agar
+   tidak berhenti di tengah; suara belajar tetap bunyi walau
+   musik/SFX header mati. */
+function speakIdChunks(text,rate){
   soundManager.duck("speech");
   if(typeof stopIqroAudio==="function") stopIqroAudio();
   if(typeof stopMurottal==="function") stopMurottal();
-  arabicSpeechGen++;
+  var gen = ++arabicSpeechGen;
   resetRepeatButtons();
   if(typeof stopSirahAudio==="function") stopSirahAudio();
   if(!("speechSynthesis" in window)){
@@ -1197,22 +1241,64 @@ function speakSequence(texts){
     toast("Browser ini belum bisa bersuara 🙏");
     return;
   }
+  var chunks = splitSentences(text);
+  if(!chunks.length){ soundManager.unduck("speech"); return; }
+  var wasSpeaking = speechSynthesis.speaking || speechSynthesis.pending;
   speechSynthesis.cancel();
-  texts.forEach(function(text,idx){
-    var u = new SpeechSynthesisUtterance(text);
-    u.lang = "ar-SA";
-    if(arabicVoice) u.voice = arabicVoice;
-    u.rate = 0.62;
-    u.pitch = 1.05;
-    if(idx===texts.length-1){
-      u.onend = function(){ soundManager.unduck("speech"); };
-      u.onerror = function(){ soundManager.unduck("speech"); };
-    }
-    speechSynthesis.speak(u);
-  });
-  if(!texts.length) soundManager.unduck("speech");
+  setTimeout(function(){
+    if(gen !== arabicSpeechGen) return;
+    (function next(i){
+      if(gen !== arabicSpeechGen) return;
+      if(i >= chunks.length){ soundManager.unduck("speech"); return; }
+      var u = new SpeechSynthesisUtterance(chunks[i]);
+      u.lang = "id-ID";
+      var v = voiceForLang("id-ID"); if(v) u.voice = v;
+      u.rate = rate || 0.95; u.pitch = 1;
+      u.onend = function(){ next(i+1); };
+      u.onerror = function(e){
+        if(gen !== arabicSpeechGen) return;
+        if(e && (e.error==="canceled" || e.error==="interrupted")) return;
+        soundManager.unduck("speech");
+      };
+      speechSynthesis.speak(u);
+    })(0);
+  }, wasSpeaking ? 70 : 0);
 }
-
+function speakSequence(texts){
+  soundManager.duck("speech");
+  if(typeof stopIqroAudio==="function") stopIqroAudio();
+  if(typeof stopMurottal==="function") stopMurottal();
+  var gen = ++arabicSpeechGen;
+  resetRepeatButtons();
+  if(typeof stopSirahAudio==="function") stopSirahAudio();
+  if(!("speechSynthesis" in window)){
+    soundManager.unduck("speech");
+    toast("Browser ini belum bisa bersuara 🙏");
+    return;
+  }
+  if(!texts.length){ soundManager.unduck("speech"); return; }
+  var wasSpeaking = speechSynthesis.speaking || speechSynthesis.pending;
+  speechSynthesis.cancel();
+  setTimeout(function(){
+    if(gen !== arabicSpeechGen) return;
+    texts.forEach(function(text,idx){
+      var u = new SpeechSynthesisUtterance(text);
+      u.lang = "ar-SA";
+      var v = voiceForLang("ar-SA"); if(v) u.voice = v;
+      u.rate = 0.62;
+      u.pitch = 1.05;
+      if(idx===texts.length-1){
+        u.onend = function(){ if(gen===arabicSpeechGen) soundManager.unduck("speech"); };
+        u.onerror = function(e){
+          if(gen!==arabicSpeechGen) return;
+          if(e && (e.error==="canceled" || e.error==="interrupted")) return;
+          soundManager.unduck("speech");
+        };
+      }
+      speechSynthesis.speak(u);
+    });
+  }, wasSpeaking ? 70 : 0);
+}
 /* ---------- Iqro 1 ---------- */
 var current = 1; /* Ba */
 var grid = document.getElementById("letterGrid");
@@ -2792,9 +2878,10 @@ var soundManager = (function(){
     if(url && !mp3Missing[url]){
       fetch(url,{method:"HEAD",cache:"force-cache"}).then(function(r){
         if(!r.ok) throw new Error("sfx tidak ada");
+        if(!enabled || blocked()) return; /* bacaan mulai duluan: efek batal */
         var a = new Audio(url); a.volume = 0.85;
         return a.play();
-      }).catch(function(){ mp3Missing[url] = true; if(enabled && SYNTH[name]) SYNTH[name](); });
+      }).catch(function(){ mp3Missing[url] = true; if(enabled && !blocked() && SYNTH[name]) SYNTH[name](); });
       return;
     }
     if(SYNTH[name]) SYNTH[name]();
@@ -3014,7 +3101,7 @@ async function callAi(endpoint,body){
   if(!r.ok){
     if(r.status===401){ localStorage.removeItem("kawanngaji_session"); if(window.openAuthModal) window.openAuthModal(); }
     if(r.status===402 && typeof openCreditModal==="function") openCreditModal();
-    throw aiMakeError(r.status,data.error||("Fitur AI gagal ("+r.status+"), Kredit AI tidak berkurang."));
+    throw aiMakeError(r.status,(data.error||("Fitur AI gagal ("+r.status+"), Kredit AI tidak berkurang."))+(data.detail?" ("+String(data.detail).slice(0,160)+")":""));
   }
   return data.result;
 }
@@ -3350,14 +3437,9 @@ var sirahNight = store.get("sirahNight",false);
 var sirahStory = null, sirahParaIdx = 0, sirahPlaying = false, sirahPaused = false;
 var sirahRate = 0.85, sirahGen = 0, sirahSleepTimer = null, sirahQuizRight = {};
 function escHtml(t){ return String(t).replace(/[&<>"']/g,function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); }
-function indonesianVoice(){
-  if(!("speechSynthesis" in window)) return null;
-  var voices = speechSynthesis.getVoices();
-  for(var i=0;i<voices.length;i++){
-    if(voices[i].lang && voices[i].lang.toLowerCase().indexOf("id")===0) return voices[i];
-  }
-  return null;
-}
+/* Voice Indonesia diambil lewat voiceForLang("id-ID") di blok suara
+   belajar di atas. Jangan buat fungsi bernama indonesianVoice di sini:
+   nama itu variabel voice terpilih dan keduanya saling menimpa. */
 
 var SIRAH_FREE_IDS = ["sirah-al-amin","sirah-ibrahim-bintang","sirah-sulaiman-semut"];
 function sirahFreeStories(){ return SIRAH.stories.filter(function(st){ return SIRAH_FREE_IDS.indexOf(st.id)>=0; }).sort(function(a,b){ return a.order-b.order; }); }
@@ -3462,6 +3544,10 @@ function stopSirahAudio(){
   if("speechSynthesis" in window) speechSynthesis.cancel();
   updateSirahPlayBtn();
 }
+/* Cerita dibaca per kalimat di dalam paragraf aktif: highlight tetap
+   per paragraf, tapi utterance pendek tidak berhenti di tengah dan
+   jeda/lanjut bisa diandalkan di semua HP. Suara cerita SELALU bunyi
+   walau toggle musik/SFX header mati — duck() hanya menjeda BGM. */
 function speakSirahPara(){
   if(!sirahStory) return;
   if(sirahParaIdx >= sirahStory.paragraphs.length){
@@ -3469,45 +3555,66 @@ function speakSirahPara(){
     toast("🌙 Cerita selesai. Selamat beristirahat!");
     return;
   }
-  if(!("speechSynthesis" in window)){ soundManager.unduck("sirah"); toast("Browser ini belum bisa bersuara 🙏"); sirahPlaying=false; updateSirahPlayBtn(); return; }
+  if(!("speechSynthesis" in window)){ soundManager.unduck("sirah"); toast("Browser ini belum bisa bersuara 🙏"); sirahPlaying=false; sirahPaused=false; updateSirahPlayBtn(); return; }
+  if(typeof stopIqroAudio==="function") stopIqroAudio();
+  if(typeof stopMurottal==="function") stopMurottal();
   soundManager.duck("sirah");
   var gen = ++sirahGen;
   arabicSpeechGen++;
   resetRepeatButtons();
-  speechSynthesis.cancel();
   highlightSirahPara(true);
-  var u = new SpeechSynthesisUtterance(sirahStory.paragraphs[sirahParaIdx]);
-  u.lang = "id-ID";
-  var v = indonesianVoice(); if(v) u.voice = v;
-  u.rate = sirahRate; u.pitch = 1;
-  u.onend = function(){
-    if(gen!==sirahGen || !sirahPlaying || sirahPaused) return;
-    sirahParaIdx++;
-    if(sirahParaIdx < sirahStory.paragraphs.length)
-      recordActivity("sirah",sirahStory.id,sirahStory.title,"Paragraf "+(sirahParaIdx+1)+" dari "+sirahStory.paragraphs.length,sirahParaIdx);
-    speakSirahPara();
-  };
-  u.onerror = function(){
-    if(gen!==sirahGen) return;
-    soundManager.unduck("sirah");
-    sirahPlaying = false; sirahPaused = false; updateSirahPlayBtn();
-  };
-  speechSynthesis.speak(u);
   updateSirahPlayBtn();
+  var chunks = splitSentences(sirahStory.paragraphs[sirahParaIdx]);
+  if(!chunks.length) chunks = [sirahStory.paragraphs[sirahParaIdx]];
+  var wasSpeaking = speechSynthesis.speaking || speechSynthesis.pending;
+  speechSynthesis.cancel();
+  /* Cancel race: speak() persis setelah cancel() kadang dibuang
+     diam-diam (cerita tidak bunyi sama sekali). Jeda sekejap dulu. */
+  setTimeout(function(){
+    if(gen!==sirahGen || !sirahPlaying || sirahPaused) return;
+    (function next(i){
+      if(gen!==sirahGen || !sirahPlaying || sirahPaused) return;
+      if(i >= chunks.length){
+        sirahParaIdx++;
+        if(sirahParaIdx < sirahStory.paragraphs.length)
+          recordActivity("sirah",sirahStory.id,sirahStory.title,"Paragraf "+(sirahParaIdx+1)+" dari "+sirahStory.paragraphs.length,sirahParaIdx);
+        speakSirahPara();
+        return;
+      }
+      var u = new SpeechSynthesisUtterance(chunks[i]);
+      u.lang = "id-ID";
+      var v = voiceForLang("id-ID"); if(v) u.voice = v;
+      u.rate = sirahRate; u.pitch = 1;
+      u.onend = function(){ next(i+1); };
+      u.onerror = function(e){
+        if(gen!==sirahGen) return;
+        /* canceled/interrupted = kita sendiri yang menjeda/berhenti */
+        if(e && (e.error==="canceled" || e.error==="interrupted")) return;
+        soundManager.unduck("sirah");
+        sirahPlaying = false; sirahPaused = false; updateSirahPlayBtn();
+        toast("Suara cerita terhenti 🙏 Ketuk Dengar Cerita lagi ya");
+      };
+      speechSynthesis.speak(u);
+    })(0);
+  }, wasSpeaking ? 70 : 0);
 }
 function toggleSirahPlay(){
   if(!sirahStory) return;
   if(sirahPlaying && !sirahPaused){
+    /* Jeda: speechSynthesis.pause() tidak andal di banyak HP
+       (resume bisa diam selamanya). Batalkan utterance dan ingat
+       paragraf aktif; lanjut membacanya lagi dari awal paragraf. */
     sirahPaused = true;
+    sirahGen++;
     soundManager.unduck("sirah");
-    if("speechSynthesis" in window) speechSynthesis.pause();
+    if("speechSynthesis" in window) speechSynthesis.cancel();
     updateSirahPlayBtn(); return;
   }
   if(sirahPlaying && sirahPaused){
     sirahPaused = false;
-    soundManager.duck("sirah");
-    if("speechSynthesis" in window) speechSynthesis.resume();
-    updateSirahPlayBtn(); return;
+    armSirahSleep();
+    speakSirahPara();
+    return;
   }
   sirahPlaying = true; sirahPaused = false;
   if(sirahParaIdx >= sirahStory.paragraphs.length) sirahParaIdx = 0;
@@ -3610,7 +3717,7 @@ function openSirah(id,startPara){
     this.setAttribute("aria-pressed", sirahNight ? "true" : "false");
   });
   document.getElementById("sirahPlayBtn").addEventListener("click",toggleSirahPlay);
-  document.getElementById("sirahStopBtn").addEventListener("click",function(){ stopSirahAudio(); sirahParaIdx = 0; highlightSirahPara(false); sirahDockSuppressed=true; updateSirahDock(); });
+  document.getElementById("sirahStopBtn").addEventListener("click",function(){ stopSirahAudio(); sirahParaIdx = 0; highlightSirahPara(false); sirahDockSuppressed=false; updateSirahDock(); });
   reader.querySelectorAll("[data-rate]").forEach(function(btn){
     btn.addEventListener("click",function(){
       sirahRate = parseFloat(btn.getAttribute("data-rate"));
@@ -3861,16 +3968,7 @@ function showUstazAnswer(text){
   });
   document.getElementById("ustazSpeak").addEventListener("click", function(){
     if(!("speechSynthesis" in window)){ toast("Browser ini belum bisa bersuara 🙏"); return; }
-    if(typeof stopSirahAudio==="function") stopSirahAudio();
-    soundManager.duck("speech");
-    speechSynthesis.cancel();
-    var u = new SpeechSynthesisUtterance(ustazLastAnswer);
-    u.onend = function(){ soundManager.unduck("speech"); };
-    u.onerror = function(){ soundManager.unduck("speech"); };
-    u.lang = "id-ID"; u.rate = 0.95;
-    var v = (typeof indonesianVoice==="function") ? indonesianVoice() : null;
-    if(v) u.voice = v;
-    speechSynthesis.speak(u);
+    speakIdChunks(ustazLastAnswer, 0.95);
   });
 })();
 
@@ -3895,6 +3993,33 @@ document.getElementById("setoranTarget").addEventListener("change", function(){
   document.getElementById("setoranArabic").textContent = t.arabic;
   document.getElementById("setoranLatin").textContent = t.latin;
 });
+
+/* Gemini AI Studio resmi hanya menerima wav/mp3/aiff/aac/ogg/flac.
+   Rekaman HP biasanya webm/opus (Chrome) atau mp4/m4a (Safari) dan
+   ditolak 400 -> "Fitur AI sedang gangguan". Ubah jadi WAV 16kHz mono
+   di HP sebelum dikirim; gagal decode = kirim format asli apa adanya. */
+async function blobToWavBase64(blob){
+  var AC = window.AudioContext || window.webkitAudioContext;
+  if(!AC || typeof OfflineAudioContext==="undefined") throw new Error("no-webaudio");
+  var ctx = new AC();
+  try{
+    var buf = await ctx.decodeAudioData(await blob.arrayBuffer());
+    var rate = 16000, len = Math.max(1, Math.ceil(buf.duration * rate));
+    var off = new OfflineAudioContext(1, len, rate);
+    var src = off.createBufferSource(); src.buffer = buf; src.connect(off.destination); src.start();
+    var rendered = await off.startRendering();
+    var ch = rendered.getChannelData(0);
+    var bytes = new Uint8Array(44 + ch.length * 2), v = new DataView(bytes.buffer);
+    function wstr(o,t){ for(var i=0;i<t.length;i++) v.setUint8(o+i, t.charCodeAt(i)); }
+    wstr(0,"RIFF"); v.setUint32(4, 36 + ch.length*2, true); wstr(8,"WAVEfmt ");
+    v.setUint32(16,16,true); v.setUint16(20,1,true); v.setUint16(22,1,true);
+    v.setUint32(24,rate,true); v.setUint32(28,rate*2,true); v.setUint16(32,2,true); v.setUint16(34,16,true);
+    wstr(36,"data"); v.setUint32(40, ch.length*2, true);
+    for(var i=0;i<ch.length;i++){ var x=Math.max(-1,Math.min(1,ch[i])); v.setInt16(44+i*2, x<0?x*0x8000:x*0x7FFF, true); }
+    var bin=""; for(var j=0;j<bytes.length;j+=8192) bin += String.fromCharCode.apply(null, bytes.subarray(j,j+8192));
+    return btoa(bin);
+  } finally { try{ ctx.close(); }catch(e){} }
+}
 document.getElementById("recordBtn").addEventListener("click", function(){
   var status = document.getElementById("recordStatus");
   if(mediaRecorder && mediaRecorder.state==="recording"){ mediaRecorder.stop(); return; }
@@ -3920,15 +4045,22 @@ document.getElementById("recordBtn").addEventListener("click", function(){
       var t = SETORAN[key] || SETORAN.iqro;
       status.textContent = "Rekaman selesai ("+recordSeconds+" detik). Ustaz AI menilai bacaan… ("+t.token+" Token bila berhasil)";
       try{
-        var base64 = await new Promise(function(resolve,reject){
-          var fr=new FileReader();
-          fr.onload=function(){ resolve(String(fr.result).split(",")[1]||""); };
-          fr.onerror=reject; fr.readAsDataURL(blob);
-        });
+        var base64, sendMime = "audio/wav";
+        try{ base64 = await blobToWavBase64(blob); }
+        catch(convErr){
+          sendMime = mime.split(";")[0];
+          base64 = await new Promise(function(resolve,reject){
+            var fr=new FileReader();
+            fr.onload=function(){ resolve(String(fr.result).split(",")[1]||""); };
+            fr.onerror=reject; fr.readAsDataURL(blob);
+          });
+        }
+        if(!base64 || base64.length < 2000) throw new Error("Rekaman terlalu pendek/kosong, coba rekam lagi lebih dekat ke mikrofon ya. Kredit AI tidak berkurang.");
         var result=await callAi("/api/ai/evaluate-recitation",{
           mode:key==="iqro"?"iqro":"surah", target:t.arabic+" ("+t.latin+")",
-          audioBase64:base64, mimeType:mime.split(";")[0]});
-        status.textContent = "⭐".repeat(result.stars)+" "+result.praise+(result.tip?" Tips: "+result.tip:"")
+          audioBase64:base64, mimeType:sendMime});
+        var starCount = Math.max(1, Math.min(3, Number(result.stars)||1));
+        status.textContent = "⭐".repeat(starCount)+" "+(result.praise||"MasyaAllah, sudah berani setoran!")+(result.tip?" Tips: "+result.tip:"")
           +(result.passed?" Lulus, MasyaAllah! 🏆":" Terus berlatih ya 💪")+" ("+t.token+" Token terpotong)";
         if(result.passed) confetti();
       }catch(e){
