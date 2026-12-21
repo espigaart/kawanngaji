@@ -921,7 +921,7 @@
   <footer>
     KawanNgaji · teman belajar ngaji anak usia 4–10 tahun 🌙<br>
     Gratis, tanpa iklan, didampingi orang tua.<br>
-    <button class="btn gold footer-credit" type="button" id="footerCredit">✨ Kredit AI &amp; Donasi Saweria</button><br>
+    <button class="btn gold footer-credit" type="button" id="footerCredit">✨ Kredit AI &amp; Donasi</button><br>
     <button class="btn ghost feedback-open" type="button" data-feedback-open>💬 Kritik, Saran &amp; Laporan Bug</button><br>
     <button class="btn ghost feedback-open" type="button" data-privacy-open>🔒 Privasi, Syarat &amp; Refund</button>
   </footer>
@@ -977,9 +977,8 @@
       <button class="btn gold admin-fb-open" type="button" id="adminFeedbackOpen" hidden>📥 Masukan Masuk</button>
       <h3 class="profile-sec">📚 Riwayat Belajar</h3>
       <div id="learningHistoryBox"></div>
-      <h3 class="profile-sec">Kode Top-up Kredit AI</h3>
-      <div class="profile-code"><code id="profileTopupCode">–</code>
-        <button class="btn ghost" type="button" id="profileCodeCopy">📋 Salin</button></div>
+      <h3 class="profile-sec">Top-up Kredit AI</h3>
+      <p class="profile-note">Beli paket token di Lynk lewat menu Kredit, isi email akun ini saat checkout. Tanpa kode apa pun.</p>
       <h3 class="profile-sec">Ganti Kata Sandi</h3>
       <p class="profile-note">Isi kata sandi sekarang untuk membuktikan ini akun Ayah/Bunda, lalu kata sandi baru minimal 8 karakter.</p>
       <label class="auth-field">Kata sandi sekarang
@@ -1017,7 +1016,7 @@
       <h3>✨ Token Kredit AI</h3>
       <p>Token tidak hangus dan tidak kedaluwarsa. Token hanya terpotong bila fitur AI berhasil memberi hasil; bila AI gagal, token tidak terpotong atau dikembalikan otomatis.</p>
       <h3>💛 Top-up &amp; refund</h3>
-      <p>Top-up lewat Saweria: tulis Kode Top-up Unik akun Ayah/Bunda di pesan pembayaran agar token masuk otomatis. Bila sudah bayar tetapi token belum masuk lebih dari 15 menit, kirim lewat menu 💬 Masukan dengan email akun dan bukti pembayaran — kami kreditkan manual, atau uang dikembalikan (refund) bila token tidak bisa masuk. Donasi sukarela tanpa kode tidak menambah token dan tidak bisa di-refund.</p>
+      <p>Top-up lewat Lynk: isi email akun KawanNgaji yang sama saat checkout, token masuk ke email itu maks 1x24 jam, biasanya cepat. Bila belum masuk, kirim lewat menu 💬 Masukan dengan email akun dan bukti pembayaran — kami kreditkan manual, atau uang dikembalikan (refund) bila token tidak bisa masuk. Donasi sukarela via Saweria tidak menambah token dan tidak bisa di-refund.</p>
       <h3>📚 Isi belajar</h3>
       <p>Materi Iqro, tajwid, Juz Amma, dan Sirah untuk pendampingan orang tua. Jawaban AI bisa keliru, jadi tetap dampingi anak dan jadikan guru ngaji sebagai rujukan utama.</p>
       <h3>💬 Kontak bantuan</h3>
@@ -1161,7 +1160,7 @@
 </div>
 <div class="credit-modal" id="creditModal" role="dialog" aria-modal="true" aria-labelledby="creditTitle">
   <div class="credit-sheet">
-    <div class="refresh-head credit-head"><h3 id="creditTitle">✨ Kredit AI &amp; Donasi Saweria</h3>
+    <div class="refresh-head credit-head"><h3 id="creditTitle">✨ Kredit AI &amp; Donasi</h3>
       <button class="icon-btn" type="button" id="creditClose" aria-label="Tutup Kredit AI"></button></div>
     <p class="refresh-note">Kredit AI dipakai untuk fitur Ustaz AI. Donasi membantu KawanNgaji tetap gratis untuk anak-anak 🌙</p>
     <div style="display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:6px;background:#fff;border:2px solid #F1E9D2;border-radius:16px;margin:12px 0">
@@ -1176,21 +1175,18 @@
     <div class="credit-actions">
       <a class="btn gold" id="saweriaDonate" href="https://saweria.co/EspigArtStudio" target="_blank" rel="noopener">💛 Donasi Kreator (Saweria)</a>
     </div>
-    <h4 style="margin:18px 0 2px;font-family:Fredoka,sans-serif">Paket Top-up Kredit AI via Saweria</h4>
+    <h4 style="margin:18px 0 2px;font-family:Fredoka,sans-serif">Paket Top-up Kredit AI via Lynk</h4>
+    <p class="refresh-note">Pilih paket, bayar di Lynk, lalu isi <b>email akun KawanNgaji yang sama</b> saat checkout. Tanpa kode apa pun — token masuk ke email itu maks 1x24 jam, biasanya cepat.</p>
     <div id="creditPacks">
-      <button class="credit-pack active" type="button" data-amount="10000" data-token="15"><span>Rp10.000</span><b>15 Token</b></button>
-      <button class="credit-pack" type="button" data-amount="25000" data-token="45"><span>Rp25.000</span><b>45 Token</b></button>
-      <button class="credit-pack" type="button" data-amount="50000" data-token="100"><span>Rp50.000</span><b>100 Token</b></button>
+      <a class="credit-pack" data-lynk-amount="10000" href="https://lynk.id/ndungcuan" target="_blank" rel="noopener"><span>Rp10.000</span><b>15 Token · Beli di Lynk</b></a>
+      <a class="credit-pack" data-lynk-amount="25000" href="https://lynk.id/ndungcuan" target="_blank" rel="noopener"><span>Rp25.000</span><b>45 Token · Beli di Lynk</b></a>
+      <a class="credit-pack" data-lynk-amount="50000" href="https://lynk.id/ndungcuan" target="_blank" rel="noopener"><span>Rp50.000</span><b>100 Token · Beli di Lynk</b></a>
     </div>
-    <p class="refresh-note" style="margin-top:14px">Kode Top-up Unik akunmu — tulis kode ini di pesan Saweria saat membayar, supaya kredit masuk ke akun yang benar:</p>
-    <div class="topup-code"><code id="topupCode">Masuk dulu ya</code>
-      <button class="btn ghost" type="button" id="topupCopy" disabled>📋 Salin</button></div>
     <p class="ai7-status" id="creditStatus" role="status"></p>
     <div class="credit-actions">
-      <a class="btn gold" id="saweriaPay" href="https://saweria.co/EspigArtStudio" target="_blank" rel="noopener">💛 Bayar / Top-up di Saweria</a>
       <button class="btn ghost" type="button" id="creditLogin">👨‍👩‍👧 Masuk Akun Orang Tua</button>
     </div>
-    <div class="ai7-note credit-note">Penting: tulis <b>Kode Top-up Unik</b> di kolom pesan Saweria saat membayar, supaya token masuk otomatis ke akun Ayah/Bunda. Donasi sukarela tanpa kode tidak menambah token. Token tidak hangus; bayar tapi token belum masuk &gt;15 menit? Hubungi kami lewat menu 💬 Masukan, kami kreditkan manual atau refund.</div>
+    <div class="ai7-note credit-note">Token tidak hangus. Bayar di Lynk tapi token belum masuk &gt;1x24 jam? Hubungi kami lewat menu 💬 Masukan, kami kreditkan manual atau refund. Donasi sukarela via Saweria di atas tidak menambah token.</div>
     </div>
   </div>
 </div>
@@ -3326,7 +3322,7 @@ var BACKEND_CONFIG_PROMISE = Promise.resolve(null);
       if(cfg.supabaseUrl) SUPABASE_URL = cfg.supabaseUrl;
       if(cfg.supabaseAnonKey) SUPABASE_ANON_KEY = cfg.supabaseAnonKey;
       /* Tautan Saweria dikunci ke alamat resmi; override config lain diabaikan. */
-      ["saweriaDonate","saweriaPay","donateCta"].forEach(function(id){
+      ["saweriaDonate","donateCta"].forEach(function(id){
         var el=document.getElementById(id); if(el) el.href="https://saweria.co/EspigArtStudio";
       });
       if(BACKEND_AI_READY){
@@ -3477,8 +3473,6 @@ function aiIsFallback(e){ return e && (e.status===503 || e.status===404); }
     document.getElementById("profileHeadEmail").textContent = (s && s.user && s.user.email) || "";
     document.getElementById("profileDisplayName").value = p.display_name || names.user || "";
     document.getElementById("profileChildName").value = p.child_name || "";
-    document.getElementById("profileTopupCode").textContent =
-      localStorage.getItem("kawanngaji_topup_code") || "–";
     var picker = document.getElementById("avatarPicker");
     picker.innerHTML = "";
     AVATARS.forEach(function(a){
@@ -3555,11 +3549,6 @@ function aiIsFallback(e){ return e && (e.status===503 || e.status===404); }
       }).catch(function(){
         document.getElementById("authBalanceCount").textContent = "gagal dimuat";
         if(typeof refreshCreditModal==="function") refreshCreditModal();
-        if(!currentTopupCode()){
-          document.getElementById("topupCode").textContent = "Gagal dimuat";
-          document.getElementById("creditStatus").textContent =
-            "Kode top-up gagal dimuat. Tutup lalu buka lagi menu Kredit ya.";
-        }
       });
     });
   }
@@ -3622,12 +3611,6 @@ function aiIsFallback(e){ return e && (e.status===503 || e.status===404); }
       setMsg("Profil tersimpan ✅"); toast("Profil tersimpan ✅");
     }).catch(function(e){ setMsg(e.message); })
       .then(function(){ btn.disabled = false; });
-  });
-  document.getElementById("profileCodeCopy").addEventListener("click", function(){
-    var code = localStorage.getItem("kawanngaji_topup_code") || "";
-    if(!code){ setMsg("Kode top-up belum dimuat, tutup lalu buka lagi ya."); return; }
-    if(navigator.clipboard) navigator.clipboard.writeText(code);
-    setMsg("Kode top-up disalin: "+code);
   });
   document.getElementById("profilePassChange").addEventListener("click", function(){
     var s = session(), email = s && s.user && s.user.email;
@@ -4758,54 +4741,30 @@ renderLearningHistory();
 drawPaths();
 requestAnimationFrame(drawPaths);
 
-/* ---------- Kredit AI & Donasi Saweria (preview, webhook belum aktif) ----------
-   Alamat Saweria resmi EspigArtStudio (pengganti NEXT_PUBLIC_SAWERIA_URL di web statis).
-   Webhook /api/webhooks/saweria belum terpasang: top-up belum menambah kredit. */
+/* ---------- Kredit AI via Lynk, donasi sukarela tetap Saweria ----------
+   Keputusan Ndung 2026-12-21: top-up pindah Lynk (pembeli isi email
+   akun saat checkout, webhook grant token), Saweria hanya donasi.
+   URL produk Lynk diisi parent setelah 3 produk publish; sementara
+   tombol menuju toko lynk.id/ndungcuan. */
 var SAWERIA_URL = "https://saweria.co/EspigArtStudio";
+var LYNK_TOPUP_URLS = { 10000:"", 25000:"", 50000:"" }; /* TODO parent: URL produk token */
 function renewQuizShortcut(){
   document.getElementById("renewCard").scrollIntoView({behavior:"smooth"});
   doRenewQuiz(document.getElementById("renewQuizBtn"));
 }
-function currentTopupCode(){
-  try{
-    var s = JSON.parse(localStorage.getItem("kawanngaji_session")||"null");
-    if(!s || !s.user) return "";
-    var meta = s.user.user_metadata || {};
-    return meta.topup_code || s.user.topup_code ||
-      localStorage.getItem("kawanngaji_topup_code") || "";
-  }catch(e){ return ""; }
-}
 function refreshCreditModal(){
-  var code = currentTopupCode();
   var logged = false;
   try{ var s = JSON.parse(localStorage.getItem("kawanngaji_session")||"null");
     logged = !!(s && s.access_token && s.user); }catch(e){}
-  document.getElementById("topupCode").textContent =
-    code || (logged ? "Memuat kode…" : "Masuk dulu ya");
-  document.getElementById("topupCopy").disabled = !code;
   document.getElementById("creditLogin").hidden = logged;
-  document.getElementById("creditStatus").textContent = code
-    ? "Salin kode ini, lalu tulis di pesan Saweria saat top-up."
-    : logged
-      ? "Sebentar ya, Kode Top-up Unikmu sedang dimuat."
-      : "Masuk akun orang tua dulu untuk melihat Kode Top-up Unikmu.";
+  document.getElementById("creditStatus").textContent = logged
+    ? "Pilih paket di Lynk, isi email akun ini saat checkout ya."
+    : "Masuk akun orang tua dulu, lalu beli paket di Lynk pakai email akun yang sama.";
   document.getElementById("saweriaDonate").href = SAWERIA_URL;
-  var pay = document.getElementById("saweriaPay");
-  var canPay = !!(logged && code);
-  document.querySelectorAll("#creditPacks .credit-pack").forEach(function(b){ b.disabled = !canPay; });
-  if(canPay){
-    pay.href = SAWERIA_URL;
-    pay.textContent = "💛 Bayar / Top-up di Saweria";
-    pay.classList.remove("disabled");
-    pay.removeAttribute("aria-disabled");
-    pay.removeAttribute("tabindex");
-  }else{
-    pay.removeAttribute("href");
-    pay.textContent = logged ? "⏳ Kode top-up sedang dimuat…" : "🔒 Masuk dulu untuk top-up";
-    pay.classList.add("disabled");
-    pay.setAttribute("aria-disabled","true");
-    pay.setAttribute("tabindex","-1");
-  }
+  document.querySelectorAll("#creditPacks .credit-pack").forEach(function(a){
+    var url = LYNK_TOPUP_URLS[a.getAttribute("data-lynk-amount")];
+    if(url) a.href = url;
+  });
 }
 function openCreditModal(){
   showCreditTab("topup");
@@ -4896,20 +4855,6 @@ function maybeAutoDonatePopup(){
     if(e.key==="Escape" && document.getElementById("creditModal").classList.contains("open")) closeCreditModal();
   });
   document.getElementById("footerCredit").addEventListener("click", openCreditModal);
-  document.querySelectorAll("#creditPacks .credit-pack").forEach(function(btn){
-    btn.addEventListener("click", function(){
-      document.querySelectorAll("#creditPacks .credit-pack").forEach(function(b){ b.classList.toggle("active", b===btn); });
-      document.getElementById("creditStatus").textContent =
-        "Paket dipilih: Rp"+Number(btn.getAttribute("data-amount")).toLocaleString("id-ID")+" = "+btn.getAttribute("data-token")+" Token. Tulis Kode Top-up Unikmu di pesan Saweria ya.";
-    });
-  });
-  document.getElementById("topupCopy").addEventListener("click", function(){
-    var code = currentTopupCode(); if(!code) return;
-    function done(){ toast("📋 Kode top-up tersalin!"); }
-    if(navigator.clipboard && navigator.clipboard.writeText){
-      navigator.clipboard.writeText(code).then(done).catch(function(){ toast("Belum bisa menyalin, catat kodenya ya"); });
-    } else { toast("Belum bisa menyalin, catat kodenya ya"); }
-  });
   document.getElementById("creditLogin").addEventListener("click", function(){
     closeCreditModal();
     if(window.openAuthModal) window.openAuthModal();
@@ -5158,7 +5103,7 @@ function maybeAutoDonatePopup(){
         card.className = "admin-fb-item" + (it.status==="baru" ? " is-baru" : "");
         var top = document.createElement("div"); top.className = "admin-fb-top";
         var cat = document.createElement("span"); cat.className = "admin-fb-cat";
-        cat.textContent = "Rp" + Number(it.amount_raw||0).toLocaleString("id-ID") +
+        cat.textContent = "Rp" + Number(it.amount||0).toLocaleString("id-ID") +
           (it.tokens ? " · " + it.tokens + " token" : "");
         var badge = document.createElement("span");
         badge.className = "admin-fb-badge b-" + (it.status==="baru" ? "baru" : "selesai");
