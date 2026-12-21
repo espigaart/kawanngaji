@@ -58,24 +58,36 @@ async function geminiJson(parts) {
   });
   const data = await r.json().catch(() => ({}));
   if (!r.ok) throw new Error((data.error && data.error.message) || `Gemini ${r.status}`);
-  const text = (((data.candidates || [])[0] || {}).content || {}).parts?.map(p => p.text || "").join("") || "";
-  return JSON.parse(text); // throw bila bukan JSON valid -> token tidak dipotong
+  const cand = (data.candidates || [])[0];
+  const text = ((cand || {}).content || {}).parts?.map(p => p.text || "").join("") || "";
+  if (!text) throw new Error("AI tidak memberi jawaban" + (cand && cand.finishReason ? " (" + cand.finishReason + ")" : "") + ", coba lagi ya.");
+  try { return JSON.parse(text); }
+  catch (e) {
+    const m = text.match(/\{[\s\S]*\}/); // buang pagar ```json bila model menambahkannya
+    if (m) return JSON.parse(m[0]);
+    throw new Error("Jawaban AI belum rapi, coba lagi ya.");
+  } // throw -> token tidak dipotong
 }
 // Handler AI standar: auth -> saldo -> Gemini -> validasi -> potong token.
-function aiHandler({ cost, txType, description, build, validate, after }) {
+function aiHandler({ cost, txType, description, build, validate, after, check }) {
   return async (req, res) => {
     if (req.method !== "POST") return json(res, 405, { error: "POST saja." });
     try {
       const user = await requireUser(req, res); if (!user) return;
       const body = typeof req.body === "string" ? JSON.parse(req.body || "{}") : (req.body || {});
       const c = typeof cost === "function" ? cost(body) : cost;
+      const problem = check ? check(body) : "";
+      if (problem) return json(res, 400, { error: problem });
       if (!(await requireBalance(res, user, c))) return;
       const result = await geminiJson(build(body, user));
       if (validate && !validate(result)) return json(res, 502, { error: "Hasil AI belum valid, token tidak terpotong. Coba lagi ya." });
       if (after) await after(result, user, body);
       const newBalance = await deduct(user, c, txType, description);
       return json(res, 200, { result, balance: newBalance, cost: c });
-    } catch (e) { return json(res, 502, { error: "Fitur AI sedang gangguan, token tidak terpotong.", detail: String(e.message || e) }); }
+    } catch (e) {
+      console.error("[ai]", txType, String(e.message || e)); // tanpa isi audio/data user
+      return json(res, 502, { error: "Fitur AI sedang gangguan, token tidak terpotong.", detail: String(e.message || e).slice(0, 300) });
+    }
   };
 }
 const text = t => [{ text: t }];
