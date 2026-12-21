@@ -10,7 +10,7 @@
 // Tabel dibuat dengan schema-feedback.sql — sebelum itu endpoint
 // menjawab 503 jujur, bukan pura-pura terkirim.
 const crypto = require("crypto");
-const { env, json, service, SUPABASE_URL } = require("./_lib");
+const { env, json, service, SUPABASE_URL, topupCode, casBalance } = require("./_lib");
 
 const CATEGORIES = ["kritik", "saran", "laporan_bug", "lainnya"];
 const MAX_MESSAGE = 1000;
@@ -145,6 +145,98 @@ async function adminStatus(req, res, body) {
   }
 }
 
+// --- Admin: top-up Saweria nyangkut (P0 jualan) ---
+// SOP: pembeli bayar tapi token tidak masuk -> baris muncul di tab
+// Top-up Nyangkut -> admin isi email akun pembeli (atau kode top-upnya)
+// -> Kredit Manual: token paket masuk + ledger + baris ditandai selesai.
+// Bila pembeli tidak ketemu: tandai refund, uang dikembalikan via Saweria.
+const PACKS = { 10000: 15, 25000: 45, 50000: 100 };
+async function adminTopupList(req, res) {
+  if (!(await requireAdmin(req, res))) return;
+  try {
+    const rows = await service(
+      "/rest/v1/ngaji_topup_unmatched?select=id,saweria_ref,amount_raw,tokens,code,message,donator_name,donator_email,reason,status,created_at,resolved_at" +
+      "&order=created_at.desc&limit=100");
+    const items = Array.isArray(rows) ? rows : [];
+    return json(res, 200, { ok: true, items,
+      counts: { baru: items.filter(i => i.status === "baru").length, total: items.length } });
+  } catch (e) {
+    console.error("[topup-admin]", String(e.message || e).slice(0, 300));
+    // Tabel belum dibuat: jujur kosong + peringatan, bukan error menakutkan.
+    return json(res, 200, { ok: true, items: [], counts: { baru: 0, total: 0 },
+      warning: "Tabel top-up nyangkut belum dibuat di Supabase (schema-topup-unmatched.sql)." });
+  }
+}
+async function findUserByEmail(email) {
+  // Auth admin API (service_role): cari user persis emailnya, paging terbatas.
+  for (let page = 1; page <= 10; page++) {
+    const r = await fetch(SUPABASE_URL() + "/auth/v1/admin/users?page=" + page + "&per_page=200", {
+      headers: { apikey: env("SUPABASE_SERVICE_ROLE_KEY"),
+        Authorization: "Bearer " + env("SUPABASE_SERVICE_ROLE_KEY") } });
+    if (!r.ok) throw new Error("Auth admin " + r.status);
+    const j = await r.json().catch(() => ({}));
+    const users = j.users || [];
+    const hit = users.find(u => String(u.email || "").toLowerCase() === email);
+    if (hit) return hit;
+    if (users.length < 200) return null;
+  }
+  return null;
+}
+async function adminTopupResolve(req, res, body) {
+  if (!(await requireAdmin(req, res))) return;
+  const id = String((body && body.id) || "").trim();
+  const mode = String((body && body.mode) || "credit").trim().toLowerCase();
+  if (!/^[0-9a-f-]{36}$/i.test(id)) return json(res, 400, { error: "Baris top-up tidak terbaca." });
+  try {
+    const rows = await service("/rest/v1/ngaji_topup_unmatched?id=eq." +
+      encodeURIComponent(id) + "&select=*");
+    const row = rows && rows[0];
+    if (!row) return json(res, 404, { error: "Baris top-up itu sudah tidak ada." });
+    if (row.status !== "baru")
+      return json(res, 409, { error: "Top-up ini sudah ditangani (" + row.status + "), tidak dikreditkan dua kali." });
+    if (mode === "refund") {
+      await service("/rest/v1/ngaji_topup_unmatched?id=eq." + encodeURIComponent(id) +
+        "&status=eq.baru", { method: "PATCH", headers: { Prefer: "return=minimal" },
+        body: JSON.stringify({ status: "refund", resolved_at: new Date().toISOString(),
+          resolved_note: "Ditandai refund oleh admin" }) });
+      return json(res, 200, { ok: true, status: "refund" });
+    }
+    const tokens = Number(row.tokens) || PACKS[Number(row.amount_raw)] || 0;
+    if (!tokens) return json(res, 400, { error: "Nominal ini bukan paket top-up, tidak bisa dikreditkan. Tandai refund saja." });
+    const email = String((body && body.email) || "").trim().toLowerCase();
+    const code = String((body && body.code) || row.code || "").trim().toUpperCase();
+    let userId = null;
+    if (email) { const u = await findUserByEmail(email); if (u) userId = u.id; }
+    if (!userId && code) {
+      const wallets = await service("/rest/v1/ngaji_token_wallets?select=user_id,balance&limit=1000");
+      const w = (wallets || []).find(x => topupCode(x.user_id) === code);
+      if (w) userId = w.user_id;
+    }
+    if (!userId) return json(res, 404, { error: "Akun pembeli tidak ketemu. Periksa email akun atau kode top-upnya ya." });
+    // Klaim baris dulu (CAS status) agar klik dobel tidak kredit dua kali.
+    const claimed = await service("/rest/v1/ngaji_topup_unmatched?id=eq." +
+      encodeURIComponent(id) + "&status=eq.baru",
+      { method: "PATCH", headers: { Prefer: "return=representation" },
+        body: JSON.stringify({ status: "selesai", resolved_user_id: userId,
+          resolved_at: new Date().toISOString(),
+          resolved_note: "Kredit manual " + tokens + " token oleh admin" }) });
+    if (!claimed || !claimed[0])
+      return json(res, 409, { error: "Top-up ini baru saja ditangani, tidak dikreditkan dua kali." });
+    const r = await casBalance(userId, tokens);
+    if (!r.ok) throw new Error("saldo pembeli tidak bisa diubah");
+    await service("/rest/v1/ngaji_token_transactions", { method: "POST",
+      headers: { Prefer: "return=minimal" },
+      body: JSON.stringify({ user_id: userId, amount: tokens, tx_type: "saweria_topup",
+        description: "Top-up Saweria Rp" + row.amount_raw + " = " + tokens +
+          " token (kredit manual admin, top-up nyangkut) [ref:" + row.saweria_ref + "]",
+        balance_after: r.balance }) });
+    return json(res, 200, { ok: true, status: "selesai", tokens, balance: r.balance });
+  } catch (e) {
+    console.error("[topup-admin]", String(e.message || e).slice(0, 300));
+    return json(res, 502, { error: "Belum berhasil, coba lagi sebentar lagi ya. Periksa saldo pembeli sebelum mengulang." });
+  }
+}
+
 async function handler(req, res) {
   if (req.method !== "POST") return json(res, 405, { error: "POST saja." });
   if (!SUPABASE_URL() || !env("SUPABASE_SERVICE_ROLE_KEY")) {
@@ -158,6 +250,8 @@ async function handler(req, res) {
   }
   if (body.action === "list") return adminList(req, res);
   if (body.action === "status") return adminStatus(req, res, body);
+  if (body.action === "topup_list") return adminTopupList(req, res);
+  if (body.action === "topup_resolve") return adminTopupResolve(req, res, body);
   // Honeypot: kolom tersembunyi yang hanya diisi bot. Balas seolah sukses
   // agar bot tidak belajar, tapi jangan simpan apa pun.
   if (String(body.website || "").trim()) {
