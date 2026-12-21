@@ -1,6 +1,10 @@
 // Kritik, Saran & Laporan Bug KawanNgaji.
 // POST /api/feedback { category, message, email?, page_url?, website? }
 // Tamu boleh kirim; bila ada token sesi yang valid, user_id dicatat.
+// Admin (Ndung): POST { action:"list" } membaca masukan terbaru dan
+// POST { action:"status", id, status } menandai dibaca/selesai. Keduanya
+// wajib token sesi valid + email admin di server; non-admin kena 403,
+// jadi Ndung bisa cek masukan sendiri dari web tanpa buka Supabase.
 // Simpan ke public.ngaji_feedback lewat service_role (RLS tanpa policy:
 // browser tidak bisa baca/tulis tabel ini langsung).
 // Tabel dibuat dengan schema-feedback.sql — sebelum itu endpoint
@@ -10,6 +14,17 @@ const { env, json, service, SUPABASE_URL } = require("./_lib");
 
 const CATEGORIES = ["kritik", "saran", "laporan_bug", "lainnya"];
 const MAX_MESSAGE = 1000;
+// Email admin KawanNgaji (pemilik). Daftar ini di server yang menentukan,
+// tombol di web hanya tampilan: token tetap diverifikasi ke Supabase Auth
+// dan email akun hasil verifikasi yang dicocokkan, bukan kiriman browser.
+const ADMIN_EMAILS = [
+  "parlindungan.work@gmail.com",
+  "espiga.ndung@gmail.com",
+  "ndung.espiga@gmail.com",
+];
+const STATUSES = ["baru", "dibaca", "selesai"];
+const isAdminEmail = (email) =>
+  ADMIN_EMAILS.includes(String(email || "").trim().toLowerCase());
 
 // Rate limit sederhana di memori instance: maks 5 kiriman / 10 menit
 // per IP dan per email. Serverless bisa pindah instance, jadi ini
@@ -76,6 +91,60 @@ async function optionalUser(req) {
   } catch (e) { return null; }
 }
 
+// Wajib admin: tanpa token/token tidak valid -> 401 (masuk dulu),
+// login tapi bukan email admin -> 403. Mengembalikan user bila admin.
+async function requireAdmin(req, res) {
+  const user = await optionalUser(req);
+  if (!user) {
+    json(res, 401, { error: "Masuk akun admin dulu ya.", action: "login" });
+    return null;
+  }
+  if (!isAdminEmail(user.email)) {
+    json(res, 403, { error: "Halaman masukan hanya untuk admin KawanNgaji." });
+    return null;
+  }
+  return user;
+}
+
+async function adminList(req, res) {
+  if (!(await requireAdmin(req, res))) return;
+  try {
+    const rows = await service(
+      "/rest/v1/ngaji_feedback?select=id,category,message,email,status,created_at,page_url" +
+      "&order=created_at.desc&limit=100");
+    const items = Array.isArray(rows) ? rows : [];
+    const counts = { baru: 0, dibaca: 0, selesai: 0, total: items.length };
+    for (const it of items) if (counts[it.status] !== undefined) counts[it.status]++;
+    return json(res, 200, { ok: true, items, counts });
+  } catch (e) {
+    console.error("[feedback-admin]", String(e.message || e).slice(0, 300));
+    return json(res, 502, { error: "Daftar masukan belum bisa dimuat, coba lagi sebentar lagi ya." });
+  }
+}
+
+async function adminStatus(req, res, body) {
+  if (!(await requireAdmin(req, res))) return;
+  const id = String((body && body.id) || "").trim();
+  const status = String((body && body.status) || "").trim().toLowerCase();
+  if (!/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(id)) {
+    return json(res, 400, { error: "Masukan yang dipilih tidak terbaca." });
+  }
+  if (!STATUSES.includes(status)) {
+    return json(res, 400, { error: "Status hanya: baru, dibaca, atau selesai." });
+  }
+  try {
+    const rows = await service(
+      "/rest/v1/ngaji_feedback?id=eq." + encodeURIComponent(id) + "&select=id,status",
+      { method: "PATCH", headers: { Prefer: "return=representation" },
+        body: JSON.stringify({ status }) });
+    if (!rows || !rows[0]) return json(res, 404, { error: "Masukan itu sudah tidak ada." });
+    return json(res, 200, { ok: true, id: rows[0].id, status: rows[0].status });
+  } catch (e) {
+    console.error("[feedback-admin]", String(e.message || e).slice(0, 300));
+    return json(res, 502, { error: "Status belum tersimpan, coba lagi sebentar lagi ya." });
+  }
+}
+
 async function handler(req, res) {
   if (req.method !== "POST") return json(res, 405, { error: "POST saja." });
   if (!SUPABASE_URL() || !env("SUPABASE_SERVICE_ROLE_KEY")) {
@@ -87,6 +156,8 @@ async function handler(req, res) {
   } catch (e) {
     return json(res, 400, { error: "Pesan tidak terbaca, coba kirim lagi ya." });
   }
+  if (body.action === "list") return adminList(req, res);
+  if (body.action === "status") return adminStatus(req, res, body);
   // Honeypot: kolom tersembunyi yang hanya diisi bot. Balas seolah sukses
   // agar bot tidak belajar, tapi jangan simpan apa pun.
   if (String(body.website || "").trim()) {
@@ -134,4 +205,5 @@ async function handler(req, res) {
 }
 
 module.exports = handler;
-module.exports._test = { validate, rateLimited, CATEGORIES, MAX_MESSAGE, hits };
+module.exports._test = { validate, rateLimited, CATEGORIES, MAX_MESSAGE, hits,
+  ADMIN_EMAILS, STATUSES, isAdminEmail };
