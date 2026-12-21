@@ -1617,7 +1617,8 @@ function setBtnLoading(btn,loading,label){
 async function callAi(endpoint,body){
   await BACKEND_CONFIG_PROMISE.catch(function(){ return null; });
   if(!BACKEND_AI_READY) throw aiMakeError(503,"Backend AI belum siap.");
-  var token=aiSessionToken();
+  var fresh = window.refreshNgajiSession ? await window.refreshNgajiSession() : null;
+  var token=(fresh && fresh.access_token) || aiSessionToken();
   if(!token){
     if(window.openAuthModal) window.openAuthModal();
     throw aiMakeError(401,"Masuk akun orang tua dulu ya, lalu coba lagi.");
@@ -1646,6 +1647,38 @@ function aiIsFallback(e){ return e && (e.status===503 || e.status===404); }
   var msg = document.getElementById("authMsg");
   function session(){ try{ return JSON.parse(localStorage.getItem("kawanngaji_session")||"null"); }catch(e){ return null; } }
   function saveSession(s){ if(s) localStorage.setItem("kawanngaji_session", JSON.stringify(s)); else localStorage.removeItem("kawanngaji_session"); }
+  /* Access token Supabase umurnya ±1 jam. Tanpa refresh, UI tetap tampil
+     login dari localStorage tetapi /api/profile kena 401 selamanya:
+     saldo strip dan riwayat kosong. Perbarui sesi pakai refresh_token
+     sebelum memanggil server; gagal refresh = sesi memang berakhir. */
+  var refreshingSession = null;
+  function freshSession(){
+    var s = session();
+    if(!s || !s.access_token) return Promise.resolve(null);
+    if(s.expires_at && Date.now() < s.expires_at - 60000) return Promise.resolve(s);
+    if(!s.refresh_token) return Promise.resolve(s);
+    if(refreshingSession) return refreshingSession;
+    refreshingSession = BACKEND_CONFIG_PROMISE.catch(function(){ return null; }).then(function(){
+      return fetch(SUPABASE_URL+"/auth/v1/token?grant_type=refresh_token", {
+        method:"POST",
+        headers:{ "apikey": SUPABASE_ANON_KEY, "Content-Type":"application/json" },
+        body: JSON.stringify({ refresh_token: s.refresh_token })
+      });
+    }).then(function(r){ return r.json().catch(function(){ return {}; }).then(function(j){
+      if(!r.ok || !j.access_token) throw new Error("refresh gagal");
+      var next = { access_token:j.access_token, refresh_token:j.refresh_token||s.refresh_token,
+        expires_at: Date.now()+(j.expires_in||3600)*1000, user:j.user||s.user };
+      saveSession(next);
+      return next;
+    }); }).catch(function(){
+      saveSession(null); localStorage.removeItem("kawanngaji_topup_code");
+      window.ngajiPurchases = [];
+      render();
+      return null;
+    }).then(function(next){ refreshingSession = null; return next; });
+    return refreshingSession;
+  }
+  window.refreshNgajiSession = freshSession;
   function setMsg(t){ msg.textContent = t||""; }
   function open(){ backdrop.classList.add("open"); setMsg(SUPABASE_ANON_KEY ? "" : "Login belum aktif: anon key Supabase belum dipasang."); render(); }
   function close(){ backdrop.classList.remove("open"); }
@@ -1682,7 +1715,13 @@ function aiIsFallback(e){ return e && (e.status===503 || e.status===404); }
       }); });
   }
   function refreshBalance(){
-    var s = session(); if(!s || !s.access_token) return Promise.resolve();
+    return freshSession().then(function(s){
+    if(!s || !s.access_token){
+      document.getElementById("aiCreditCount").textContent = "–";
+      if(typeof renderPurchaseHistory==="function") renderPurchaseHistory();
+      if(typeof refreshCreditModal==="function") refreshCreditModal();
+      return;
+    }
     /* Saldo + kode top-up diambil lewat server (/api/profile): server yang
        memastikan profil, dompet, dan kode top-up akun ini benar-benar ada
        (akun lama dari web lain belum tentu punya baris ngaji_profiles,
@@ -1695,7 +1734,7 @@ function aiIsFallback(e){ return e && (e.status===503 || e.status===404); }
         return j;
       }); })
       .then(function(j){
-        var bal = (typeof j.balance==="number") ? j.balance : null;
+        var bal = (j.balance===null || j.balance===undefined || isNaN(Number(j.balance))) ? null : Number(j.balance);
         document.getElementById("aiCreditCount").textContent = bal===null ? "–" : bal;
         document.getElementById("authBalanceCount").textContent =
           bal===null ? "belum aktif, tunggu aktivasi admin" : bal+" kredit";
@@ -1712,6 +1751,7 @@ function aiIsFallback(e){ return e && (e.status===503 || e.status===404); }
             "Kode top-up gagal dimuat. Tutup lalu buka lagi menu Kredit ya.";
         }
       });
+    });
   }
   window.refreshNgajiBalance = refreshBalance;
   function submit(){
