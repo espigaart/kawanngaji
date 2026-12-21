@@ -468,6 +468,7 @@
   .btn.disabled{opacity:.55;pointer-events:none;filter:grayscale(.25)}
   .credit-pack:disabled{opacity:.55;cursor:not-allowed}
   .credit-sheet h3{margin:0;font-size:21px}
+  .credit-head{position:sticky;top:0;z-index:3;background:#FFFDF7;margin:-20px -18px 6px;padding:18px 18px 12px;border-bottom:2px solid #F1E9D2;border-radius:28px 28px 0 0}
   .credit-pack{display:flex;justify-content:space-between;align-items:center;gap:10px;width:100%;text-align:left;appearance:none;cursor:pointer;font:inherit;font-weight:800;background:#fff;color:var(--ink-dark);border:2px solid #FDE68A;border-bottom:4px solid var(--honey-gold);border-radius:18px;padding:13px 15px;margin-top:9px;min-height:56px}
   .credit-pack.active{background:#FFFBEB;border-color:var(--honey-gold)}
   .credit-pack b{color:#92400E;white-space:nowrap}
@@ -942,7 +943,7 @@
 </div>
 <div class="credit-modal" id="creditModal" role="dialog" aria-modal="true" aria-labelledby="creditTitle">
   <div class="credit-sheet">
-    <div class="refresh-head"><h3 id="creditTitle">✨ Kredit AI &amp; Donasi Saweria</h3>
+    <div class="refresh-head credit-head"><h3 id="creditTitle">✨ Kredit AI &amp; Donasi Saweria</h3>
       <button class="icon-btn" type="button" id="creditClose" aria-label="Tutup Kredit AI"></button></div>
     <p class="refresh-note">Kredit AI dipakai untuk fitur Ustaz AI. Donasi membantu KawanNgaji tetap gratis untuk anak-anak 🌙</p>
     <div style="display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:6px;background:#fff;border:2px solid #F1E9D2;border-radius:16px;margin:12px 0">
@@ -2961,11 +2962,10 @@ var BACKEND_CONFIG_PROMISE = Promise.resolve(null);
       BACKEND_AI_READY = !!(cfg.aiReady || cfg.backendReady);
       if(cfg.supabaseUrl) SUPABASE_URL = cfg.supabaseUrl;
       if(cfg.supabaseAnonKey) SUPABASE_ANON_KEY = cfg.supabaseAnonKey;
-      if(cfg.saweriaUrl){
-        ["saweriaDonate","saweriaPay","donateCta"].forEach(function(id){
-          var el=document.getElementById(id); if(el) el.href=cfg.saweriaUrl;
-        });
-      }
+      /* Tautan Saweria dikunci ke alamat resmi; override config lain diabaikan. */
+      ["saweriaDonate","saweriaPay","donateCta"].forEach(function(id){
+        var el=document.getElementById(id); if(el) el.href="https://saweria.co/EspigArtStudio";
+      });
       if(BACKEND_AI_READY){
         document.querySelectorAll("[data-ai-note]").forEach(function(el){ el.hidden = true; });
         var hero=document.getElementById("ai7HeroNote");
@@ -4249,6 +4249,9 @@ function maybeAutoDonatePopup(){
   document.getElementById("creditTabBtnRiwayat").addEventListener("click", function(){ showCreditTab("riwayat"); });
   document.getElementById("creditClose").addEventListener("click", closeCreditModal);
   document.getElementById("creditModal").addEventListener("click", function(e){ if(e.target===this) closeCreditModal(); });
+  document.addEventListener("keydown", function(e){
+    if(e.key==="Escape" && document.getElementById("creditModal").classList.contains("open")) closeCreditModal();
+  });
   document.getElementById("footerCredit").addEventListener("click", openCreditModal);
   document.querySelectorAll("#creditPacks .credit-pack").forEach(function(btn){
     btn.addEventListener("click", function(){
@@ -4297,6 +4300,7 @@ function maybeAutoDonatePopup(){
     e.preventDefault();
     deferred=e;
     btn.hidden=false;
+    hint.textContent="Tambahkan ke layar utama/desktop, buka sekali ketuk seperti aplikasi.";
     show();
   });
   window.addEventListener("appinstalled",function(){ deferred=null; hide(); });
@@ -4309,13 +4313,30 @@ function maybeAutoDonatePopup(){
     show();
   }
   btn.addEventListener("click",function(){
-    if(!deferred) return;
+    if(!deferred){
+      hint.textContent="Klik ikon install (\u2295 / monitor) di kanan address bar Chrome/Edge, atau menu \u22EE \u2192 Simpan dan bagikan \u2192 Instal KawanNgaji.";
+      return;
+    }
     deferred.prompt();
     deferred.userChoice.then(function(choice){
       if(choice && choice.outcome==="accepted") hide();
       deferred=null;
     }).catch(function(){ deferred=null; });
   });
+  var isDesktop = window.matchMedia("(min-width:768px)").matches &&
+    !/iphone|ipad|ipod|android/i.test(ua);
+  if(isDesktop && !isIos){
+    var fallbackShown=false;
+    var showFallback=function(){
+      if(fallbackShown || deferred) return;
+      fallbackShown=true;
+      btn.hidden=false;
+      show();
+    };
+    setTimeout(showFallback,4000);
+    window.addEventListener("pointerdown",showFallback,{once:true});
+    window.addEventListener("keydown",showFallback,{once:true});
+  }
   document.getElementById("installClose").addEventListener("click",function(){
     try{ localStorage.setItem("kawanngaji_install_dismissed",String(Date.now())); }catch(e){}
     hide();
