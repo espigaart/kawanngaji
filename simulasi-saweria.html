@@ -48,7 +48,7 @@
   }
   .ringkas b { color: #92400E; }
   label { display: block; font-size: 14px; font-weight: 800; margin-bottom: 8px; }
-  input[type="password"] {
+  input[type="text"] {
     width: 100%;
     font-size: 16px;
     padding: 14px;
@@ -58,7 +58,15 @@
     background: #F8FAFC;
     margin-bottom: 8px;
   }
-  input[type="password"]:focus { border-color: #2DD4BF; background: #ffffff; }
+  input[type="text"]:focus { border-color: #2DD4BF; background: #ffffff; }
+  button.tempel {
+    background: #CCFBF1;
+    color: #134E4A;
+    border-bottom-color: #0D9488;
+    font-size: 15px;
+    padding: 13px;
+    margin-bottom: 10px;
+  }
   .peringatan {
     font-size: 13px;
     line-height: 1.5;
@@ -111,8 +119,9 @@
       Kode akun: <b>NGAJI-5C070A</b>
     </div>
 
-    <label for="streamKey">Stream Key Saweria</label>
-    <input type="password" id="streamKey" placeholder="Tempel Stream Key di sini" autocomplete="off" autocapitalize="off" spellcheck="false">
+    <label for="streamKey">Stream Key / URL Overlay Saweria</label>
+    <input type="text" id="streamKey" placeholder="Tempel URL Overlay utuh atau Stream Key di sini" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false">
+    <button id="tempel" class="tempel" type="button">📋 Tempel dari Clipboard</button>
     <p class="peringatan">
       ⚠️ Jangan bagikan Stream Key ke siapa pun. Key ini tidak disimpan dan tidak
       dikirim ke mana pun — hanya dipakai di browser ini untuk menghitung tanda
@@ -127,8 +136,30 @@
 <script>
 (function () {
   var tombol = document.getElementById("kirim");
+  var tombolTempel = document.getElementById("tempel");
   var inputKey = document.getElementById("streamKey");
   var hasil = document.getElementById("hasil");
+
+  // Terima URL Overlay utuh maupun key saja: ambil nilai setelah streamKey=
+  function ekstrakKey(nilai) {
+    var teks = String(nilai || "").trim();
+    var cocok = teks.match(/streamKey=([^&\s"'<>]+)/i);
+    if (cocok) return decodeURIComponent(cocok[1]).trim();
+    return teks;
+  }
+
+  tombolTempel.addEventListener("click", async function () {
+    try {
+      if (!navigator.clipboard || !navigator.clipboard.readText) throw new Error("clipboard tidak tersedia");
+      var teks = await navigator.clipboard.readText();
+      if (!teks || !teks.trim()) throw new Error("clipboard kosong");
+      inputKey.value = teks.trim();
+      tampil("proses", "✅ Berhasil ditempel. Sekarang klik Kirim Simulasi Top-up.");
+    } catch (err) {
+      inputKey.focus();
+      tampil("gagal", "Clipboard tidak bisa dibaca otomatis bro. Tempel manual ya: tahan lama di kolom Stream Key di atas, lalu pilih Tempel.");
+    }
+  });
 
   function tampil(jenis, teks) {
     hasil.className = jenis;
@@ -152,7 +183,7 @@
   }
 
   tombol.addEventListener("click", async function () {
-    var streamKey = inputKey.value.trim();
+    var streamKey = ekstrakKey(inputKey.value);
     if (!streamKey) {
       tampil("gagal", "Stream Key-nya masih kosong bro. Tempel dulu Stream Key Saweria-nya, baru kirim.");
       inputKey.focus();
