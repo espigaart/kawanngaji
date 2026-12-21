@@ -203,11 +203,21 @@
   .confetti i{position:absolute;top:-14px;width:10px;height:14px;border-radius:3px;animation:fall 1.6s ease-in forwards}
   @keyframes fall{to{transform:translateY(105vh) rotate(560deg);opacity:.15}}
   /* Login orang tua */
-  .auth-backdrop{position:fixed;inset:0;background:rgba(30,41,59,.45);z-index:70;display:none;align-items:flex-end;justify-content:center}
+  .auth-backdrop{position:fixed;inset:0;background:rgba(30,41,59,.45);z-index:70;display:none;align-items:flex-end;justify-content:center;padding-top:calc(16px + env(safe-area-inset-top));box-sizing:border-box}
   .auth-backdrop.open{display:flex}
-  .auth-sheet{background:var(--cream-bg);width:100%;max-width:448px;max-height:92vh;overflow:auto;border-radius:28px 28px 0 0;padding:20px 20px calc(20px + env(safe-area-inset-bottom));box-shadow:0 -12px 32px rgba(30,41,59,.25)}
-  .auth-sheet h2{font-family:"Fredoka",sans-serif;margin:0 0 4px;font-size:22px}
+  .auth-sheet{background:var(--cream-bg);width:100%;max-width:448px;max-height:calc(100vh - 16px - env(safe-area-inset-top));max-height:calc(100dvh - 16px - env(safe-area-inset-top));overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;border-radius:28px 28px 0 0;padding:0 20px calc(24px + env(safe-area-inset-bottom));box-shadow:0 -12px 32px rgba(30,41,59,.25);box-sizing:border-box}
+  .auth-sheet-head{position:sticky;top:0;z-index:2;background:var(--cream-bg);display:flex;align-items:flex-start;justify-content:space-between;gap:12px;padding:20px 0 12px;margin-bottom:12px;border-bottom:2px solid #F1E9D2}
+  .auth-sheet-head>div{min-width:0}
+  .auth-close{appearance:none;cursor:pointer;flex:none;width:44px;height:44px;border-radius:14px;background:#fff;color:var(--ink-dark);border:2px solid #F1E9D2;border-bottom:4px solid #E7DCC0;font-size:20px;font-weight:800;line-height:1;display:flex;align-items:center;justify-content:center}
+  .auth-close:active{transform:translateY(2px);border-bottom-width:2px}
+  .auth-sheet h2{font-family:"Fredoka",sans-serif;margin:0 0 4px;font-size:22px;line-height:1.25}
   .auth-sheet p{margin:0 0 14px;color:var(--ink-muted);font-weight:700;font-size:14px}
+  .auth-sheet-head p{margin:0}
+  @media(min-width:768px){
+    .auth-backdrop{align-items:center;padding:24px}
+    .auth-sheet{max-width:540px;max-height:calc(100vh - 48px);max-height:calc(100dvh - 48px);border-radius:28px;padding:0 28px 28px;box-shadow:0 24px 48px rgba(30,41,59,.28)}
+    .auth-sheet-head{padding-top:24px}
+  }
   .auth-tabs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:14px}
   .auth-tabs button{appearance:none;cursor:pointer;font-family:"Fredoka",sans-serif;font-weight:600;font-size:15px;min-height:48px;border-radius:16px;background:#fff;color:var(--ink-muted);border:2px solid #F1E9D2;border-bottom:4px solid #E7DCC0}
   .auth-tabs button.active{background:var(--lavender-ai);color:#fff;border-color:var(--lavender-ai);border-bottom-color:var(--lavender-shadow)}
@@ -668,8 +678,13 @@
 <!-- LOGIN ORANG TUA -->
 <div class="auth-backdrop" id="authBackdrop" role="dialog" aria-modal="true" aria-labelledby="authTitle">
   <div class="auth-sheet">
-    <h2 id="authTitle">Akun Orang Tua 👨‍👩‍👧</h2>
-    <p id="authSub">Masuk untuk melihat saldo Kredit AI dan menyimpan progres anak.</p>
+    <div class="auth-sheet-head">
+      <div>
+        <h2 id="authTitle">Akun Orang Tua 👨‍👩‍👧</h2>
+        <p id="authSub">Masuk untuk melihat saldo Kredit AI dan menyimpan progres anak.</p>
+      </div>
+      <button class="auth-close" type="button" id="authClose" aria-label="Tutup"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button>
+    </div>
     <div class="auth-balance" id="authBalance" hidden>✨ Saldo Kredit AI: <span id="authBalanceCount">–</span></div>
     <div id="authFormWrap">
       <div class="auth-tabs">
@@ -724,7 +739,6 @@
         <button class="btn ghost" type="button" id="authLogout">Keluar</button>
       </div>
     </div>
-    <div class="auth-actions"><button class="btn ghost" type="button" id="authClose">Tutup</button></div>
     <p class="auth-msg" id="authMsg" role="status"></p>
   </div>
 </div>
