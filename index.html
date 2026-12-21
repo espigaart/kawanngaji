@@ -412,6 +412,39 @@
   .refresh-status{display:none;background:#FFFBEB;border:2px solid #FDE68A;border-bottom:4px solid var(--honey-gold);border-radius:18px;padding:13px 15px;font-weight:800;line-height:1.55;margin-top:14px}
 
   /* ---------- Tahap 7A+7B: UI Fitur AI & Kredit (preview lokal) ---------- */
+
+  /* Maskot kucing pendamping AI Ustaz */
+  .ai-buddy{display:flex;gap:12px;align-items:center;background:linear-gradient(150deg,#1E1B4B,#4C1D95 60%,#0F766E);border:2px solid #fff;border-radius:28px;box-shadow:var(--clay-shadow);padding:14px;margin-bottom:14px;color:#fff;position:relative;overflow:hidden}
+  .ai-buddy::after{content:"✨";position:absolute;right:12px;top:8px;font-size:18px;opacity:.85;pointer-events:none}
+  .ai-buddy-img{width:92px;height:auto;flex:none;filter:drop-shadow(0 10px 14px rgba(0,0,0,.35));animation:mascotFloat 3.2s ease-in-out infinite}
+  .ai-buddy-body{min-width:0;flex:1;position:relative;z-index:1}
+  .ai-buddy-bubble{background:#fff;color:var(--ink-dark);border-radius:18px;border-bottom-left-radius:6px;padding:10px 12px;font-weight:800;font-size:14.5px;line-height:1.5}
+  .ai-buddy-mission{margin:10px 2px;font-weight:800;font-size:13.5px;line-height:1.55;color:#EDE9FE}
+  .ai-buddy-start{width:100%}
+  @media(max-width:400px){.ai-buddy-img{width:76px}.ai-buddy{padding:12px;gap:10px}}
+  .setoran-buddy{display:flex;gap:12px;align-items:center;background:linear-gradient(150deg,#EDE9FE,#EFF6FF);border:2px solid #EDE9FE;border-radius:22px;padding:12px;margin:0 0 12px;position:relative;overflow:visible}
+  .setoran-buddy-img{width:72px;height:auto;flex:none;filter:drop-shadow(0 8px 10px rgba(30,41,59,.2))}
+  .setoran-buddy-text{font-weight:800;font-size:14.5px;line-height:1.55;color:#4C1D95;min-width:0}
+  .setoran-wave{display:none;align-items:flex-end;gap:3px;height:22px;margin-top:6px}
+  .setoran-wave i{width:5px;border-radius:99px;background:var(--lavender-ai);height:8px;animation:buddyWave .7s ease-in-out infinite}
+  .setoran-wave i:nth-child(2){animation-delay:.12s}.setoran-wave i:nth-child(3){animation-delay:.24s}.setoran-wave i:nth-child(4){animation-delay:.36s}.setoran-wave i:nth-child(5){animation-delay:.48s}
+  @keyframes buddyWave{0%,100%{height:7px}50%{height:22px}}
+  .setoran-buddy.listening .setoran-wave{display:flex}
+  .setoran-buddy.listening .setoran-buddy-img{animation:buddyListen 1s ease-in-out infinite}
+  @keyframes buddyListen{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(3deg) translateY(-3px)}}
+  .setoran-buddy.thinking .setoran-buddy-img{animation:buddyThink 1.1s ease-in-out infinite}
+  @keyframes buddyThink{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px) rotate(-2deg)}}
+  .setoran-buddy.success .setoran-buddy-img{animation:buddyJump .65s ease-in-out 3}
+  @keyframes buddyJump{0%,100%{transform:translateY(0) scale(1,1)}35%{transform:translateY(-18px) scale(.95,1.07) rotate(-3deg)}60%{transform:translateY(0) scale(1.07,.92)}80%{transform:translateY(-8px) scale(.98,1.03) rotate(2deg)}}
+  .setoran-buddy.encourage .setoran-buddy-img{animation:buddyNod .8s ease-in-out 2}
+  @keyframes buddyNod{0%,100%{transform:rotate(0)}50%{transform:rotate(-4deg) translateY(2px)}}
+  .buddy-star{position:absolute;left:44px;top:8px;font-size:18px;pointer-events:none;animation:buddyStar 1.4s ease-out forwards;z-index:2}
+  @keyframes buddyStar{0%{opacity:0;transform:translate(0,10px) scale(.6) rotate(0)}20%{opacity:1}100%{opacity:0;transform:translate(var(--dx),-56px) scale(1.25) rotate(160deg)}}
+  .buddy-highlight{outline:4px solid var(--honey-gold);outline-offset:3px}
+  .ai-panel-buddy{padding:10px 12px}
+  .ai-panel-buddy .setoran-buddy-img{width:56px}
+  .ai-panel-buddy .setoran-buddy-text{font-size:13.5px}
+  @media(prefers-reduced-motion:reduce){.ai-buddy-img,.setoran-buddy-img,.setoran-wave i,.buddy-star{animation:none!important}}
   .ai7-hero{background:linear-gradient(150deg,#EDE9FE,#EFF6FF 55%,#FFFBEB);border:2px solid #fff;border-radius:28px;padding:18px;box-shadow:var(--clay-shadow);margin-bottom:14px}
   .ai7-hero h3{margin:0 0 6px;font-size:21px}
   .ai7-hero p{margin:0;font-weight:700;color:#475569;line-height:1.55;font-size:14px}
@@ -729,6 +762,14 @@
       <div class="ico n-violet">✨</div>
       <div><h2>Fitur AI Ustaz</h2><p>Latihan, doa, setoran, rapor &amp; sertifikat</p></div>
     </div>
+    <div class="ai-buddy" id="aiBuddy">
+      <img class="ai-buddy-img" src="mascot/mascot-hero.png" alt="Maskot kucing oren berpeci, teman belajar AI" width="353" height="480">
+      <div class="ai-buddy-body">
+        <div class="ai-buddy-bubble" id="aiBuddyGreeting" role="status">Assalamu'alaikum, Anak Hebat! Aku teman belajarmu 🐱✨</div>
+        <p class="ai-buddy-mission" id="aiBuddyMission">Misi hari ini: setoran 1 ayat ke Ustaz AI 🎙️</p>
+        <button class="btn gold ai-buddy-start" type="button" id="aiBuddyStart">▶️ Mulai Misi</button>
+      </div>
+    </div>
     <div class="ai7-hero">
       <h3>Belajar makin seru bareng Ustaz AI 🌙</h3>
       <p id="ai7HeroNote">Ini tampilan awalnya. Fitur AI di server <b>belum aktif</b>, jadi semua tombol AI di bawah <b>tidak memotong Token/Kredit AI</b>. Yang bisa dicoba sekarang adalah contoh lokalnya di HP ini.</p>
@@ -748,6 +789,7 @@
       <div class="ai7-card" id="renewCard">
         <h3>🔁 Renew Soal &amp; Latihan AI</h3>
         <p class="sub">5 soal baru tiap renew. Biaya saat aktif: <b>1 Token</b>.</p>
+        <div data-ai-buddy="renew"></div>
         <button class="btn ai" type="button" id="renewQuizBtn" style="width:100%">✨ Renew 5 Soal Baru (1 Token)</button>
         <p class="ai7-status" id="renewStatus" role="status"></p>
         <div id="renewQuizBox"></div>
@@ -758,6 +800,7 @@
       <div class="ai7-card" id="doaCard">
         <h3>🤲 Doa &amp; Adab Situasional AI</h3>
         <p class="sub">Pilih situasinya, dapat doa Arab + latin + arti + cerita mini. Biaya saat aktif: <b>1 Token</b>.</p>
+        <div data-ai-buddy="doa"></div>
         <div class="ai7-chips" id="doaChips"></div>
         <div id="doaBox"></div>
         <div class="ai7-note preview-note" data-ai-note>Doa di atas contoh yang sudah disiapkan untuk Ayah/Bunda. Pilihan doa buatan AI segera hadir, Kredit AI tidak berkurang.</div>
@@ -776,6 +819,13 @@
           </select>
         </label>
         <p class="ai7-doa" style="margin:0 0 12px"><span class="arabic font-arabic" dir="rtl" id="setoranArabic">بَ تَ ثَ</span><span class="latin" id="setoranLatin">Ba · Ta · Tsa</span></p>
+        <div class="setoran-buddy" id="setoranBuddy" data-ai-buddy="setoran">
+          <img class="setoran-buddy-img" src="mascot/mascot-hero.png" alt="Maskot kucing mendampingi setoran" width="353" height="480">
+          <div>
+            <div class="setoran-buddy-text" id="setoranBuddyText" role="status">Tekan rekam, baca pelan ya 🎙️</div>
+            <div class="setoran-wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+          </div>
+        </div>
         <button class="btn ai" type="button" id="recordBtn" style="width:100%"><span class="ai7-rec-dot" id="recDot"></span><span id="recordLabel">Mulai Rekam Setoran</span></button>
         <p class="ai7-status" id="recordStatus" role="status">Mikrofon hanya dipakai saat tombol rekam ditekan.</p>
         <audio class="ai7-audio" id="recordAudio" controls hidden></audio>
@@ -786,6 +836,7 @@
       <div class="ai7-card" id="raporCard">
         <h3>📊 Rapor Pintar &amp; Tips 7 Hari AI</h3>
         <p class="sub">Ringkasan belajar anak + tips 7 hari, siap dibagikan ke WhatsApp keluarga. Biaya saat aktif: <b>2 Token</b>.</p>
+        <div data-ai-buddy="rapor"></div>
         <div id="learningHistoryRapor"></div>
         <button class="btn ai" type="button" id="raporBtn" style="width:100%">✨ Buat Rapor Pintar (2 Token)</button>
         <div id="raporBox" style="margin-top:12px"></div>
@@ -800,6 +851,7 @@
       <div class="ai7-card" id="certCard">
         <h3>🏅 Sertifikat Lulus Bab Personal AI</h3>
         <p class="sub">Sertifikat nama anak untuk diunduh sebagai gambar PNG. Biaya saat aktif: <b>2 Token</b>.</p>
+        <div data-ai-buddy="cert"></div>
         <label class="ai7-field">Nama anak
           <input id="certName" type="text" maxlength="32" placeholder="Contoh: Aisyah" autocomplete="off">
         </label>
@@ -965,7 +1017,7 @@
     <a href="#peta"><span class="n-ico">🗺️</span>Peta</a>
     <a href="#hafalan"><span class="n-ico">📖</span>Hafalan</a>
     <a href="#sirah"><span class="n-ico"><svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9z"/></svg></span>Sirah</a>
-    <button type="button" id="navReward"><span class="n-ico">🏆</span>Hadiah</button>
+    <a href="#ai7Section" id="navAiUstaz" aria-label="Fitur AI Ustaz"><span class="n-ico">✨</span>AI Ustaz</a>
     <button type="button" id="navCredit"><span class="n-ico">✨</span>Kredit</button>
     <button type="button" data-feedback-open aria-label="Kritik, Saran dan Laporan Bug"><span class="n-ico">💬</span>Masukan</button>
   </div>
@@ -978,6 +1030,7 @@
     <div class="refresh-head"><h3 id="refreshTitle">Refresh Cerita Baru AI</h3>
       <button class="icon-btn" type="button" id="refreshClose" aria-label="Tutup pilihan cerita"></button></div>
     <p class="refresh-note">Pilih kisah baru yang mau dibuatkan Ustaz AI. Biaya saat fitur aktif: <b>2 Token / Kredit AI</b>, perlu masuk akun orang tua.</p>
+    <div data-ai-buddy="refresh"></div>
     <div id="refreshChoices"></div>
     <div class="refresh-status" id="refreshStatus" role="status"></div>
   </div>
@@ -989,6 +1042,7 @@
     <div class="refresh-head"><h3 id="ustazTitle">💬 Tanya Ustaz AI</h3>
       <button class="icon-btn" type="button" id="ustazClose" aria-label="Tutup Tanya Ustaz"></button></div>
     <p class="refresh-note">Tanya soal ngaji anak, dijawab singkat dan lembut. Biaya saat fitur aktif: <b>1 Token / Kredit AI</b>, perlu masuk akun orang tua.</p>
+    <div data-ai-buddy="ustaz"></div>
     <div class="ai7-chips" id="ustazChips"></div>
     <label class="ai7-field">Pertanyaan Ayah/Bunda
       <textarea id="ustazQuestion" maxlength="300" placeholder="Contoh: Anak saya susah bedakan ح dan ه, gimana latihnya?"></textarea>
@@ -2820,7 +2874,8 @@ function openMateri(world,node){
     claim.addEventListener("click",function(){
       if(nodeDone[node.id]) return;
       coins += node.reward_coins; store.set("coins",coins);
-      soundManager.playCelebration();
+      setAiBuddy("cert","success");
+    soundManager.playCelebration();
       markNodeDone(node.id,3);
       claim.disabled=true; claim.textContent="Peti Sudah Dibuka 🏆";
       toast("🏆 +"+node.reward_coins+" koin! Total "+coins+" koin");
@@ -3270,6 +3325,7 @@ function aiIsFallback(e){ return e && (e.status===503 || e.status===404); }
     document.getElementById("profileBigAvatar").textContent = av;
     document.getElementById("heroGreeting").textContent =
       "Assalamu'alaikum, "+(names.child || "Anak Hebat")+"! 👋";
+    if(window.renderAiBuddy) window.renderAiBuddy();
   }
   function fillProfileForm(){
     var s = session(), names = displayNames(), p = myProfile();
@@ -3466,8 +3522,8 @@ function aiIsFallback(e){ return e && (e.status===503 || e.status===404); }
       }).catch(function(e){ setMsg(e.message); })
       .then(function(){ btn.disabled = false; });
   });
-  document.getElementById("navReward").addEventListener("click",function(){
-    toast("🏆 Bintangmu: "+stars+" ⭐ · Koin: "+coins+" 🪙");
+  document.getElementById("navAiUstaz").addEventListener("click",function(){
+    if(window.renderAiBuddy) window.renderAiBuddy();
   });
   window.openAuthModal = open;
   render(); refreshBalance();
@@ -3570,6 +3626,7 @@ function renderSirahCatalog(){
 }
 var REFRESH_CHOICES = ["Acak Kisah Nabi Baru","Nabi Nuh AS","Nabi Yusuf AS","Nabi Musa AS","Nabi Yunus AS","Nabi Ismail AS","Nabi Dawud AS","Akhlak Rasulullah SAW"];
 function openRefreshModal(){
+  setAiBuddy("refresh","ready");
   var modal = document.getElementById("refreshModal");
   var box = document.getElementById("refreshChoices");
   var status = document.getElementById("refreshStatus");
@@ -3582,15 +3639,18 @@ function openRefreshModal(){
     b.addEventListener("click",async function(){
       status.style.display = "block";
       var buttons=box.querySelectorAll("button"); buttons.forEach(function(x){ x.disabled=true; });
+      setAiBuddy("refresh","thinking");
       status.textContent = "Ustaz AI sedang membuat cerita baru… (2 Token bila berhasil)";
       try{
         var result=await callAi("/api/ai/generate-sirah",{choice:choice,existingTitles:allSirahStories().map(function(st){ return st.title; })});
         var story=Object.assign({},result,{id:"ai-"+Date.now(),reward_coins:20,theme_color:"#A78BFA"});
         var saved=store.get("aiSirahStories",[]); if(!Array.isArray(saved)) saved=[];
         saved.unshift(story); store.set("aiSirahStories",saved);
+        setAiBuddy("refresh","success");
         renderSirahCatalog(); closeRefreshModal(); openSirah(story.id);
         toast("🌙 Cerita AI baru siap dibaca!");
       }catch(e){
+        setAiBuddy("refresh","encourage");
         status.textContent = aiIsFallback(e)
           ? "Pilihanmu: "+choice+". Cerita baru buatan AI belum tersambung, jadi belum ada cerita baru dibuat dan Kredit AI tidak berkurang. Nanti Ayah/Bunda masuk akun, saldo minimal 2 kredit, cerita baru tersimpan di Cerita AI Koleksiku."
           : e.message;
@@ -3882,7 +3942,7 @@ function answerSirahQuiz(btn){
 document.querySelectorAll("nav a, nav button").forEach(function(a){
   a.addEventListener("click",function(){
     if(a.getAttribute("href")==="#sirah") return;
-    if(sirahStory && a.tagName==="A") closeSirah();
+    if(sirahStory && a.tagName==="A") closeSirah({skipScroll:true});
     else if(sirahStory) clearSirahChrome();
   });
 });
@@ -3971,12 +4031,15 @@ function renderAiRenewQuiz(questions){
 async function doRenewQuiz(btn){
   var status=document.getElementById("renewStatus");
   setBtnLoading(btn,true,"Ustaz AI membuat soal…");
+  setAiBuddy("renew","thinking");
   status.textContent="Membuat 5 soal baru… (1 Token bila berhasil)";
   try{
     var result=await callAi("/api/ai/renew-quiz",{topic:"hijaiyah",previousQuestions:renewPrevQuestions});
     renderAiRenewQuiz(result.questions);
+    setAiBuddy("renew","success");
     status.textContent="✨ 5 soal baru dari Ustaz AI siap! 1 Token terpotong.";
   }catch(e){
+    setAiBuddy("renew","encourage");
     if(aiIsFallback(e)){ renderRenewQuiz(); status.textContent=ai7NotActive("/api/ai/renew-quiz",1)+" Ini 5 soal contoh lokal baru:"; }
     else status.textContent=e.message;
   }finally{ setBtnLoading(btn,false); }
@@ -4010,11 +4073,14 @@ function renderDoa(id){
 async function doDoa(d,btn){
   document.querySelectorAll("#doaChips .ai7-chip").forEach(function(c){ c.classList.toggle("active",c===btn); });
   setBtnLoading(btn,true,"Sebentar…");
+  setAiBuddy("doa","thinking");
   try{
     var result=await callAi("/api/ai/situational-doa",{situation:d.label.replace(/^[^ ]+ /,"")});
     renderDoaData(result,result.title);
+    setAiBuddy("doa","success");
     toast("🤲 Doa dari Ustaz AI siap! 1 Token terpotong.");
   }catch(e){
+    setAiBuddy("doa","encourage");
     renderDoa(d.id);
     if(aiIsFallback(e)) toast("Backend AI belum siap, ini contoh doa lokal. Kredit AI tidak berkurang.");
     else toast(e.message);
@@ -4066,13 +4132,16 @@ function showUstazAnswer(text){
   });
   document.getElementById("ustazSend").addEventListener("click", async function(){
     var q = document.getElementById("ustazQuestion").value.trim();
-    if(!q){ showUstazAnswer("Tulis pertanyaannya dulu ya, atau ketuk salah satu contoh pertanyaan di atas."); return; }
+    if(!q){ setAiBuddy("ustaz","encourage"); showUstazAnswer("Tulis pertanyaannya dulu ya, atau ketuk salah satu contoh pertanyaan di atas."); return; }
     setBtnLoading(this,true,"Ustaz AI menjawab…");
+    setAiBuddy("ustaz","thinking");
     try{
       var result=await callAi("/api/ai/ask-ustaz",{question:q});
       showUstazAnswer(result.answer);
+      setAiBuddy("ustaz","success");
       document.getElementById("ustazNotice").hidden=true;
     }catch(e){
+      setAiBuddy("ustaz","encourage");
       showUstazAnswer(aiIsFallback(e)
         ? ai7NotActive("/api/ai/ask-ustaz",1)+" Pertanyaanmu belum dikirim ke mana-mana. Coba contoh pertanyaan di atas untuk melihat contoh jawabannya."
         : e.message);
@@ -4083,6 +4152,140 @@ function showUstazAnswer(text){
     speakIdChunks(ustazLastAnswer, 0.95);
   });
 })();
+
+
+/* --- Maskot kucing pendamping AI Ustaz: sapa nama anak, misi dari
+   progres, dan state setoran (siap/mendengarkan/mikir/berhasil/
+   menyemangati). Murni tampilan, tidak memotong token. --- */
+function aiChildName(){
+  try{
+    var c = JSON.parse(localStorage.getItem("kawanngaji_profile")||"null");
+    if(c && c.child_name) return String(c.child_name).trim();
+  }catch(e){}
+  var pill = document.getElementById("profilePillName");
+  var n = pill ? pill.textContent.trim() : "";
+  return (n && n!=="Anak Hebat" && n!=="Pengguna") ? n : "Anak Hebat";
+}
+var aiBuddyMissionTarget = "setoranCard";
+function renderAiBuddy(){
+  var greet = document.getElementById("aiBuddyGreeting");
+  var mission = document.getElementById("aiBuddyMission");
+  var start = document.getElementById("aiBuddyStart");
+  if(!greet || !mission || !start) return;
+  var name = aiChildName();
+  greet.textContent = "Assalamu'alaikum, "+name+"! Aku teman belajarmu 🐱✨";
+  var heardCount = Object.keys(heard||{}).filter(function(k){ return heard[k]; }).length;
+  var juzDone = 0;
+  try{ juzDone = historyProgress().juzDone; }catch(e){}
+  if(heardCount < 7){
+    aiBuddyMissionTarget = "renewCard";
+    mission.textContent = "🎯 Misi hari ini: jawab 5 soal huruf baru bareng Ustaz AI. Kamu pasti bisa, "+name+"!";
+    start.textContent = "▶️ Mulai Renew Soal";
+  } else if(juzDone < 38){
+    aiBuddyMissionTarget = "setoranCard";
+    mission.textContent = "🎯 Misi hari ini: setoran 1 ayat ke Ustaz AI. Baca pelan-pelan ya, "+name+"!";
+    start.textContent = "▶️ Mulai Setoran";
+  } else {
+    aiBuddyMissionTarget = "renewCard";
+    mission.textContent = "🎯 Misi hari ini: MasyaAllah hafalanmu hebat! Lanjut 5 soal baru ya, "+name+"!";
+    start.textContent = "▶️ Mulai Renew Soal";
+  }
+}
+window.renderAiBuddy = renderAiBuddy;
+document.getElementById("aiBuddyStart").addEventListener("click",function(){
+  var card = document.getElementById(aiBuddyMissionTarget);
+  if(!card) return;
+  card.scrollIntoView({behavior:"smooth",block:"start"});
+  var btn = document.getElementById(aiBuddyMissionTarget==="renewCard" ? "renewQuizBtn" : "recordBtn");
+  if(btn){
+    btn.classList.add("buddy-highlight");
+    setTimeout(function(){ btn.classList.remove("buddy-highlight"); }, 2200);
+  }
+});
+/* Satu komponen maskot untuk SEMUA panel AI berkredit:
+   panduan langkah (ready) -> mikir (thinking) -> senang+selamat
+   (success) / menyemangati (encourage). Setoran menambah listening.
+   Panel cukup punya <div data-ai-buddy="kunci"></div>. */
+var AI_BUDDIES = {
+  renew:{ guide:"Ketuk tombol Renew, nanti aku buatkan 5 soal baru. Jawab pelan-pelan ya, {name}! 📝",
+    thinking:"Ustaz AI lagi membuat soal baru… 🤔",
+    success:"Selamat {name}, 5 soal barumu siap! Ayo jawab satu-satu 🎉⭐",
+    encourage:"Soal AI-nya belum keluar, {name}. Ini soal contoh dulu ya, tetap semangat! 💪🐱" },
+  ustaz:{ guide:"Tulis pertanyaanmu atau ketuk contohnya, lalu kirim. Aku bantu jawab ya 💬",
+    thinking:"Ustaz AI lagi memikirkan jawabannya… 🤔",
+    success:"Selamat, jawabannya siap! Alhamdulillah, baca bareng Ayah/Bunda ya 🎉",
+    encourage:"Jawabannya belum keluar. Coba kirim lagi sebentar ya, tetap semangat! 💪🐱" },
+  doa:{ guide:"Pilih situasinya, nanti aku carikan doanya. Baca bareng Ayah/Bunda ya, {name} 🤲",
+    thinking:"Ustaz AI lagi mencarikan doanya… 🤔",
+    success:"Selamat {name}, doanya siap! Yuk baca dan hafalkan pelan-pelan 🎉🤲",
+    encourage:"Doa AI-nya belum keluar, {name}. Ini contoh doanya dulu ya, tetap semangat! 💪🐱" },
+  setoran:{ guide:"Tekan rekam, baca pelan ya 🎙️",
+    listening:"Aku mendengarkan… baca pelan-pelan ya, {name} 👂",
+    thinking:"Ustaz AI lagi dengarkan… 🤔",
+    success:"MasyaAllah, hebat {name}! Selamat ya, kamu dapat {stars} bintang! 🎉⭐",
+    encourage:"Bagus, {name} sudah berani! Coba sekali lagi pelan-pelan ya, kamu pasti bisa 💪🐱" },
+  refresh:{ guide:"Pilih kisah yang mau dibuatkan, nanti aku siapkan cerita barunya 🌙",
+    thinking:"Ustaz AI lagi menulis cerita baru… 🤔",
+    success:"Selamat {name}, cerita barumu siap dibaca! 🎉🌙",
+    encourage:"Ceritanya belum jadi. Coba lagi sebentar ya, tetap semangat! 💪🐱" },
+  rapor:{ guide:"Ketuk Buat Rapor, nanti aku rangkum belajarmu + tips 7 hari, {name} 📊",
+    thinking:"Ustaz AI lagi menyusun rapormu… 🤔",
+    success:"Selamat {name}, rapormu siap! Kamu hebat sudah rajin belajar 🎉⭐",
+    encourage:"Rapor AI-nya belum keluar, {name}. Ini ringkasan belajarmu dulu ya, tetap semangat! 💪🐱" },
+  cert:{ guide:"Isi nama dan babnya, lalu ketuk Unduh. Sertifikatmu kubuatkan spesial, {name} 🏅",
+    thinking:"Ustaz AI lagi membuat sertifikatmu… 🤔",
+    success:"Selamat {name}! Sertifikatmu jadi, kamu hebat! 🎉🏅",
+    encourage:"Sertifikatnya belum jadi. Coba ketuk Unduh lagi ya, tetap semangat! 💪🐱" }
+};
+function buddyStarBurst(box){
+  if(!box) return;
+  for(var i=0;i<14;i++){
+    var st = document.createElement("span");
+    st.className = "buddy-star";
+    st.textContent = i%3===0 ? "✨" : "⭐";
+    st.style.left = (24 + Math.random()*70)+"px";
+    st.style.setProperty("--dx", Math.round(-70 + Math.random()*150)+"px");
+    st.style.animationDelay = (Math.random()*0.35)+"s";
+    box.appendChild(st);
+    (function(el){ setTimeout(function(){ el.remove(); }, 2100); })(st);
+  }
+}
+function mountAiBuddies(){
+  document.querySelectorAll("[data-ai-buddy]").forEach(function(box){
+    if(box.getAttribute("data-buddy-mounted")) return;
+    box.setAttribute("data-buddy-mounted","1");
+    if(box.id !== "setoranBuddy"){
+      box.className = "setoran-buddy ai-panel-buddy";
+      box.innerHTML = '<img class="setoran-buddy-img" src="mascot/mascot-hero.png" alt="Maskot kucing pendamping AI" width="353" height="480">'
+        + '<div><div class="setoran-buddy-text" role="status"></div>'
+        + '<div class="setoran-wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div></div>';
+    }
+    setAiBuddy(box.getAttribute("data-ai-buddy"), "ready");
+  });
+}
+function setAiBuddy(key, state, starCount){
+  var box = document.querySelector('[data-ai-buddy="'+key+'"]');
+  var cfg = AI_BUDDIES[key];
+  if(!box || !cfg) return;
+  var text = box.querySelector(".setoran-buddy-text");
+  if(!text) return;
+  var name = aiChildName();
+  box.classList.remove("listening","thinking","success","encourage");
+  if(state && state!=="ready") box.classList.add(state);
+  var tpl = cfg[state] || cfg.guide;
+  text.textContent = tpl.replace("{name}", name).replace("{stars}", starCount||2);
+  if(state==="success"){
+    buddyStarBurst(box);
+    if(key==="setoran"){
+      var mission = document.getElementById("aiBuddyMission");
+      if(mission) mission.textContent = "✅ Misi hari ini selesai, "+name+"! Besok kita belajar lagi ya 🐱✨";
+    }
+  }
+}
+function setSetoranBuddy(state, starCount){ setAiBuddy("setoran", state, starCount); }
+mountAiBuddies();
+renderAiBuddy();
+setSetoranBuddy("ready");
 
 /* --- 7B: Setoran Suara (rekam lokal, belum dinilai AI) --- */
 var SETORAN = {
@@ -4101,6 +4304,7 @@ function stopRecordTracks(){
   if(recordTimer){ clearInterval(recordTimer); recordTimer = null; }
 }
 document.getElementById("setoranTarget").addEventListener("change", function(){
+  setSetoranBuddy("ready");
   var t = SETORAN[this.value] || SETORAN.iqro;
   document.getElementById("setoranArabic").textContent = t.arabic;
   document.getElementById("setoranLatin").textContent = t.latin;
@@ -4136,6 +4340,7 @@ document.getElementById("recordBtn").addEventListener("click", function(){
   var status = document.getElementById("recordStatus");
   if(mediaRecorder && mediaRecorder.state==="recording"){ mediaRecorder.stop(); return; }
   if(!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia || typeof MediaRecorder==="undefined"){
+    setSetoranBuddy("encourage");
     status.textContent = "Browser ini belum mendukung rekaman suara. Coba buka di Safari/Chrome terbaru ya. Kredit AI tidak berkurang.";
     return;
   }
@@ -4155,6 +4360,7 @@ document.getElementById("recordBtn").addEventListener("click", function(){
       audio.src = recordUrl; audio.hidden = false;
       var key = document.getElementById("setoranTarget").value;
       var t = SETORAN[key] || SETORAN.iqro;
+      setSetoranBuddy("thinking");
       status.textContent = "Rekaman selesai ("+recordSeconds+" detik). Ustaz AI menilai bacaan… ("+t.token+" Token bila berhasil)";
       try{
         var base64, sendMime = "audio/wav";
@@ -4174,14 +4380,18 @@ document.getElementById("recordBtn").addEventListener("click", function(){
         var starCount = Math.max(1, Math.min(3, Number(result.stars)||1));
         status.textContent = "⭐".repeat(starCount)+" "+(result.praise||"MasyaAllah, sudah berani setoran!")+(result.tip?" Tips: "+result.tip:"")
           +(result.passed?" Lulus, MasyaAllah! 🏆":" Terus berlatih ya 💪")+" ("+t.token+" Token terpotong)";
+        if(starCount>=2) setSetoranBuddy("success", starCount);
+        else setSetoranBuddy("encourage");
         if(result.passed) confetti();
       }catch(e){
+        setSetoranBuddy("encourage");
         status.textContent = "Rekaman selesai ("+recordSeconds+" detik), dengarkan ulang di bawah ya. "
           +(aiIsFallback(e) ? ai7NotActive("/api/ai/evaluate-recitation",t.token)+" Rekaman tidak diunggah dan belum dinilai AI." : e.message);
       }
     };
     mediaRecorder.start();
     setRecordUi(true);
+    setSetoranBuddy("listening");
     status.textContent = "Merekam… bacakan pelan-pelan, maks 20 detik.";
     recordTimer = setInterval(function(){
       recordSeconds++;
@@ -4191,6 +4401,7 @@ document.getElementById("recordBtn").addEventListener("click", function(){
   }).catch(function(){
     soundManager.unduck("record");
     stopRecordTracks(); setRecordUi(false);
+    setSetoranBuddy("encourage");
     status.textContent = "Izin mikrofon belum diberikan. Ketuk Izinkan/Allow saat browser bertanya, lalu coba lagi. Kredit AI tidak berkurang.";
   });
 });
@@ -4235,6 +4446,7 @@ function renderLocalRapor(){
 }
 document.getElementById("raporBtn").addEventListener("click", async function(){
   setBtnLoading(this,true,"Ustaz AI menyusun rapor…");
+  setAiBuddy("rapor","thinking");
   try{
     var r=await callAi("/api/ai/weekly-report",{progress:progressSnapshot()});
     var text="🌙 Rapor Ngaji Anak Hebat — KawanNgaji\n"+r.summary
@@ -4242,8 +4454,10 @@ document.getElementById("raporBtn").addEventListener("click", async function(){
       +"\n\n🎯 Fokus berikutnya: "+(r.focus_next||"")
       +"\n\nTips 7 hari:\n"+(r.seven_day_tips||[]).join("\n")
       +"\n\nBelajar ngaji sambil berpetualang di https://kawanngaji.vercel.app";
+    setAiBuddy("rapor","success");
     showRapor(text,"✨ Rapor dari Ustaz AI siap! 2 Token terpotong.");
   }catch(e){
+    setAiBuddy("rapor","encourage");
     if(aiIsFallback(e)) renderLocalRapor();
     else document.getElementById("raporBox").innerHTML='<p class="ai7-status">'+escHtml(e.message)+'</p>';
   }finally{ setBtnLoading(this,false); }
@@ -4307,6 +4521,7 @@ document.getElementById("certBab").addEventListener("change", drawCertificate);
 document.getElementById("certDownload").addEventListener("click", async function(){
   var btn=this, aiUsed=false;
   setBtnLoading(btn,true,"Ustaz AI membuat sertifikat…");
+  setAiBuddy("cert","thinking");
   try{
     var result=await callAi("/api/ai/certificate",{
       childName:document.getElementById("certName").value.trim()||"Anak Hebat",
@@ -4314,6 +4529,7 @@ document.getElementById("certDownload").addEventListener("click", async function
     certMessage=result.message||""; aiUsed=true;
   }catch(e){
     if(!aiIsFallback(e)){
+      setAiBuddy("cert","encourage");
       document.getElementById("certStatus").textContent=e.message;
       setBtnLoading(btn,false); return;
     }
@@ -4324,7 +4540,7 @@ document.getElementById("certDownload").addEventListener("click", async function
   var canvas = document.getElementById("certCanvas");
   var name = (document.getElementById("certName").value.trim() || "anak-hebat").toLowerCase().replace(/[^a-z0-9]+/g,"-");
   function save(blob){
-    if(!blob){ document.getElementById("certStatus").textContent = "Belum bisa membuat PNG di browser ini. Coba screenshot sertifikatnya ya."; return; }
+    if(!blob){ setAiBuddy("cert","encourage"); document.getElementById("certStatus").textContent = "Belum bisa membuat PNG di browser ini. Coba screenshot sertifikatnya ya."; return; }
     var url = URL.createObjectURL(blob);
     var a = document.createElement("a");
     a.href = url; a.download = "sertifikat-kawanngaji-"+name+".png";
