@@ -551,6 +551,18 @@
   .sound-toggle:active{transform:translateY(2px);border-bottom-width:2px}
   .sound-toggle .icon-svg{width:23px;height:23px}
   .sound-toggle[aria-pressed="true"]{background:#ECFDF5;border-color:var(--mint-primary);border-bottom-color:var(--mint-shadow)}
+  .sound-wrap{position:relative;flex:none}
+  .sound-panel{position:absolute;right:0;top:calc(100% + 8px);z-index:60;width:min(252px,calc(100vw - 28px));background:#fff;border:2px solid #F1E9D2;border-bottom:5px solid #E7DCC0;border-radius:20px;box-shadow:0 18px 38px -14px rgba(30,41,59,.35);padding:12px}
+  .sound-panel[hidden]{display:none}
+  .sound-panel h2{margin:0 2px 9px;font-size:16px;line-height:1.2}
+  .sound-option{appearance:none;cursor:pointer;width:100%;min-height:52px;display:flex;align-items:center;gap:9px;text-align:left;font:inherit;font-weight:800;color:var(--ink-dark);background:#FFFDF7;border:2px solid #F1E9D2;border-bottom:4px solid #E7DCC0;border-radius:15px;padding:8px 10px;margin-top:7px}
+  .sound-option:active{transform:translateY(2px);border-bottom-width:2px}
+  .sound-option .sound-name{flex:1;min-width:0}
+  .sound-option .sound-name small{display:block;color:var(--ink-muted);font-size:11.5px;line-height:1.3;margin-top:1px}
+  .sound-state{flex:none;min-width:52px;text-align:center;border-radius:999px;padding:4px 8px;background:#F1F5F9;color:#64748B;font-size:12px}
+  .sound-option[aria-pressed="true"]{background:#ECFDF5;border-color:var(--mint-primary);border-bottom-color:var(--mint-shadow)}
+  .sound-option[aria-pressed="true"] .sound-state{background:var(--mint-primary);color:#fff}
+  .sound-panel-note{margin:9px 2px 1px;color:var(--ink-muted);font-size:12px;font-weight:700;line-height:1.45}
   .hero-mascot,.sirah-hero-mascot{pointer-events:auto;cursor:pointer;-webkit-user-select:none;user-select:none}
   .sirah-sleep-mascot img{cursor:pointer}
   @keyframes mascotSquish{0%{transform:translateY(0) scale(1,1)}30%{transform:translateY(-16px) scale(.94,1.08) rotate(-3deg)}55%{transform:translateY(0) scale(1.08,.9)}75%{transform:translateY(-7px) scale(.98,1.04) rotate(2deg)}100%{transform:translateY(0) scale(1,1)}}
@@ -576,7 +588,23 @@
       <h1>Kawan<span>Ngaji</span></h1>
       <p>Belajar ngaji sambil berpetualang</p>
     </div>
-    <button class="sound-toggle" type="button" id="soundToggle" aria-pressed="false" aria-label="Nyalakan musik dan suara" title="Musik &amp; suara: mati"></button>
+    <div class="sound-wrap" id="soundWrap">
+      <button class="sound-toggle" type="button" id="soundToggle" aria-haspopup="true" aria-expanded="false" aria-controls="soundPanel" aria-label="Atur musik latar dan efek suara" title="Atur musik latar &amp; efek suara"></button>
+      <div class="sound-panel" id="soundPanel" role="group" aria-label="Pengaturan musik latar dan efek suara" hidden>
+        <h2>Suara</h2>
+        <button class="sound-option" type="button" id="musicToggle" aria-pressed="false">
+          <span aria-hidden="true">🎵</span>
+          <span class="sound-name">Musik latar<small>Musik lembut saat belajar</small></span>
+          <span class="sound-state" id="musicState">Mati</span>
+        </button>
+        <button class="sound-option" type="button" id="sfxToggle" aria-pressed="true">
+          <span aria-hidden="true">🔊</span>
+          <span class="sound-name">Efek klik<small>Bunyi tombol, benar, dan hadiah</small></span>
+          <span class="sound-state" id="sfxState">Nyala</span>
+        </button>
+        <p class="sound-panel-note">Suara belajar, murottal, dan cerita selalu bunyi.</p>
+      </div>
+    </div>
   </div>
   <div class="status-bar" aria-label="Status belajar">
     <button class="pill" type="button" id="profilePill" title="Profil pengguna" aria-haspopup="dialog"><span class="avatar" id="profileAvatar">🧒</span><span id="profilePillName">Anak Hebat</span></button>
@@ -1231,8 +1259,8 @@ function confetti(){
 
 /* ---------- Suara belajar (Web Speech) ----------
    PENTING: suara belajar (Sirah, Iqro, Arab, Ustaz) SELALU bunyi,
-   tidak terpengaruh toggle musik/SFX di header. Toggle itu hanya
-   mengatur BGM + efek; soundManager.duck() hanya menjeda BGM.
+   tidak terpengaruh toggle musik/efek di header. Toggle itu hanya
+   mengatur BGM dan efek secara terpisah; duck() hanya menjeda BGM.
    Nama indonesianVoice/arabicVoice adalah VARIABEL voice terpilih —
    jangan buat fungsi dengan nama yang sama, keduanya saling menimpa
    dan panggilan indonesianVoice() melempar TypeError (suara hilang). */
@@ -1360,7 +1388,7 @@ function speakIndonesian(text,rate){
 }
 /* Teks Indonesia panjang (jawaban Ustaz) dibaca per kalimat agar
    tidak berhenti di tengah; suara belajar tetap bunyi walau
-   musik/SFX header mati. */
+   musik/efek header mati. */
 function speakIdChunks(text,rate){
   soundManager.duck("speech");
   if(typeof stopIqroAudio==="function") stopIqroAudio();
@@ -2953,12 +2981,18 @@ if(document.fonts && document.fonts.ready) document.fonts.ready.then(drawPaths);
 
 
 /* ---------- soundManager: SFX ceria + BGM lembut (Web Audio API) ----------
-   Prioritas file MP3 di /audio/sfx/*.mp3 bila tersedia; bila belum ada,
-   otomatis fallback oscillator lembut tanpa error. BGM default MATI,
-   preferensi tersimpan, dan WAJIB auto-pause saat bacaan/rekaman berjalan. */
+   Musik latar dan efek suara punya toggle + preferensi TERPISAH.
+   Default: musik MATI, efek NYALA. Prioritas file MP3 di
+   /audio/sfx/*.mp3 bila tersedia; bila belum ada, otomatis fallback
+   oscillator lembut tanpa error. BGM WAJIB auto-pause saat
+   bacaan/rekaman berjalan. Suara belajar tidak diatur di sini. */
 var soundManager = (function(){
-  var pref = store.get("soundPref",null);
-  var enabled = !!(pref && pref.enabled); /* default mati */
+  var legacyPref = store.get("soundPref",null);
+  var legacyEnabled = legacyPref && typeof legacyPref.enabled === "boolean" ? legacyPref.enabled : null;
+  var musicPref = store.get("musicPref",null);
+  var sfxPref = store.get("sfxPref",null);
+  var musicEnabled = typeof musicPref === "boolean" ? musicPref : (legacyEnabled !== null ? legacyEnabled : false);
+  var sfxEnabled = typeof sfxPref === "boolean" ? sfxPref : (legacyEnabled !== null ? legacyEnabled : true);
   var ctx = null, master = null;
   var mp3Missing = {};
   var blockers = {}; /* alasan BGM jeda: murottal/iqro/speech/sirah/record */
@@ -2979,7 +3013,10 @@ var soundManager = (function(){
   }
   /* iOS Safari: AudioContext dibuat/dibangunkan setelah sentuhan pertama */
   ["pointerdown","touchstart","keydown"].forEach(function(ev){
-    document.addEventListener(ev,function(){ if(enabled){ ensureCtx(); if(!bgmWanted){ bgmWanted = true; refreshBgm(); } } },{passive:true});
+    document.addEventListener(ev,function(){
+      if(sfxEnabled || musicEnabled) ensureCtx();
+      if(musicEnabled && !bgmWanted){ bgmWanted = true; refreshBgm(); }
+    },{passive:true});
   });
   function tone(freq,dur,delay,type,vol,glideTo){
     var c = ensureCtx(); if(!c || !master) return;
@@ -3006,15 +3043,15 @@ var soundManager = (function(){
     }
   };
   function playSfx(name){
-    if(!enabled || blocked()) return; /* efek tidak menimpa bacaan/rekaman */
+    if(!sfxEnabled || blocked()) return; /* efek tidak menimpa bacaan/rekaman */
     var url = SFX_FILES[name];
     if(url && !mp3Missing[url]){
       fetch(url,{method:"HEAD",cache:"force-cache"}).then(function(r){
         if(!r.ok) throw new Error("sfx tidak ada");
-        if(!enabled || blocked()) return; /* bacaan mulai duluan: efek batal */
+        if(!sfxEnabled || blocked()) return; /* bacaan mulai duluan: efek batal */
         var a = new Audio(url); a.volume = 0.85;
         return a.play();
-      }).catch(function(){ mp3Missing[url] = true; if(enabled && !blocked() && SYNTH[name]) SYNTH[name](); });
+      }).catch(function(){ mp3Missing[url] = true; if(sfxEnabled && !blocked() && SYNTH[name]) SYNTH[name](); });
       return;
     }
     if(SYNTH[name]) SYNTH[name]();
@@ -3025,7 +3062,7 @@ var soundManager = (function(){
     bgmMode = "synth";
     var notes = [523,587,659,784,659,587,440,523]; /* pentatonik lembut */
     var playNote = function(){
-      if(!enabled || !bgmWanted || blocked()) return;
+      if(!musicEnabled || !bgmWanted || blocked()) return;
       tone(notes[bgmStep%notes.length],1.6,0,"sine",0.022);
       tone(notes[bgmStep%notes.length]/2,1.6,0,"triangle",0.012);
       bgmStep++;
@@ -3035,7 +3072,7 @@ var soundManager = (function(){
   }
   function stopBgmSynth(){ if(bgmTimer){ clearInterval(bgmTimer); bgmTimer = null; } if(bgmMode==="synth") bgmMode = null; }
   function startBgm(){
-    if(!enabled || !bgmWanted || blocked()) return;
+    if(!musicEnabled || !bgmWanted || blocked()) return;
     if(bgmMode==="mp3" && bgmAudio && !bgmAudio.paused) return;
     if(bgmMode==="synth" && bgmTimer) return;
     var url = "/audio/sfx/bgm-soft.mp3";
@@ -3043,7 +3080,7 @@ var soundManager = (function(){
     var gen = ++bgmGen;
     fetch(url,{method:"HEAD",cache:"force-cache"}).then(function(r){
       if(!r.ok) throw new Error("bgm tidak ada");
-      if(gen!==bgmGen || !enabled || !bgmWanted || blocked()) return;
+      if(gen!==bgmGen || !musicEnabled || !bgmWanted || blocked()) return;
       if(!bgmAudio){ bgmAudio = new Audio(url); bgmAudio.loop = true; }
       bgmAudio.volume = 0.15;
       bgmMode = "mp3";
@@ -3057,23 +3094,47 @@ var soundManager = (function(){
     stopBgmSynth();
   }
   function refreshBgm(){
-    if(enabled && bgmWanted && !blocked()) startBgm();
+    if(musicEnabled && bgmWanted && !blocked()) startBgm();
     else pauseBgm();
   }
   function renderToggle(){
     var btn = document.getElementById("soundToggle");
-    if(!btn) return;
-    btn.innerHTML = iconSvg(enabled ? "volume2" : "volumeX");
-    btn.setAttribute("aria-pressed",enabled ? "true" : "false");
-    btn.setAttribute("aria-label",enabled ? "Matikan musik latar dan efek suara" : "Nyalakan musik latar dan efek suara");
-    btn.title = enabled ? "Musik latar & efek: nyala (suara belajar tetap bunyi)" : "Musik latar & efek: mati (suara belajar tetap bunyi)";
+    var musicBtn = document.getElementById("musicToggle");
+    var sfxBtn = document.getElementById("sfxToggle");
+    var musicState = document.getElementById("musicState");
+    var sfxState = document.getElementById("sfxState");
+    if(btn){
+      var anyOn = musicEnabled || sfxEnabled;
+      btn.innerHTML = iconSvg(anyOn ? "volume2" : "volumeX");
+      btn.setAttribute("aria-pressed",anyOn ? "true" : "false");
+      btn.setAttribute("aria-label","Atur musik latar dan efek suara. Musik "+(musicEnabled ? "nyala" : "mati")+", efek "+(sfxEnabled ? "nyala" : "mati"));
+      btn.title = "🎵 Musik: "+(musicEnabled ? "nyala" : "mati")+" · 🔊 Efek: "+(sfxEnabled ? "nyala" : "mati");
+    }
+    if(musicBtn){
+      musicBtn.setAttribute("aria-pressed",musicEnabled ? "true" : "false");
+      musicBtn.setAttribute("aria-label",(musicEnabled ? "Matikan" : "Nyalakan")+" musik latar");
+    }
+    if(sfxBtn){
+      sfxBtn.setAttribute("aria-pressed",sfxEnabled ? "true" : "false");
+      sfxBtn.setAttribute("aria-label",(sfxEnabled ? "Matikan" : "Nyalakan")+" efek klik");
+    }
+    if(musicState) musicState.textContent = musicEnabled ? "Nyala" : "Mati";
+    if(sfxState) sfxState.textContent = sfxEnabled ? "Nyala" : "Mati";
   }
-  function setEnabled(on){
-    enabled = !!on;
-    store.set("soundPref",{enabled:enabled});
+  function setMusicEnabled(on){
+    musicEnabled = !!on;
+    store.set("musicPref",musicEnabled);
     renderToggle();
-    if(enabled){ ensureCtx(); bgmWanted = true; refreshBgm(); }
+    if(musicEnabled){ ensureCtx(); bgmWanted = true; refreshBgm(); }
     else { bgmWanted = false; pauseBgm(); }
+    return musicEnabled;
+  }
+  function setSfxEnabled(on){
+    sfxEnabled = !!on;
+    store.set("sfxPref",sfxEnabled);
+    renderToggle();
+    if(sfxEnabled) ensureCtx();
+    return sfxEnabled;
   }
   return {
     playPop:function(){ playSfx("pop"); },
@@ -3081,27 +3142,51 @@ var soundManager = (function(){
     playSoftWrong:function(){ playSfx("wrong"); },
     playCelebration:function(){ playSfx("celebration"); },
     playMeow:function(){ playSfx("meow"); },
-    isEnabled:function(){ return enabled; },
-    toggle:function(){ setEnabled(!enabled); return enabled; },
+    isMusicEnabled:function(){ return musicEnabled; },
+    isSfxEnabled:function(){ return sfxEnabled; },
+    setMusicEnabled:setMusicEnabled,
+    setSfxEnabled:setSfxEnabled,
+    toggleMusic:function(){ return setMusicEnabled(!musicEnabled); },
+    toggleSfx:function(){ return setSfxEnabled(!sfxEnabled); },
     renderToggle:renderToggle,
     duck:function(reason){ blockers[reason] = true; pauseBgm(); },
     unduck:function(reason){ delete blockers[reason]; refreshBgm(); },
-    _state:function(){ return {enabled:enabled,bgmWanted:bgmWanted,blocked:blocked(),blockers:Object.keys(blockers),bgmMode:bgmMode}; }
+    _state:function(){ return {musicEnabled:musicEnabled,sfxEnabled:sfxEnabled,bgmWanted:bgmWanted,blocked:blocked(),blockers:Object.keys(blockers),bgmMode:bgmMode}; }
   };
 })();
 function beep(){ soundManager.playSuccess(); } /* nama lama, bunyi chime sukses baru */
-/* Tombol toggle musik/suara di header */
+/* Panel kecil header: musik latar dan efek klik diatur terpisah */
 soundManager.renderToggle();
-document.getElementById("soundToggle").addEventListener("click",function(){
-  var on = soundManager.toggle();
-  if(on) soundManager.playPop();
-  toast(on ? "🎵 Musik latar & efek nyala lembut" : "🔇 Musik latar & efek mati — suara belajar tetap bunyi");
-});
+(function(){
+  var wrap = document.getElementById("soundWrap");
+  var btn = document.getElementById("soundToggle");
+  var panel = document.getElementById("soundPanel");
+  function setPanel(open){
+    panel.hidden = !open;
+    btn.setAttribute("aria-expanded",open ? "true" : "false");
+  }
+  btn.addEventListener("click",function(){ setPanel(panel.hidden); });
+  document.getElementById("musicToggle").addEventListener("click",function(){
+    var on = soundManager.toggleMusic();
+    toast(on ? "🎵 Musik latar nyala lembut" : "🎵 Musik latar mati");
+  });
+  document.getElementById("sfxToggle").addEventListener("click",function(){
+    var on = soundManager.toggleSfx();
+    if(on) soundManager.playPop();
+    toast(on ? "🔊 Efek klik nyala" : "🔇 Efek klik mati — suara belajar tetap bunyi");
+  });
+  document.addEventListener("click",function(e){
+    if(!panel.hidden && !wrap.contains(e.target)) setPanel(false);
+  });
+  document.addEventListener("keydown",function(e){
+    if(e.key==="Escape" && !panel.hidden){ setPanel(false); btn.focus(); }
+  });
+})();
 /* Pop lembut untuk klik tombol/tab/kartu (yang punya bunyi sendiri dikecualikan) */
 document.addEventListener("click",function(e){
   var el = e.target.closest ? e.target.closest("button,a,.node,.sirah-card,.surah,.letter") : null;
   if(!el || el.disabled) return;
-  if(el.id==="soundToggle" || el.id==="backTop" || el.id==="fabMenuToggle") return;
+  if(el.id==="soundToggle" || el.id==="musicToggle" || el.id==="sfxToggle" || el.id==="backTop" || el.id==="fabMenuToggle") return;
   if(el.closest(".quiz-opt,.opt,.puzzle-card,.iqro-word,[data-mascot]")) return;
   soundManager.playPop();
 });
@@ -3686,7 +3771,7 @@ function stopSirahAudio(){
 /* Cerita dibaca per kalimat di dalam paragraf aktif: highlight tetap
    per paragraf, tapi utterance pendek tidak berhenti di tengah dan
    jeda/lanjut bisa diandalkan di semua HP. Suara cerita SELALU bunyi
-   walau toggle musik/SFX header mati — duck() hanya menjeda BGM. */
+   walau toggle musik/efek header mati — duck() hanya menjeda BGM. */
 function speakSirahPara(){
   if(!sirahStory) return;
   if(sirahParaIdx >= sirahStory.paragraphs.length){
