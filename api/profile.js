@@ -13,18 +13,41 @@ const { json, requireUser, service, topupCode } = require("./_lib");
 const eq = (col, val) => `${col}=eq.${encodeURIComponent(val)}`;
 
 async function ensureProfile(userId) {
-  const rows = await service(`/rest/v1/ngaji_profiles?select=user_id&${eq("user_id", userId)}`);
-  if (rows && rows[0]) return;
+  const cols = "user_id,display_name,child_name";
+  const rows = await service(`/rest/v1/ngaji_profiles?select=${cols}&${eq("user_id", userId)}`);
+  if (rows && rows[0]) return rows[0];
   try {
-    await service("/rest/v1/ngaji_profiles", {
+    const created = await service("/rest/v1/ngaji_profiles", {
       method: "POST",
+      headers: { Prefer: "return=representation" },
       body: JSON.stringify({ user_id: userId }),
     });
+    return (created && created[0]) || { user_id: userId, display_name: null, child_name: null };
   } catch (e) {
     // Balapan insert akun yang sama: barisnya sudah ada, itu cukup.
-    const again = await service(`/rest/v1/ngaji_profiles?select=user_id&${eq("user_id", userId)}`);
+    const again = await service(`/rest/v1/ngaji_profiles?select=${cols}&${eq("user_id", userId)}`);
     if (!again || !again[0]) throw e;
+    return again[0];
   }
+}
+
+const cleanName = (v) => {
+  const t = String(v == null ? "" : v).trim().slice(0, 60);
+  return t || null;
+};
+
+async function updateProfile(userId, body) {
+  const rows = await service(`/rest/v1/ngaji_profiles?${eq("user_id", userId)}`, {
+    method: "PATCH",
+    headers: { Prefer: "return=representation" },
+    body: JSON.stringify({
+      display_name: cleanName(body.display_name),
+      child_name: cleanName(body.child_name),
+      updated_at: new Date().toISOString(),
+    }),
+  });
+  if (!rows || !rows[0]) throw new Error("Profil tidak ditemukan.");
+  return rows[0];
 }
 
 async function ensureWallet(userId) {
@@ -60,7 +83,9 @@ module.exports = async (req, res) => {
   try {
     const user = await requireUser(req, res);
     if (!user) return;
-    await ensureProfile(user.id);
+    const body = typeof req.body === "string" ? JSON.parse(req.body || "{}") : (req.body || {});
+    let profile = await ensureProfile(user.id);
+    if (body.action === "update") profile = await updateProfile(user.id, body);
     const balance = await ensureWallet(user.id);
     // Riwayat pembelian (top-up Saweria saja, bukan bonus/pemakaian).
     // Gagal ambil riwayat tidak menggagalkan saldo/kode.
@@ -82,7 +107,16 @@ module.exports = async (req, res) => {
         };
       });
     } catch (e) { purchases = []; }
-    return json(res, 200, { balance, topup_code: topupCode(user.id), purchases });
+    return json(res, 200, {
+      balance,
+      topup_code: topupCode(user.id),
+      purchases,
+      email: user.email || null,
+      profile: {
+        display_name: profile.display_name || null,
+        child_name: profile.child_name || null,
+      },
+    });
   } catch (e) {
     return json(res, 502, { error: "Profil belum bisa dimuat, coba lagi ya.", detail: String(e.message || e) });
   }
