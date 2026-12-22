@@ -1178,9 +1178,9 @@
     <h4 style="margin:18px 0 2px;font-family:Fredoka,sans-serif">Paket Top-up Kredit AI via Lynk</h4>
     <p class="refresh-note">Pilih paket, bayar di Lynk, lalu isi <b>email akun KawanNgaji yang sama</b> saat checkout. Tanpa kode apa pun — token masuk ke email itu maks 1x24 jam, biasanya cepat.</p>
     <div id="creditPacks">
-      <a class="credit-pack" data-lynk-amount="49000" href="https://lynk.id/ndungcuan/8zenlw2gyg4z" target="_blank" rel="noopener"><span>Rp49.000</span><b>75 Token · Beli di Lynk</b></a>
-      <!-- Paket 15/45/100 lama tidak dijual lagi; satu-satunya paket 75 Token Rp49.000 di atas. -->
-      <!-- Donasi sukarela tetap via Saweria di atas. -->
+      <a class="credit-pack" data-lynk-amount="10000" href="https://lynk.id/ndungcuan" target="_blank" rel="noopener"><span>Rp10.000</span><b>15 Token · Beli di Lynk</b></a>
+      <a class="credit-pack" data-lynk-amount="25000" href="https://lynk.id/ndungcuan" target="_blank" rel="noopener"><span>Rp25.000</span><b>45 Token · Beli di Lynk</b></a>
+      <a class="credit-pack" data-lynk-amount="50000" href="https://lynk.id/ndungcuan" target="_blank" rel="noopener"><span>Rp50.000</span><b>100 Token · Beli di Lynk</b></a>
     </div>
     <p class="ai7-status" id="creditStatus" role="status"></p>
     <div class="credit-actions">
@@ -3561,7 +3561,7 @@ function aiIsFallback(e){ return e && (e.status===503 || e.status===404); }
     if(!email || password.length<8){ setMsg("Isi email dan kata sandi minimal 8 karakter ya."); return; }
     var btn = document.getElementById("authSubmit"); btn.disabled = true; setMsg("Sebentar ya…");
     var req = mode==="register"
-      ? api("/auth/v1/signup", { method:"POST", body:{ email:email, password:password, data:{ full_name:name } } })
+      ? api("/auth/v1/signup?redirect_to="+encodeURIComponent("https://kawanngaji.vercel.app/"), { method:"POST", body:{ email:email, password:password, data:{ full_name:name } } })
       : api("/auth/v1/token?grant_type=password", { method:"POST", body:{ email:email, password:password } });
     req.then(function(j){
       if(j.access_token && j.user){
@@ -3642,8 +3642,7 @@ function aiIsFallback(e){ return e && (e.status===503 || e.status===404); }
     var s = session(), email = s && s.user && s.user.email;
     if(!email){ setMsg("Masuk akun dulu ya."); return; }
     var btn = this; btn.disabled = true; setMsg("Mengirim email reset…");
-    api("/auth/v1/recover", { method:"POST",
-      body:{ email:email, redirect_to: location.origin+"/" } })
+    api("/auth/v1/recover?redirect_to="+encodeURIComponent("https://kawanngaji.vercel.app/"), { method:"POST", body:{ email:email } })
       .then(function(){
         setMsg("Email reset terkirim ke "+email+". Buka tautannya untuk membuat kata sandi baru; kata sandi lama tetap berlaku sampai diganti.");
       }).catch(function(e){ setMsg(e.message); })
@@ -3653,8 +3652,7 @@ function aiIsFallback(e){ return e && (e.status===503 || e.status===404); }
     var email = document.getElementById("authEmail").value.trim();
     if(!email){ setMsg("Isi email akun Ayah/Bunda dulu ya, lalu ketuk Lupa kata sandi."); return; }
     var btn = this; btn.disabled = true; setMsg("Mengirim email reset…");
-    api("/auth/v1/recover", { method:"POST",
-      body:{ email:email, redirect_to: location.origin+"/" } })
+    api("/auth/v1/recover?redirect_to="+encodeURIComponent("https://kawanngaji.vercel.app/"), { method:"POST", body:{ email:email } })
       .then(function(){
         setMsg("Bila email itu terdaftar, tautan reset terkirim ke "+email+". Buka tautannya untuk membuat kata sandi baru; token Ayah/Bunda tetap aman di akun yang sama.");
       }).catch(function(e){ setMsg(e.message); })
@@ -4744,10 +4742,10 @@ requestAnimationFrame(drawPaths);
 /* ---------- Kredit AI via Lynk, donasi sukarela tetap Saweria ----------
    Keputusan Ndung 2026-12-21: top-up pindah Lynk (pembeli isi email
    akun saat checkout, webhook grant token), Saweria hanya donasi.
-   Satu-satunya paket: Top-Up 75 Token KawanNgaji Rp49.000;
-   tombol menuju produk Lynk tersebut. */
+   URL produk Lynk diisi parent setelah 3 produk publish; sementara
+   tombol menuju toko lynk.id/ndungcuan. */
 var SAWERIA_URL = "https://saweria.co/EspigArtStudio";
-var LYNK_TOPUP_URLS = { 49000:"https://lynk.id/ndungcuan/8zenlw2gyg4z" }; /* Top-Up 75 Token KawanNgaji */
+var LYNK_TOPUP_URLS = { 10000:"", 25000:"", 50000:"" }; /* TODO parent: URL produk token */
 function renewQuizShortcut(){
   document.getElementById("renewCard").scrollIntoView({behavior:"smooth"});
   doRenewQuiz(document.getElementById("renewQuizBtn"));
