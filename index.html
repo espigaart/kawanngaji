@@ -36,7 +36,8 @@
   /* Top bar status */
   header{position:sticky;top:0;z-index:20;background:rgba(255,253,247,.94);backdrop-filter:blur(8px);border-bottom:2px solid #F1E9D2}
   .header-in{max-width:448px;margin:0 auto;padding:calc(14px + env(safe-area-inset-top)) 14px 8px;display:flex;align-items:center;gap:10px}
-  .logo{width:38px;height:38px;border-radius:12px 12px 12px 4px;background:var(--mint-primary);display:flex;align-items:center;justify-content:center;font-size:24px;border-bottom:4px solid var(--mint-shadow);flex:none}
+  .logo{width:46px;height:46px;border-radius:14px 14px 14px 5px;background:#FFF3D6;border:2px solid #F1E9D2;border-bottom:4px solid #E7DCC0;flex:none;overflow:hidden}
+  .logo img{width:100%;height:100%;object-fit:cover;object-position:50% 0%;display:block}
   .brand{flex:1;min-width:0}
   .brand h1{margin:0;font-size:19px;line-height:1.05;font-weight:700}
   .brand h1 span{color:var(--mint-shadow)}
@@ -610,7 +611,7 @@
 
 <header>
   <div class="header-in">
-    <div class="logo" aria-hidden="true">🌙</div>
+    <div class="logo"><img src="mascot/mascot-hero.png" alt="Logo maskot kucing oren berpeci KawanNgaji"></div>
     <div class="brand">
       <h1>Kawan<span>Ngaji</span></h1>
       <p>Belajar ngaji sambil berpetualang</p>
