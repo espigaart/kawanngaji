@@ -10,7 +10,9 @@
 <meta name="description" content="KawanNgaji: web belajar ngaji anak 4-10 tahun. Iqro 1-6, tracing huruf hijaiyah, game tebak huruf, hafalan Juz Amma murottal qari asli, dibantu AI.">
 <link rel="manifest" href="/manifest.webmanifest">
 <meta name="theme-color" content="#1E7A46">
+<link rel="icon" type="image/svg+xml" href="/brand/logo-icon.svg">
 <link rel="icon" type="image/png" sizes="192x192" href="/icons/icon-192.png">
+<meta property="og:image" content="https://kawanngaji.vercel.app/brand/logo-vertical.svg">
 <link rel="apple-touch-icon" sizes="180x180" href="/icons/apple-touch-icon.png">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -36,8 +38,10 @@
   /* Top bar status */
   header{position:sticky;top:0;z-index:20;background:rgba(255,253,247,.94);backdrop-filter:blur(8px);border-bottom:2px solid #F1E9D2}
   .header-in{max-width:448px;margin:0 auto;padding:calc(14px + env(safe-area-inset-top)) 14px 8px;display:flex;align-items:center;gap:10px}
-  .logo{width:46px;height:46px;border-radius:14px 14px 14px 5px;background:#FFF3D6;border:2px solid #F1E9D2;border-bottom:4px solid #E7DCC0;flex:none;overflow:hidden}
-  .logo img{width:100%;height:100%;object-fit:cover;object-position:50% 0%;display:block}
+  .logo{width:50px;height:50px;border-radius:50%;background:#EAF6EC;border:2px solid #BFE3C8;border-bottom:4px solid #8FC7A0;flex:none;overflow:hidden}
+  .logo img{width:100%;height:100%;object-fit:contain;display:block}
+  .footer-logo{display:block;width:min(220px,72vw);height:auto;margin:0 auto 12px;border-radius:24px 24px 24px 8px}
+  .auth-logo{display:block;width:min(300px,100%);height:auto;margin:0 0 14px;border-radius:18px 18px 18px 6px;background:#000}
   .brand{flex:1;min-width:0}
   .brand h1{margin:0;font-size:19px;line-height:1.05;font-weight:700}
   .brand h1 span{color:var(--mint-shadow)}
@@ -611,7 +615,7 @@
 
 <header>
   <div class="header-in">
-    <div class="logo"><img src="mascot/mascot-hero.png" alt="Logo maskot kucing oren berpeci KawanNgaji"></div>
+    <div class="logo"><img src="/brand/logo-icon.svg" alt="Logo KawanNgaji" width="50" height="50"></div>
     <div class="brand">
       <h1>Kawan<span>Ngaji</span></h1>
       <p>Belajar ngaji sambil berpetualang</p>
@@ -652,7 +656,7 @@
   </div>
 
   <div class="install-banner" id="installBanner" hidden>
-    <img src="/icons/icon-192.png" alt="">
+    <img src="/brand/logo-icon.svg" alt="">
     <div class="install-text"><b>Pasang KawanNgaji 📲</b>
       <small id="installHint">Tambahkan ke layar utama/desktop, buka sekali ketuk seperti aplikasi.</small></div>
     <button class="btn small install-btn" type="button" id="installBtn">Pasang</button>
@@ -935,6 +939,7 @@
   </section>
 
   <footer>
+    <img class="footer-logo" src="/brand/logo-vertical.svg" alt="Logo KawanNgaji" width="220" height="220" loading="lazy">
     KawanNgaji · teman belajar ngaji anak usia 4–10 tahun 🌙<br>
     Gratis, tanpa iklan, didampingi orang tua.<br>
     <button class="btn gold footer-credit" type="button" id="footerCredit">✨ Kredit AI &amp; Donasi</button><br>
@@ -946,6 +951,7 @@
 <!-- LOGIN ORANG TUA -->
 <div class="auth-backdrop" id="authBackdrop" role="dialog" aria-modal="true" aria-labelledby="authTitle">
   <div class="auth-sheet">
+    <img class="auth-logo" src="/brand/logo-horizontal.svg" alt="Logo KawanNgaji" width="300" height="135">
     <div class="auth-sheet-head">
       <div>
         <h2 id="authTitle">Akun Orang Tua</h2>
