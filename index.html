@@ -828,7 +828,7 @@
     </div>
     <div class="ai7-hero">
       <h3>Belajar makin seru bareng Ustaz AI</h3>
-      <p id="ai7HeroNote">Fitur AI sudah <b>aktif</b> dan memakai Token/Kredit AI. Daftar atau masuk dulu untuk memakai Tanya Ustaz, Setoran, dan fitur AI lainnya.</p>
+      <p id="ai7HeroNote">Fitur AI Ustaz sudah <b>aktif</b> dan memakai Token/Kredit AI: Tanya Ustaz, Setoran Suara, Renew Soal, Doa, Rapor, dan Sertifikat. Yang belum aktif hanya suara <b>Natural AI</b> (masih segera hadir; pakai suara Gratis bawaan HP dulu). Daftar atau masuk dulu untuk memakai fitur AI. Top-up: <b>75 Token Rp49.000</b> via Lynk.</p>
       <div class="ai7-pricing" aria-label="Tarif Kredit AI saat fitur aktif">
         <div class="ai7-price"><span>🔁 Renew Soal AI (5 soal baru)</span><b>1 Token</b></div>
         <div class="ai7-price"><span>💬 Tanya Ustaz AI</span><b>1 Token</b></div>
@@ -1194,9 +1194,7 @@
     <h4 style="margin:18px 0 2px;font-family:Baloo 2,sans-serif">Paket Top-up Kredit AI via Lynk</h4>
     <p class="refresh-note">Pilih paket, bayar di Lynk, lalu isi <b>email akun KawanNgaji yang sama</b> saat checkout. Tanpa kode apa pun — token masuk ke email itu maks 1x24 jam, biasanya cepat.</p>
     <div id="creditPacks">
-      <a class="credit-pack" data-lynk-amount="10000" href="https://lynk.id/ndungcuan" target="_blank" rel="noopener"><span>Rp10.000</span><b>15 Token · Beli di Lynk</b></a>
-      <a class="credit-pack" data-lynk-amount="25000" href="https://lynk.id/ndungcuan" target="_blank" rel="noopener"><span>Rp25.000</span><b>45 Token · Beli di Lynk</b></a>
-      <a class="credit-pack" data-lynk-amount="50000" href="https://lynk.id/ndungcuan" target="_blank" rel="noopener"><span>Rp50.000</span><b>100 Token · Beli di Lynk</b></a>
+      <a class="credit-pack" data-lynk-amount="49000" href="https://lynk.id/ndungcuan/8zenlw2gyg4z" target="_blank" rel="noopener"><span>Rp49.000</span><b>75 Token · Beli di Lynk</b></a>
     </div>
     <p class="ai7-status" id="creditStatus" role="status"></p>
     <div class="credit-actions">
@@ -3344,7 +3342,7 @@ var BACKEND_CONFIG_PROMISE = Promise.resolve(null);
       if(BACKEND_AI_READY){
         document.querySelectorAll("[data-ai-note]").forEach(function(el){ el.hidden = true; });
         var hero=document.getElementById("ai7HeroNote");
-        if(hero) hero.innerHTML = "Fitur AI aktif. Setiap tombol AI memotong Token/Kredit AI sesuai tarif di bawah, hanya bila berhasil.";
+        if(hero) hero.innerHTML = "Fitur AI Ustaz aktif: Tanya Ustaz, Setoran, Renew Soal, Doa, Rapor, dan Sertifikat memotong Token sesuai tarif di bawah, hanya bila berhasil. Suara Natural AI belum aktif (segera hadir), pakai suara Gratis bawaan HP dulu. Top-up 75 Token Rp49.000 via Lynk.";
       }
       if(cfg.backendReady){
         BACKEND_READY = true;
@@ -4761,7 +4759,7 @@ requestAnimationFrame(drawPaths);
    URL produk Lynk diisi parent setelah 3 produk publish; sementara
    tombol menuju toko lynk.id/ndungcuan. */
 var SAWERIA_URL = "https://saweria.co/EspigArtStudio";
-var LYNK_TOPUP_URLS = { 10000:"", 25000:"", 50000:"" }; /* TODO parent: URL produk token */
+var LYNK_TOPUP_URLS = { 49000:"https://lynk.id/ndungcuan/8zenlw2gyg4z" }; /* Produk Lynk: Top-Up 75 Token Rp49.000 */
 function renewQuizShortcut(){
   document.getElementById("renewCard").scrollIntoView({behavior:"smooth"});
   doRenewQuiz(document.getElementById("renewQuizBtn"));
